@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paroisse ETE Koutaba - Congrégation Baptiste Camerounaise</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        :root {
+            --primary-blue: #1a3a52;
+            --accent-green: #28a745;
+            --holy-gold: #ffd700;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar {
+            background: rgba(26, 58, 82, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-weight: bold;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-circle {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            margin: 0 10px;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: var(--holy-gold) !important;
+        }
+
+        .btn-donate-nav {
+            background: var(--accent-green) !important;
+            color: white !important;
+            padding: 10px 25px !important;
+            border-radius: 25px;
+            font-weight: 600;
+        }
+
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(26, 58, 82, 0.95) 0%, rgba(44, 95, 127, 0.95) 100%);
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-cross {
+            font-size: 5rem;
+            color: var(--holy-gold);
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .btn-hero {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 30px;
+            margin: 10px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary-hero {
+            background: var(--holy-gold);
+            color: var(--primary-blue);
+            border: none;
+        }
+
+        .btn-primary-hero:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.4);
+        }
+
+        .quick-links {
+            background: white;
+            padding: 80px 0;
+        }
+
+        .link-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            height: 100%;
+        }
+
+        .link-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .link-icon {
+            font-size: 3rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        .achievements-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #2c5f7f 100%);
+            color: white;
+        }
+
+        .achievement-card {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .achievement-icon {
+            font-size: 4rem;
+            color: var(--holy-gold);
+            margin-bottom: 20px;
+        }
+
+        .projects-section {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .project-item {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--accent-green);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        footer {
+            background: #0d1f2d;
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-title {
+            color: var(--holy-gold);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .footer-link {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .footer-link:hover {
+            color: var(--holy-gold);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="koutaba-index.html">
+                <div class="logo-circle">
+                    <img src="assets/images/logo.jpg" alt="Logo Paroisse ETE Koutaba" class="logo-img">
+                </div>
+                <span>Paroisse ETE Koutaba</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="koutaba-index.html">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="koutaba-about.html">À Propos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="koutaba-activities.html">Activités</a></li>
+                    <li class="nav-item"><a class="nav-link" href="koutaba-events.html">Événements</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link btn-donate-nav active" href="don.html"><i class="fas fa-heart"></i> Faire un Don</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" style="background-image:linear-gradient(135deg, rgba(21,58,83,0.9), rgba(44,95,127,0.85)), url('https://images.unsplash.com/photo-1514894783641-9ec0c4e7ff8b?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=1bc5f9b2a2b1d9c5b6f3c3b2a0f1e8c2'); background-size:cover; background-position:center;">
+        <div class="container">
+            <div class="hero-cross animate__animated animate__fadeInDown">
+                <i class="fas fa-cross" style="font-size:3.6rem;color:var(--holy-gold);"></i>
+            </div>
+            <h1 class="hero-title animate__animated animate__fadeInUp">
+                Paroisse ETE Koutaba
+            </h1>
+            <p class="lead animate__animated animate__fadeInUp animate__delay-1s" style="font-size: 1.2rem; margin-bottom: 15px; opacity:0.95">
+                Congrégation Baptiste Camerounaise • Village Bafole
+            </p>
+            <p class="animate__animated animate__fadeInUp animate__delay-1s" style="font-size: 1rem; margin-bottom: 30px; opacity:0.9">
+                <i class="fas fa-map-marker-alt"></i> Village Bafole, Koutaba - Région de l'Ouest
+            </p>
+            <div class="animate__animated animate__fadeInUp animate__delay-2s">
+                <a href="don.html" class="btn btn-primary-hero btn-hero">
+                    <i class="fas fa-hand-holding-heart"></i> Faire un Don
+                </a>
+                <a href="koutaba-about.html" class="btn btn-outline-light btn-hero">
+                    <i class="fas fa-info-circle"></i> Découvrir
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="quick-links">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 style="font-size: 2.5rem; font-weight: 700; color: var(--primary-blue);">
+                    Bienvenue dans Notre Communauté
+                </h2>
+                <p class="lead">Découvrez nos activités et nos projets</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="koutaba-about.html" style="text-decoration: none; color: inherit;">
+                        <div class="link-card card-like">
+                            <div class="link-icon center">
+                                <i class="fas fa-church"></i>
+                            </div>
+                            <h3 style="margin-top:8px;">Notre Paroisse</h3>
+                            <p class="text-muted">Découvrez notre histoire, notre mission et nos valeurs</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-4">
+                    <a href="koutaba-activities.html" style="text-decoration: none; color: inherit;">
+                        <div class="link-card">
+                            <div class="link-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <h3>Nos Activités</h3>
+                            <p>Cultes, formations, actions sociales et plus</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-4">
+                    <a href="don.html" style="text-decoration: none; color: inherit;">
+                        <div class="link-card">
+                            <div class="link-icon" style="color: var(--accent-green);">
+                                <i class="fas fa-hand-holding-heart"></i>
+                            </div>
+                            <h3>Faire un Don</h3>
+                            <p>Soutenez nos projets communautaires</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-4">
+                    <a href="koutaba-events.html" style="text-decoration: none; color: inherit;">
+                        <div class="link-card">
+                            <div class="link-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <h3>Événements</h3>
+                            <p>Rejoignez nos prochaines rencontres</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-4">
+                    <a href="contact.html" style="text-decoration: none; color: inherit;">
+                        <div class="link-card">
+                            <div class="link-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <h3>Nous Trouver</h3>
+                            <p>Village Bafole, Koutaba</p>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-4">
+                    <a href="tel:+237677007708" style="text-decoration: none; color: inherit;">
+                        <div class="link-card">
+                            <div class="link-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <h3>Appelez-Nous</h3>
+                            <p>+237 677 007 708</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notre Histoire (ajoutée sur la page d'accueil) -->
+    <section style="padding:60px 0; background:#fff;" id="notre-histoire">
+        <div class="container">
+            <div class="text-center mb-4">
+                <h2 style="font-size:2rem; font-weight:700; color:var(--primary-blue);">Notre Histoire</h2>
+                <p class="lead">La Paroisse ETE de Koutaba — mission, actions et engagements</p>
+            </div>
+            <div class="row align-items-center">
+                <div class="col-md-6 mb-4">
+                    <div style="background: linear-gradient(135deg, var(--primary-blue) 0%, #2c5f7f 100%); border-radius: 20px; padding: 40px; color: white; text-align: center;">
+                        <div style="font-size: 4rem; color: var(--holy-gold); margin-bottom: 16px;"><i class="fas fa-church"></i></div>
+                        <h3 style="font-size: 1.6rem; margin-bottom: 10px;">Paroisse ETE Koutaba</h3>
+                        <p style="font-size: 1rem;">Congrégation Baptiste Camerounaise</p>
+                        <img src="assets/images/plan%20eglise/photo_1_2026-02-17_13-52-43.jpg" alt="Plan église" class="img-fluid rounded mt-3" style="max-height:140px; object-fit:cover;">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <p style="font-size: 1.05rem; line-height: 1.7;">
+                        La <strong>Paroisse ETE (Ensemble Transformons nos Églises)</strong> de Koutaba fait partie de la Congrégation Baptiste Camerounaise. Située dans le village de Bafole à Koutaba, notre communauté s'engage à vivre et partager l'Évangile.
+                    </p>
+                    <p style="font-size: 1.05rem; line-height: 1.7;">
+                        Depuis notre création, nous avons été portés par une vision claire : <strong>transformer des vies par la foi en Christ et l'action sociale</strong>. Notre engagement s'est traduit par la construction du Complexe Scolaire Baptiste Zoé, l'attribution de bourses scolaires et le soutien aux familles vulnérables.
+                    </p>
+                    <p style="font-size: 1.05rem; line-height: 1.7;">
+                        Nous collaborons étroitement avec les autorités traditionnelles locales pour le bien-être de toute la communauté de Koutaba.
+                    </p>
+                    <div class="mt-3 d-flex gap-2">
+                        <img src="assets/images/agriculture/photo_5_2026-02-17_13-52-43.jpg" alt="Agriculture" class="img-fluid rounded" style="max-width:120px; object-fit:cover;">
+                        <img src="assets/images/nuit%20de%20traverser/photo_1_2026-02-17_14-03-30.jpg" alt="Nuit de la traversée" class="img-fluid rounded" style="max-width:120px; object-fit:cover;">
+                        <img src="assets/images/retraite%20spirituele/photo_3_2026-02-17_14-03-30.jpg" alt="Retraite spirituelle" class="img-fluid rounded" style="max-width:120px; object-fit:cover;">
+                        <img src="assets/images/pasteur.jpg" alt="Pasteur" class="img-fluid rounded" style="max-width:120px; object-fit:cover;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements -->
+    <section class="achievements-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 style="font-size: 2.5rem; font-weight: 700;">Nos Réalisations</h2>
+                <p class="lead">Ce que nous avons accompli ensemble</p>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="achievement-card">
+                        <div class="achievement-icon">
+                            <i class="fas fa-school"></i>
+                        </div>
+                        <h4>Complexe Scolaire Baptiste Zoé</h4>
+                        <p>École secondaire construite et opérationnelle à Koutaba</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="achievement-card">
+                        <div class="achievement-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h4>20+ Bourses Accordées</h4>
+                        <p>Enfants soutenus avec kits scolaires depuis 2 ans</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="achievement-card">
+                        <div class="achievement-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h4>Collaboration Active</h4>
+                        <p>Partenariat avec les autorités traditionnelles</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects 2026 -->
+    <section class="projects-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 style="font-size: 2.5rem; font-weight: 700; color: var(--primary-blue);">
+                    Nos Projets 2026
+                </h2>
+                <p class="lead">Aidez-nous à transformer notre communauté</p>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="project-item">
+                        <h4 style="color: var(--primary-blue);">
+                            <i class="fas fa-child"></i> Programme Lutte contre le Mariage Précoce
+                        </h4>
+                        <p>Sensibilisation et éducation pour protéger nos jeunes filles</p>
+                    </div>
+                    <div class="project-item">
+                        <h4 style="color: var(--primary-blue);">
+                            <i class="fas fa-school"></i> Construction de Salles de Classe
+                        </h4>
+                        <p>Extension du Complexe Scolaire pour accueillir plus d'élèves</p>
+                    </div>
+                    <div class="project-item">
+                        <h4 style="color: var(--primary-blue);">
+                            <i class="fas fa-seedling"></i> Agriculture Communautaire
+                        </h4>
+                        <p>Culture du poivron et du plantain</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="project-item">
+                        <h4 style="color: var(--primary-blue);">
+                            <i class="fas fa-tint"></i> Construction de Forage
+                        </h4>
+                        <p>Accès à l'eau potable pour le village de Bafole</p>
+                    </div>
+                    <div class="project-item" style="border-left-color: var(--holy-gold);">
+                        <h4 style="color: var(--primary-blue);">
+                            <i class="fas fa-church"></i> Construction du Temple
+                        </h4>
+                        <p>Un lieu de culte digne pour notre communauté</p>
+                    </div>
+                    <div class="text-center mt-4">
+                        <a href="don.html" class="btn btn-lg" style="background: var(--accent-green); color: white; padding: 15px 40px; border-radius: 30px; font-weight: 600;">
+                            <i class="fas fa-heart"></i> Soutenir ces Projets
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section style="padding: 80px 0; background: linear-gradient(135deg, var(--accent-green) 0%, #1e7e34 100%); color: white; text-align: center;">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Rejoignez Notre Communauté</h2>
+            <p class="lead mb-4">Participez à nos cultes et activités</p>
+            <p style="font-size: 1.2rem; margin-bottom: 30px;">
+                <i class="fas fa-calendar"></i> Dimanche 9h00 - 12h00<br>
+                <i class="fas fa-map-marker-alt"></i> Village Bafole, Koutaba
+            </p>
+            <a href="contact.html" class="btn btn-light btn-lg" style="padding: 15px 40px; border-radius: 30px; font-weight: 600;">
+                <i class="fas fa-phone"></i> Contactez-Nous
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 style="color: var(--holy-gold); margin-bottom: 20px;">
+                        <img src="assets/images/logo.jpg" alt="Logo" style="width:18px;height:18px;object-fit:cover;border-radius:4px;margin-right:8px;vertical-align:middle;"> Paroisse ETE Koutaba
+                    </h5>
+                    <p style="color: rgba(255,255,255,0.8);">
+                        Une communauté de foi au service de Dieu et de l'humanité depuis des générations.
+                    </p>
+                    <div class="mt-3">
+                        <a href="#" style="color: white; font-size: 1.5rem; margin-right: 15px;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: white; font-size: 1.5rem; margin-right: 15px;"><i class="fab fa-youtube"></i></a>
+                        <a href="#" style="color: white; font-size: 1.5rem;"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <h5 style="color: var(--holy-gold); margin-bottom: 20px;">Liens Rapides</h5>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 10px;"><a href="koutaba-index.html" style="color: rgba(255,255,255,0.8); text-decoration: none;"><i class="fas fa-angle-right"></i> Accueil</a></li>
+                        <li style="margin-bottom: 10px;"><a href="koutaba-about.html" style="color: rgba(255,255,255,0.8); text-decoration: none;"><i class="fas fa-angle-right"></i> À Propos</a></li>
+                        <li style="margin-bottom: 10px;"><a href="koutaba-activities.html" style="color: rgba(255,255,255,0.8); text-decoration: none;"><i class="fas fa-angle-right"></i> Activités</a></li>
+                        <li style="margin-bottom: 10px;"><a href="koutaba-events.html" style="color: rgba(255,255,255,0.8); text-decoration: none;"><i class="fas fa-angle-right"></i> Événements</a></li>
+                        <li style="margin-bottom: 10px;"><a href="contact.html" style="color: rgba(255,255,255,0.8); text-decoration: none;"><i class="fas fa-angle-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <h5 style="color: var(--holy-gold); margin-bottom: 20px;">Contact</h5>
+                    <p style="color: rgba(255,255,255,0.8);">
+                        <i class="fas fa-map-marker-alt" style="color: var(--holy-gold); margin-right: 10px;"></i>
+                        Koutaba, Région de l'Ouest, Cameroun
+                    </p>
+                    <p style="color: rgba(255,255,255,0.8);">
+                        <i class="fas fa-phone" style="color: var(--holy-gold); margin-right: 10px;"></i>
+                        +237 677 007 708
+                    </p>
+                    <p style="color: rgba(255,255,255,0.8);">
+                        <i class="fas fa-envelope" style="color: var(--holy-gold); margin-right: 10px;"></i>
+                        contact@paroisse-koutaba.org
+                    </p>
+                </div>
+            </div>
+            
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 40px; padding-top: 30px; text-align: center;">
+                <p style="color: rgba(255,255,255,0.6); margin: 0;">
+                    &copy; 2026 Paroisse ETE Koutaba. Tous droits réservés. | 
+                    <a href="#" style="color: var(--holy-gold); text-decoration: none;">Politique de confidentialité</a> | 
+                    <a href="/admin/" style="color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.9rem;">Admin</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

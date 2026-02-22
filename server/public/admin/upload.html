@@ -1,0 +1,92 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin - Uploads</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h4>Uploads</h4>
+      <div>
+        <a href="/admin/" class="btn btn-sm btn-outline-secondary">Dashboard</a>
+        <a href="/admin/pages.html" class="btn btn-sm btn-outline-secondary ms-2">Pages</a>
+      </div>
+    </div>
+
+    <div class="card mb-3">
+      <div class="card-body">
+        <form id="uploadForm">
+          <div class="mb-2">
+            <input type="file" name="file" accept="image/*" class="form-control" required>
+          </div>
+          <button class="btn btn-primary">Téléverser</button>
+        </form>
+        <div id="status" class="mt-2"></div>
+      </div>
+    </div>
+
+    <h5>Fichiers récents</h5>
+    <div id="list">Chargement…</div>
+  </div>
+
+<script>
+  let csrfToken = '';
+
+  async function ensureCsrfToken() {
+    if (csrfToken) return csrfToken;
+    const res = await fetch('/api/csrf-token');
+    if (!res.ok) throw new Error('CSRF init failed');
+    const json = await res.json();
+    csrfToken = json.csrfToken;
+    return csrfToken;
+  }
+
+  async function apiFetch(url, options = {}) {
+    const method = (options.method || 'GET').toUpperCase();
+    const headers = new Headers(options.headers || {});
+    if (!['GET', 'HEAD', 'OPTIONS'].includes(method)) {
+      headers.set('x-csrf-token', await ensureCsrfToken());
+    }
+    return fetch(url, { ...options, headers });
+  }
+
+  async function loadList(){
+    const res = await apiFetch('/api/uploads/list');
+    if (res.status === 401) return window.location = '/admin/login.html';
+    const files = await res.json();
+    const wrap = document.getElementById('list');
+    if (!files.length) { wrap.innerHTML = '<p>Aucun fichier.</p>'; return; }
+    const ul = document.createElement('ul'); ul.className = 'list-group';
+    files.forEach(f => {
+      const li = document.createElement('li'); li.className = 'list-group-item d-flex justify-content-between align-items-center';
+      const variantsText = (f.variants && f.variants.length) ? `<span class="badge bg-secondary me-2">${f.variants.map(v=>v.w).join(',')}w</span>` : '';
+      const sizeText = f.size ? `${(f.size/1024).toFixed(1)} KB • ` : '';
+      li.innerHTML = `<div>${variantsText}<strong>${f.filename}</strong><br><small class="text-muted">${sizeText}${new Date(f.mtime).toLocaleString()}</small></div><div><a href="${f.url}" target="_blank" class="btn btn-sm btn-outline-secondary me-2">Ouvrir</a><button class="btn btn-sm btn-outline-primary" data-url="${f.url}">Copier URL</button></div>`;
+      ul.appendChild(li);
+    });
+    wrap.innerHTML = ''; wrap.appendChild(ul);
+    wrap.querySelectorAll('button[data-url]').forEach(btn => btn.addEventListener('click', (e) => {
+      const url = e.target.getAttribute('data-url'); navigator.clipboard.writeText(location.origin + url);
+      const s = document.getElementById('status'); s.textContent = 'URL copiée dans le presse-papier.'; setTimeout(()=> s.textContent = '', 2000);
+    }));
+  }
+
+  document.getElementById('uploadForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const status = document.getElementById('status'); status.textContent = 'Téléversement…';
+    const res = await apiFetch('/api/uploads', { method: 'POST', body: fd });
+    const j = await res.json();
+    if (!res.ok) { status.textContent = 'Erreur: ' + (j.error || res.status); return; }
+    let info = `Téléversé: <a href="${j.url}" target="_blank">${j.filename}</a>`;
+    if (j.variants && j.variants.length) info += ` <small class="text-muted">(${j.variants.map(v=>v.w).join(',')}w)</small>`;
+    status.innerHTML = info;
+    loadList();
+  });
+
+  loadList();
+</script>
+</body>
+</html>

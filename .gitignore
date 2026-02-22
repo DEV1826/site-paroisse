@@ -1,0 +1,12 @@
+node_modules/
+server/node_modules/
+logs/
+server/logs/
+assets/uploads/
+server/tmp/
+server/database.sqlite
+server/.env
+*.log
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal

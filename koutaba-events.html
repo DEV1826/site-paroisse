@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Événements - Paroisse ETE Koutaba</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        :root {
+            --primary-blue: #1a3a52;
+            --accent-green: #28a745;
+            --holy-gold: #ffd700;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding-top: 80px;
+            background: #f8f9fa;
+        }
+
+        .navbar {
+            background: var(--primary-blue) !important;
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-weight: bold;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-circle {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            margin: 0 10px;
+        }
+
+        .nav-link:hover {
+            color: var(--holy-gold) !important;
+        }
+
+        .btn-donate-nav {
+            background: var(--accent-green) !important;
+            color: white !important;
+            padding: 10px 25px !important;
+            border-radius: 25px;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #2c5f7f 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            border-left: 5px solid var(--holy-gold);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            transition: all 0.3s;
+        }
+
+        .event-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .event-date {
+            background: var(--primary-blue);
+            color: white;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            margin-right: 20px;
+            min-width: 80px;
+        }
+
+        .event-day {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .event-month {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        .event-badge {
+            background: var(--accent-green);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: inline-block;
+        }
+
+        footer {
+            background: #0d1f2d;
+            color: white;
+            padding: 60px 0 20px;
+            margin-top: 80px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="koutaba-index.html">
+                <div class="logo-circle">
+                    <img src="assets/images/logo.jpg" alt="Logo Paroisse ETE Koutaba" class="logo-img">
+                </div>
+                <span>Paroisse ETE Koutaba</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="koutaba-index.html">Accueil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="koutaba-about.html">À Propos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="koutaba-activities.html">Activités</a></li>
+                    <li class="nav-item"><a class="nav-link" href="koutaba-events.html">Événements</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link btn-donate-nav active" href="don.html"><i class="fas fa-heart"></i> Faire un Don</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1 style="font-size: 3rem; margin-bottom: 20px;">
+                <i class="fas fa-calendar-check"></i> Événements à Venir
+            </h1>
+            <p class="lead">Rejoignez-nous à Koutaba pour ces moments de communion</p>
+        </div>
+    </div>
+
+    <!-- Events -->
+    <section style="padding: 80px 0;">
+        <div class="container">
+            <div class="mb-5">
+                <h3 style="color: var(--primary-blue); margin-bottom: 30px;">
+                    <i class="fas fa-star"></i> Événements Majeurs
+                </h3>
+                
+                <div class="event-card">
+                    <div class="d-flex flex-wrap">
+                        <div class="event-date">
+                            <div class="event-day">31</div>
+                            <div class="event-month">Déc</div>
+                        </div>
+                        <div class="flex-grow-1">
+                            <span class="event-badge">Veillée Spéciale</span>
+                            <h4 style="color: var(--primary-blue); margin: 10px 0;">Veillée de Fin d'Année 2024</h4>
+                            <p style="margin-bottom: 10px;">
+                                <i class="fas fa-clock text-primary"></i> 20h00 - 02h00<br>
+                                <i class="fas fa-map-marker-alt text-danger"></i> Paroisse ETE, Village Bafole, Koutaba
+                            </p>
+                            <p class="text-muted">
+                                Célébrons ensemble la nouvelle année dans la prière, l'action de grâce et la louange.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="d-flex flex-wrap">
+                        <div class="event-date">
+                            <div class="event-day">12</div>
+                            <div class="event-month">Jan</div>
+                        </div>
+                        <div class="flex-grow-1">
+                            <span class="event-badge">Jeunesse</span>
+                            <h4 style="color: var(--primary-blue); margin: 10px 0;">Camp de Jeunes 2025</h4>
+                            <p style="margin-bottom: 10px;">
+                                <i class="fas fa-clock text-primary"></i> 3 jours (Vendredi - Dimanche)<br>
+                                <i class="fas fa-map-marker-alt text-danger"></i> Koutaba
+                            </p>
+                            <p class="text-muted">
+                                Retraite spirituelle pour les jeunes de 15 à 30 ans. Thème: "Jeunesse, Sel de la Terre". Inscription: 677 007 708.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="event-card">
+                    <div class="d-flex flex-wrap">
+                        <div class="event-date">
+                            <div class="event-day">26</div>
+                            <div class="event-month">Jan</div>
+                        </div>
+                        <div class="flex-grow-1">
+                            <span class="event-badge">Action Sociale</span>
+                            <h4 style="color: var(--primary-blue); margin: 10px 0;">Journée Solidarité Communautaire</h4>
+                            <p style="margin-bottom: 10px;">
+                                <i class="fas fa-clock text-primary"></i> 10h00 - 16h00<br>
+                                <i class="fas fa-map-marker-alt text-danger"></i> Village Bafole, Koutaba
+                            </p>
+                            <p class="text-muted">
+                                Distribution de vivres, sensibilisation contre le mariage précoce, consultations médicales gratuites.
+                            </p>
+                            <a href="don.html" class="btn btn-sm" style="background: var(--holy-gold); color: var(--primary-blue);">
+                                <i class="fas fa-hand-holding-heart"></i> Faire un Don
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h3 style="color: var(--primary-blue); margin-bottom: 30px;">
+                    <i class="fas fa-hands-helping"></i> Projets Communautaires 2026
+                </h3>
+                
+                <div class="event-card">
+                    <div class="d-flex flex-wrap">
+                        <div class="event-date">
+                            <div class="event-day">2026</div>
+                            <div class="event-month">Année</div>
+                        </div>
+                        <div class="flex-grow-1">
+                            <span class="event-badge">Projet</span>
+                            <h4 style="color: var(--primary-blue); margin: 10px 0;">Lancement des Projets 2026</h4>
+                            <p style="margin-bottom: 10px;">
+                                <i class="fas fa-map-marker-alt text-danger"></i> Koutaba, Village Bafole
+                            </p>
+                            <p class="text-muted">
+                                <strong>5 projets majeurs :</strong><br>
+                                • Lutte contre le mariage précoce<br>
+                                • Construction de salles de classe<br>
+                                • Agriculture communautaire (poivron, plantain)<br>
+                                • Construction d'un forage<br>
+                                • Construction du temple
+                            </p>
+                            <a href="don.html" class="btn btn-sm" style="background: var(--accent-green); color: white;">
+                                <i class="fas fa-heart"></i> Soutenir les Projets
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activités Régulières -->
+    <section style="padding: 80px 0; background: white;">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 style="font-size: 2.5rem; font-weight: 700; color: var(--primary-blue);">Activités Régulières</h2>
+                <p class="lead">Rejoignez-nous chaque semaine</p>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div style="background: var(--primary-blue); color: white; border-radius: 15px; padding: 30px; text-align: center;">
+                        <div style="font-size: 3rem; color: var(--holy-gold); margin-bottom: 15px;">
+                            <i class="fas fa-calendar-week"></i>
+                        </div>
+                        <h4 class="mb-3">Dimanche</h4>
+                        <p><strong>9h00 - 12h00</strong><br>Culte principal</p>
+                        <p class="mb-0"><strong>8h00 - 9h00</strong><br>École du dimanche</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div style="background: var(--accent-green); color: white; border-radius: 15px; padding: 30px; text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 15px;">
+                            <i class="fas fa-calendar-day"></i>
+                        </div>
+                        <h4 class="mb-3">Mercredi</h4>
+                        <p><strong>6h00 - 7h00</strong><br>Prières matinales</p>
+                        <p class="mb-0"><strong>19h00 - 21h00</strong><br>Étude biblique</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div style="background: var(--holy-gold); color: var(--primary-blue); border-radius: 15px; padding: 30px; text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 15px;">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4 class="mb-3">Samedi</h4>
+                        <p><strong>18h00 - 20h00</strong><br>Réunion des jeunes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section style="padding: 80px 0; background: linear-gradient(135deg, var(--accent-green) 0%, #1e7e34 100%); color: white; text-align: center;">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Ne Manquez Aucun Événement</h2>
+            <p class="lead mb-4">Contactez-nous pour plus d'informations</p>
+            <a href="tel:+237677007708" class="btn btn-light btn-lg me-2" style="padding: 15px 40px; border-radius: 30px; font-weight: 600;">
+                <i class="fas fa-phone"></i> 677 007 708
+            </a>
+            <a href="contact.html" class="btn btn-lg" style="background: var(--holy-gold); color: var(--primary-blue); padding: 15px 40px; border-radius: 30px; font-weight: 600;">
+                <i class="fas fa-envelope"></i> Nous Écrire
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 style="color: var(--holy-gold); margin-bottom: 20px;">
+                        <img src="assets/images/logo.jpg" alt="Logo" style="width:18px;height:18px;object-fit:cover;border-radius:4px;margin-right:8px;vertical-align:middle;"> Paroisse ETE Koutaba
+                    </h5>
+                    <p style="color: rgba(255,255,255,0.8);">
+                        Une communauté de foi au service de Dieu et de l'humanité depuis des générations.
+                    </p>
+                    <div class="mt-3">
+                        <a href="#" style="color: white; font-size: 1.5rem; margin-right: 15px;"><i class="fab fa-facebook"></i></a>
+                        <a href="#" style="color: white; font-size: 1.5rem; margin-right: 15px;"><i class="fab fa-youtube"></i></a>
+                        <a href="#" style="color: white; font-size: 1.5rem;"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <h5 style="color: var(--holy-gold); margin-bottom: 20px;">Liens Rapides</h5>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 10px;"><a href="koutaba-index.html" style="color: rgba(255,255,255,0.8); text-decoration: none;"><i class="fas fa-angle-right"></i> Accueil</a></li>
+                        <li style="margin-bottom: 10px;"><a href="koutaba-about.html" style="color: rgba(255,255,255,0.8); text-decoration: none;"><i class="fas fa-angle-right"></i> À Propos</a></li>
+                        <li style="margin-bottom: 10px;"><a href="koutaba-activities.html" style="color: rgba(255,255,255,0.8); text-decoration: none;"><i class="fas fa-angle-right"></i> Activités</a></li>
+                        <li style="margin-bottom: 10px;"><a href="koutaba-events.html" style="color: rgba(255,255,255,0.8); text-decoration: none;"><i class="fas fa-angle-right"></i> Événements</a></li>
+                        <li style="margin-bottom: 10px;"><a href="contact.html" style="color: rgba(255,255,255,0.8); text-decoration: none;"><i class="fas fa-angle-right"></i> Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <h5 style="color: var(--holy-gold); margin-bottom: 20px;">Contact</h5>
+                    <p style="color: rgba(255,255,255,0.8);">
+                        <i class="fas fa-map-marker-alt" style="color: var(--holy-gold); margin-right: 10px;"></i>
+                        Koutaba, Région de l'Ouest, Cameroun
+                    </p>
+                    <p style="color: rgba(255,255,255,0.8);">
+                        <i class="fas fa-phone" style="color: var(--holy-gold); margin-right: 10px;"></i>
+                        +237 677 007 708
+                    </p>
+                    <p style="color: rgba(255,255,255,0.8);">
+                        <i class="fas fa-envelope" style="color: var(--holy-gold); margin-right: 10px;"></i>
+                        contact@paroisse-koutaba.org
+                    </p>
+                </div>
+            </div>
+            
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); margin-top: 40px; padding-top: 30px; text-align: center;">
+                <p style="color: rgba(255,255,255,0.6); margin: 0;">
+                    &copy; 2026 Paroisse ETE Koutaba. Tous droits réservés. | 
+                    <a href="#" style="color: var(--holy-gold); text-decoration: none;">Politique de confidentialité</a> | 
+                    <a href="/admin/" style="color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.9rem;">Admin</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

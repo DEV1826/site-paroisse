@@ -1,0 +1,81 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin - Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand bg-light mb-4">
+    <div class="container">
+      <a class="navbar-brand" href="#">Koutaba Admin</a>
+      <div>
+        <button id="logoutBtn" class="btn btn-outline-secondary btn-sm">Logout</button>
+      </div>
+    </div>
+  </nav>
+  <div class="container">
+    <h3>Derniers dons</h3>
+    <div class="mb-3">
+      <a href="/api/donations/export" class="btn btn-sm btn-success">Exporter CSV</a>
+      <a href="/admin/upload.html" class="btn btn-sm btn-outline-primary ms-2">Uploads</a>
+      <a href="/admin/pages.html" class="btn btn-sm btn-outline-secondary ms-2">Pages</a>
+    </div>
+    <div id="tableWrap">Chargement…</div>
+  </div>
+  <script>
+    let csrfToken = '';
+
+    async function ensureCsrfToken() {
+      if (csrfToken) return csrfToken;
+      const res = await fetch('/api/csrf-token');
+      if (!res.ok) throw new Error('CSRF init failed');
+      const json = await res.json();
+      csrfToken = json.csrfToken;
+      return csrfToken;
+    }
+
+    async function apiFetch(url, options = {}) {
+      const method = (options.method || 'GET').toUpperCase();
+      const headers = new Headers(options.headers || {});
+      if (!['GET', 'HEAD', 'OPTIONS'].includes(method)) {
+        headers.set('x-csrf-token', await ensureCsrfToken());
+      }
+      return fetch(url, { ...options, headers });
+    }
+
+    function cell(text) {
+      const td = document.createElement('td');
+      td.textContent = text == null ? '' : String(text);
+      return td;
+    }
+
+    async function load() {
+      const res = await apiFetch('/api/donations');
+      if (res.status === 401) return window.location = '/admin/login.html';
+      const rows = await res.json();
+      if (!rows.length) { document.getElementById('tableWrap').innerHTML = '<p>Aucun don.</p>'; return; }
+      const table = document.createElement('table'); table.className = 'table table-sm table-striped';
+      const thead = document.createElement('thead'); thead.innerHTML = '<tr><th>ID</th><th>Nom</th><th>Email</th><th>Montant</th><th>Date</th></tr>';
+      const tbody = document.createElement('tbody');
+      rows.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.appendChild(cell(r.id));
+        tr.appendChild(cell(r.name));
+        tr.appendChild(cell(r.email));
+        tr.appendChild(cell(`${r.amount || ''} ${r.currency || ''}`.trim()));
+        tr.appendChild(cell(r.created_at));
+        tbody.appendChild(tr);
+      });
+      table.appendChild(thead); table.appendChild(tbody);
+      const wrap = document.getElementById('tableWrap'); wrap.innerHTML = ''; wrap.appendChild(table);
+    }
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      await apiFetch('/api/auth/logout', { method: 'POST' });
+      window.location = '/admin/login.html';
+    });
+    load();
+  </script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+const path = require('path');
+require('dotenv').config();
+const express = require('express');
+const session = require('express-session');
+const cors = require('cors');
+const bodyParser = require('express').json;
+const helmet = require('helmet');
+const rateLimit = require('express-rate-limit');
+const morgan = require('morgan');
+const cookieParser = require('cookie-parser');
+const csurf = require('csurf');
+const { createLogger, format, transports } = require('winston');
+const DailyRotateFile = require('winston-daily-rotate-file');
+const authRoutes = require('./routes/auth');
+const donationsRoutes = require('./routes/donations');
+const pagesRoutes = require('./routes/pages');
+const uploadsRoutes = require('./routes/uploads');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+const siteRoot = path.join(__dirname, '..');
+
+// Winston logger
+const logsDir = path.join(__dirname, '..', 'logs');
+try { require('fs').mkdirSync(logsDir, { recursive: true }); } catch (e) {}
+const logger = createLogger({
+  level: process.env.LOG_LEVEL || 'info',
+  format: format.combine(format.timestamp(), format.json()),
+  transports: [
+    new transports.Console(),
+    new DailyRotateFile({
+      filename: path.join(logsDir, 'server-%DATE%.log'),
+      datePattern: 'YYYY-MM-DD',
+      maxFiles: '14d',
+      zippedArchive: true,
+    })
+  ]
+});
+
+// Basic middleware
+const corsOrigin = process.env.CORS_ORIGIN || false;
+app.use(cors({ origin: corsOrigin }));
+app.use(helmet({
+  contentSecurityPolicy: {
+    useDefaults: true,
+    directives: {
+      defaultSrc: ["'self'"],
+      scriptSrc: ["'self'", "'unsafe-inline'", "https://cdn.jsdelivr.net", "https://cdnjs.cloudflare.com", "https://cdn.tiny.cloud"],
+      styleSrc: ["'self'", "'unsafe-inline'", "https://cdn.jsdelivr.net", "https://cdnjs.cloudflare.com", "https://fonts.googleapis.com"],
+      fontSrc: ["'self'", "https://fonts.gstatic.com", "https://cdnjs.cloudflare.com", "data:"],
+      imgSrc: ["'self'", "data:", "blob:", "https:"],
+      connectSrc: ["'self'", "https://cdn.jsdelivr.net", "https://cdn.tiny.cloud"],
+      frameSrc: ["'self'"],
+      objectSrc: ["'none'"],
+      baseUri: ["'self'"],
+      formAction: ["'self'"]
+    }
+  },
+  crossOriginEmbedderPolicy: false
+}));
+app.use(bodyParser());
+app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
+
+// Logging via morgan -> winston
+if (process.env.NODE_ENV !== 'production') {
+  app.use(morgan('dev'));
+} else {
+  app.use(morgan('combined', { stream: { write: (msg) => logger.info(msg.trim()) } }));
+}
+
+// Rate limiter for API endpoints
+const apiLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 200 });
+app.use('/api/', apiLimiter);
+
+// Optionally use Redis for sessions when REDIS_URL is provided
+let sessionOptions = {
+  secret: process.env.SESSION_SECRET || 'dev-only-change-me',
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    secure: (process.env.NODE_ENV === 'production'),
+    httpOnly: true,
+    sameSite: 'lax'
+  }
+};
+if (process.env.REDIS_URL) {
+  try {
+    const RedisStore = require('connect-redis')(session);
+    const { createClient } = require('redis');
+    const client = createClient({ url: process.env.REDIS_URL });
+    client.connect().catch((e) => logger.warn('Redis connect error', e));
+    sessionOptions.store = new RedisStore({ client });
+  } catch (e) {
+    logger.warn('Redis session store not configured', e);
+  }
+}
+app.use(session(sessionOptions));
+
+if (process.env.NODE_ENV === 'production' && !process.env.SESSION_SECRET) {
+  throw new Error('SESSION_SECRET is required in production');
+}
+
+// Protect admin static: require session for admin pages (allow login and auth paths)
+app.use('/admin', (req, res, next) => {
+  const allow = ['/login.html', '/login', '/api/auth', '/api/auth/login', '/api/auth/logout'];
+  if (req.session && req.session.user) return next();
+  if (allow.some(a => req.path.startsWith(a))) return next();
+  // serve login page for unauthenticated requests
+  return res.sendFile(path.join(__dirname, 'public', 'admin', 'login.html'));
+});
+app.use('/admin', express.static(path.join(__dirname, 'public', 'admin')));
+
+// Serve only public web assets and explicit public pages (avoid exposing /server and logs)
+app.use('/assets', express.static(path.join(siteRoot, 'assets')));
+app.get('/', (req, res) => {
+  res.sendFile(path.join(siteRoot, 'koutaba-index.html'));
+});
+
+const publicPages = new Set([
+  'koutaba-index.html',
+  'koutaba-about.html',
+  'koutaba-activities.html',
+  'koutaba-events.html',
+  'contact.html',
+  'don.html',
+  'paroisse_don_complete.html'
+]);
+
+app.get('/:page', (req, res, next) => {
+  const page = req.params.page;
+  if (!publicPages.has(page)) return next();
+  return res.sendFile(path.join(siteRoot, page));
+});
+
+app.use((req, res, next) => {
+  if (req.path.startsWith('/server') || req.path.startsWith('/logs') || req.path.startsWith('/node_modules')) {
+    return res.status(404).send('Not found');
+  }
+  return next();
+});
+
+// CSRF protection for API routes (state-changing requests)
+const csrfProtection = csurf();
+app.get('/api/csrf-token', csrfProtection, (req, res) => {
+  res.json({ csrfToken: req.csrfToken() });
+});
+
+// API routes
+app.use('/api/auth', csrfProtection, authRoutes);
+app.use('/api/donations', csrfProtection, donationsRoutes);
+app.use('/api/pages', csrfProtection, pagesRoutes);
+app.use('/api/uploads', csrfProtection, uploadsRoutes);
+// Public contact form endpoint
+app.use('/api/contacts', csrfProtection, require('./routes/contacts'));
+
+// Simple protected admin page redirect
+app.get('/admin/', (req, res) => {
+  if (!req.session || !req.session.user) return res.sendFile(path.join(__dirname, 'public', 'admin', 'login.html'));
+  res.sendFile(path.join(__dirname, 'public', 'admin', 'dashboard.html'));
+});
+
+// Start server bound to 0.0.0.0 so it's reachable on all interfaces and log the PID
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Server listening on http://localhost:${PORT} (pid ${process.pid})`);
+});
+
+process.on('uncaughtException', (err) => {
+  logger.error('Uncaught exception: ' + (err && err.stack ? err.stack : err));
+});
+process.on('unhandledRejection', (reason) => {
+  logger.error('Unhandled rejection: ' + reason);
+});
+
+// Centralized error handler (JSON API-friendly)
+app.use((err, req, res, next) => {
+  if (err && err.code === 'EBADCSRFTOKEN') {
+    return res.status(403).json({ error: 'Invalid CSRF token' });
+  }
+  logger.error('Unhandled error: ' + (err && err.stack ? err.stack : err));
+  if (res.headersSent) return next(err);
+  res.status(err.status || 500).json({ error: 'Internal server error' });
+});
