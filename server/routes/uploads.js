@@ -3,11 +3,15 @@ const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
 const router = express.Router();
+const sharp = require('sharp');
 
 function ensureAuth(req, res, next) {
   if (!req.session.user) return res.status(401).json({ error: 'Not authenticated' });
   next();
 }
+
+const useCloudinary = Boolean(process.env.CLOUDINARY_URL);
+const cloudinaryFolder = process.env.CLOUDINARY_FOLDER || 'paroisse/uploads';
 
 const uploadsDir = path.join(__dirname, '..', '..', 'assets', 'uploads');
 fs.mkdirSync(uploadsDir, { recursive: true });
@@ -26,14 +30,70 @@ const fileFilter = (req, file, cb) => {
   else cb(new Error('Invalid file type'), false);
 };
 
-const sharp = require('sharp');
-const upload = multer({ storage, fileFilter, limits: { fileSize: 10 * 1024 * 1024 } });
+const upload = multer({
+  storage: useCloudinary ? multer.memoryStorage() : storage,
+  fileFilter,
+  limits: { fileSize: 10 * 1024 * 1024 }
+});
+
+let cloudinary = null;
+if (useCloudinary) {
+  cloudinary = require('cloudinary').v2;
+  cloudinary.config({
+    secure: true
+  });
+}
 
 // resize widths we want to create
 const VARIANT_WIDTHS = [480, 768, 1200];
 
+function getCloudinaryVariants(publicId) {
+  return VARIANT_WIDTHS.map((w) => ({
+    w,
+    url: cloudinary.url(publicId, {
+      width: w,
+      crop: 'limit',
+      fetch_format: 'auto',
+      quality: 'auto',
+      secure: true
+    })
+  }));
+}
+
 router.post('/', ensureAuth, upload.single('file'), async (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'No file uploaded' });
+
+  if (useCloudinary) {
+    try {
+      const ext = path.extname(req.file.originalname).replace('.', '') || 'jpg';
+      const baseName = path.basename(req.file.originalname, path.extname(req.file.originalname)).replace(/[^a-z0-9A-Z.-]/g, '_');
+
+      const uploaded = await new Promise((resolve, reject) => {
+        const stream = cloudinary.uploader.upload_stream({
+          folder: cloudinaryFolder,
+          resource_type: 'image',
+          format: ext,
+          public_id: `${Date.now()}-${baseName}`,
+          overwrite: false
+        }, (err, result) => {
+          if (err) return reject(err);
+          resolve(result);
+        });
+        stream.end(req.file.buffer);
+      });
+
+      const variants = getCloudinaryVariants(uploaded.public_id);
+      return res.json({
+        url: uploaded.secure_url,
+        filename: path.basename(uploaded.public_id),
+        variants
+      });
+    } catch (e) {
+      console.error('Cloudinary upload processing error', e);
+      return res.status(500).json({ error: 'Processing failed' });
+    }
+  }
+
   try {
     const filePath = path.join(uploadsDir, req.file.filename);
     const ext = path.extname(req.file.filename).toLowerCase();
@@ -65,6 +125,28 @@ router.post('/', ensureAuth, upload.single('file'), async (req, res) => {
 
 // List uploaded files (protected)
 router.get('/list', ensureAuth, (req, res) => {
+  if (useCloudinary) {
+    cloudinary.api.resources({
+      type: 'upload',
+      resource_type: 'image',
+      prefix: cloudinaryFolder + '/',
+      max_results: 200
+    }).then((result) => {
+      const out = (result.resources || []).map((r) => ({
+        filename: path.basename(r.public_id),
+        url: r.secure_url,
+        size: r.bytes || 0,
+        mtime: r.created_at,
+        variants: getCloudinaryVariants(r.public_id)
+      }));
+      res.json(out.sort((a, b) => new Date(b.mtime) - new Date(a.mtime)));
+    }).catch((err) => {
+      console.error('Cloudinary list error', err);
+      res.status(500).json({ error: 'Failed to read uploads' });
+    });
+    return;
+  }
+
   const dir = uploadsDir;
   fs.readdir(dir, (err, files) => {
     if (err) return res.status(500).json({ error: 'Failed to read uploads' });

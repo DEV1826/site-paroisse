@@ -595,7 +595,6 @@
         let selectedPayment = '';
         let latestDonation = null;
         let csrfToken = '';
-
         async function ensureCsrfToken() {
             if (csrfToken) return csrfToken;
             const res = await fetch('/api/csrf-token');
@@ -667,9 +666,10 @@
                     message: `Type: ${donationTypeLabel(donationType)} | Tel: ${phone}${prayer ? ' | Intention: ' + prayer : ''}`
                 };
 
+                const token = await ensureCsrfToken();
                 const resp = await fetch('/api/donations', {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: { 'Content-Type': 'application/json', 'x-csrf-token': token },
                     body: JSON.stringify(payload)
                 });
 
@@ -712,6 +712,7 @@
         }
         function downloadReceipt(){ alert('Téléchargement simulé.'); }
         function shareReceipt(){ alert('Partage simulé.'); }
+        ensureCsrfToken().catch(() => {});
     </script>
 </body>
 </html>
