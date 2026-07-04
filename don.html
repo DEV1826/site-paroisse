@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
@@ -153,7 +153,7 @@
                 <ul class="navbar-nav ms-auto align-items-center">
                     <li class="nav-item"><a class="nav-link" href="koutaba-index.html">Accueil</a></li>
                     <li class="nav-item"><a class="nav-link" href="koutaba-about.html">À Propos</a></li>
-                    <li class="nav-item"><a class="nav-link" href="koutaba-activities.html">Activités</a></li>
+                    <li class="nav-item"><a class="nav-link" href="koutaba-activities.html">Programmes</a></li>
                     <li class="nav-item"><a class="nav-link" href="koutaba-events.html">Événements</a></li>
                     <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
                     <li class="nav-item"><a class="nav-link btn-donate-nav active" href="don.html"><i class="fas fa-heart"></i> Faire un Don</a></li>
@@ -557,7 +557,7 @@
                     <ul class="footer-links">
                         <li><a href="koutaba-index.html" class="footer-link"><i class="fas fa-angle-right"></i> Accueil</a></li>
                         <li><a href="koutaba-about.html" class="footer-link"><i class="fas fa-angle-right"></i> À Propos</a></li>
-                        <li><a href="koutaba-activities.html" class="footer-link"><i class="fas fa-angle-right"></i> Activités</a></li>
+                        <li><a href="koutaba-activities.html" class="footer-link"><i class="fas fa-angle-right"></i> Programmes</a></li>
                         <li><a href="koutaba-events.html" class="footer-link"><i class="fas fa-angle-right"></i> Événements</a></li>
                         <li><a href="contact.html" class="footer-link"><i class="fas fa-angle-right"></i> Contact</a></li>
                     </ul>
@@ -575,7 +575,7 @@
                     </p>
                     <p class="footer-text">
                         <i class="fas fa-envelope big-gold me-2"></i>
-                        contact@paroisse-koutaba.org
+                        president@associationete.org
                     </p>
                 </div>
             </div>
@@ -711,7 +711,6 @@
             modal.show();
         }
         function downloadReceipt() {
-            // Préparer le contenu du reçu dans une fenêtre d'impression
             const donorName = document.getElementById('receiptDonor').textContent;
             const amount = document.getElementById('receiptAmount').textContent;
             const txId = document.getElementById('receiptTxId').textContent;
@@ -721,51 +720,43 @@
             const ts = document.getElementById('receiptTimestamp').textContent;
 
             const win = window.open('', '_blank', 'width=700,height=900');
-            win.document.write(`<!DOCTYPE html><html lang="fr"><head>
-<meta charset="UTF-8"><title>Reçu Don — Paroisse ETE Koutaba</title>
-<style>
-  body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; padding: 40px; color: #212529; }
-  .header { text-align: center; border-bottom: 3px solid #1a3a52; padding-bottom: 20px; margin-bottom: 24px; }
-  .header h1 { color: #1a3a52; font-size: 22px; margin: 8px 0 4px; }
-  .header p { color: #6c757d; margin: 0; font-size: 13px; }
-  .badge { display:inline-block; background:#1a3a52; color:white; padding: 4px 12px; border-radius:20px; font-size:12px; margin-bottom:16px; }
-  .row { display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid #f0f0f0; padding-bottom: 10px; }
-  .label { color: #6c757d; font-size: 13px; }
-  .value { font-weight: 600; font-size: 13px; }
-  .amount-box { background: #1a3a52; color: white; text-align: center; padding: 20px; border-radius: 10px; margin: 24px 0; }
-  .amount-box .amt { font-size: 32px; font-weight: 700; }
-  .footer { text-align: center; color: #6c757d; font-size: 12px; margin-top: 32px; border-top: 1px solid #f0f0f0; padding-top: 16px; }
-  .quote { font-style: italic; color: #1a3a52; text-align: center; margin: 16px 0; font-size: 14px; }
-  @media print { body { padding: 20px; } button { display:none; } }
-</style></head><body>
-<div class="header">
-  <div style="font-size:32px">✝</div>
-  <h1>Paroisse ETE Koutaba</h1>
-  <p>Congrégation Baptiste Camerounaise — Koutaba, Région de l'Ouest</p>
-</div>
-<div style="text-align:center"><span class="badge">REÇU DE DON OFFICIEL</span></div>
-<div class="row"><span class="label">N° Transaction</span><span class="value" style="font-family:monospace">${txId}</span></div>
-<div class="row"><span class="label">Date</span><span class="value">${date}</span></div>
-<div class="row"><span class="label">Donateur</span><span class="value">${donorName}</span></div>
-<div class="row"><span class="label">Type de don</span><span class="value">${type}</span></div>
-<div class="row"><span class="label">Méthode de paiement</span><span class="value">${method}</span></div>
-<div class="amount-box">
-  <div style="font-size:13px;opacity:.8;margin-bottom:4px">MONTANT TOTAL</div>
-  <div class="amt">${amount}</div>
-</div>
-<p class="quote">"Que Dieu vous bénisse abondamment pour votre générosité"</p>
-<div class="footer">
-  Reçu généré le ${ts}<br>
-  contact@paroisse-koutaba.org &nbsp;|&nbsp; +237 677 007 708
-</div>
-<br>
-<div style="text-align:center">
-  <button onclick="window.print()" style="background:#1a3a52;color:white;border:none;padding:10px 28px;border-radius:6px;font-size:15px;cursor:pointer">
-    Imprimer / Enregistrer PDF
-  </button>
-</div>
-</body></html>`);
-            win.document.close();
+            if (!win) { alert('Autorisez les popups pour télécharger le reçu.'); return; }
+
+            // Build DOM directly to avoid </script> parser issues with multiline template literals
+            const doc = win.document;
+            doc.open();
+            doc.write('<!DOCTYPE html><html lang="fr">');
+            doc.write('<head><meta charset="UTF-8"><title>Reçu Don</title>');
+            doc.write('<style>');
+            doc.write('body{font-family:Segoe UI,Arial,sans-serif;margin:0;padding:40px;color:#212529}');
+            doc.write('.hdr{text-align:center;border-bottom:3px solid #1a3a52;padding-bottom:20px;margin-bottom:24px}');
+            doc.write('.hdr h1{color:#1a3a52;font-size:22px;margin:8px 0 4px}.hdr p{color:#6c757d;margin:0;font-size:13px}');
+            doc.write('.badge{display:inline-block;background:#1a3a52;color:white;padding:4px 12px;border-radius:20px;font-size:12px;margin-bottom:16px}');
+            doc.write('.rw{display:flex;justify-content:space-between;margin-bottom:10px;border-bottom:1px solid #f0f0f0;padding-bottom:10px}');
+            doc.write('.lbl{color:#6c757d;font-size:13px}.val{font-weight:600;font-size:13px}');
+            doc.write('.amt-box{background:#1a3a52;color:white;text-align:center;padding:20px;border-radius:10px;margin:24px 0}');
+            doc.write('.amt-box .amt{font-size:32px;font-weight:700}');
+            doc.write('.ftr{text-align:center;color:#6c757d;font-size:12px;margin-top:32px;border-top:1px solid #f0f0f0;padding-top:16px}');
+            doc.write('.qt{font-style:italic;color:#1a3a52;text-align:center;margin:16px 0;font-size:14px}');
+            doc.write('@media print{body{padding:20px}button{display:none}}');
+            doc.write('<\/style><\/head><body>');
+            doc.write('<div class="hdr"><div style="font-size:32px">&#x271D;<\/div>');
+            doc.write('<h1>Paroisse ETE Koutaba<\/h1>');
+            doc.write('<p>Congrégation Baptiste Camerounaise — Koutaba, Région de l\'Ouest<\/p><\/div>');
+            doc.write('<div style="text-align:center"><span class="badge">REÇU DE DON OFFICIEL<\/span><\/div>');
+            doc.write('<div class="rw"><span class="lbl">N° Transaction<\/span><span class="val" style="font-family:monospace">' + txId + '<\/span><\/div>');
+            doc.write('<div class="rw"><span class="lbl">Date<\/span><span class="val">' + date + '<\/span><\/div>');
+            doc.write('<div class="rw"><span class="lbl">Donateur<\/span><span class="val">' + donorName + '<\/span><\/div>');
+            doc.write('<div class="rw"><span class="lbl">Type de don<\/span><span class="val">' + type + '<\/span><\/div>');
+            doc.write('<div class="rw"><span class="lbl">Méthode de paiement<\/span><span class="val">' + method + '<\/span><\/div>');
+            doc.write('<div class="amt-box"><div style="font-size:13px;opacity:.8;margin-bottom:4px">MONTANT TOTAL<\/div>');
+            doc.write('<div class="amt">' + amount + '<\/div><\/div>');
+            doc.write('<p class="qt">"Que Dieu vous bénisse abondamment pour votre générosité"<\/p>');
+            doc.write('<div class="ftr">Reçu généré le ' + ts + '<br>president@associationete.org &nbsp;|&nbsp; +237 677 007 708<\/div>');
+            doc.write('<br><div style="text-align:center">');
+            doc.write('<button onclick="window.print()" style="background:#1a3a52;color:white;border:none;padding:10px 28px;border-radius:6px;font-size:15px;cursor:pointer">Imprimer \/ Enregistrer PDF<\/button>');
+            doc.write('<\/div><\/body><\/html>');
+            doc.close();
             win.focus();
         }
         function shareReceipt() {
