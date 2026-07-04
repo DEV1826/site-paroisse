@@ -1,63 +1,180 @@
-<!doctype html>
-<html>
+﻿<!doctype html>
+<html lang="fr">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Admin - Edit Page</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin — Éditeur de page</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/admin/admin.css">
   <script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
 </head>
 <body>
-  <div class="container py-4">
-    <a href="/admin/pages.html" class="btn btn-sm btn-outline-secondary mb-3">← Retour</a>
-    <h4 id="titleArea">Nouvelle page</h4>
-    <form id="pageForm">
-      <div class="mb-3">
-        <label class="form-label">Slug (ex: koutaba-index)</label>
-        <input name="slug" class="form-control" required>
-      </div>
-      <div class="mb-3">
-        <label class="form-label">Titre</label>
-        <input name="title" class="form-control">
-      </div>
-      <div class="mb-3">
-        <label class="form-label">Contenu</label>
-        <textarea id="content" name="content"></textarea>
-      </div>
-      <button class="btn btn-primary">Enregistrer</button>
-    </form>
+
+<aside class="sidebar" id="sidebar">
+  <a class="sidebar-brand" href="/admin/">
+    <div class="sidebar-brand-icon">
+      <img src="/assets/images/logo.jpg" alt="Logo" onerror="this.style.display='none'">
+    </div>
+    <div class="sidebar-brand-text">Koutaba Admin<small>Paroisse ETE</small></div>
+  </a>
+  <nav class="sidebar-nav">
+    <div class="nav-label">Navigation</div>
+    <a class="nav-link" href="/admin/"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+    <a class="nav-link active" href="/admin/pages.html"><i class="fas fa-file-alt"></i> Pages</a>
+    <a class="nav-link" href="/admin/upload.html"><i class="fas fa-images"></i> Médias</a>
+    <a class="nav-link" href="/admin/contacts.html"><i class="fas fa-envelope"></i> Contacts</a>
+    <div class="nav-label">Site</div>
+    <a class="nav-link" href="/" target="_blank"><i class="fas fa-external-link-alt"></i> Voir le site</a>
+  </nav>
+  <div class="sidebar-footer">
+    <a class="nav-link" href="#" id="logoutBtn" style="color:rgba(255,255,255,.6)!important">
+      <i class="fas fa-sign-out-alt"></i> Déconnexion
+    </a>
+  </div>
+</aside>
+<div class="sidebar-overlay" id="overlay"></div>
+
+<div class="main-wrap">
+  <div class="topbar">
+    <div class="d-flex align-items-center gap-3">
+      <button class="btn btn-sm d-md-none" id="menuBtn" style="border:none;background:none;font-size:20px;color:#1a3a52">
+        <i class="fas fa-bars"></i>
+      </button>
+      <span class="topbar-title" id="topbarTitle">Nouvelle page</span>
+    </div>
+    <div class="topbar-actions">
+      <a href="/admin/pages.html" class="btn btn-sm btn-outline-secondary">
+        <i class="fas fa-arrow-left me-1"></i>Retour
+      </a>
+      <button class="btn btn-sm btn-primary" id="saveBtn">
+        <i class="fas fa-save me-1"></i>Enregistrer
+      </button>
+    </div>
   </div>
 
-<!-- Uploads modal + styles -->
-<style>
-#uploadsModal { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:9999; align-items:center; justify-content:center; }
-#uploadsModal .box{ background:#fff; max-width:900px; width:90%; padding:20px; border-radius:6px; max-height:80vh; overflow:auto; }
-.upload-item{ display:flex; align-items:center; gap:12px; margin-bottom:8px; }
-.upload-item img{ max-width:120px; max-height:80px; border:1px solid #ddd; padding:2px; }
-.small-controls{ display:flex; gap:10px; align-items:center; margin-bottom:10px; }
-</style>
+  <div class="content">
+    <form id="pageForm">
+      <div class="row g-3">
+        <!-- Left column -->
+        <div class="col-12 col-lg-8">
+          <div class="card mb-3">
+            <div class="card-header"><i class="fas fa-heading me-2" style="color:#1a3a52"></i>Titre</div>
+            <div class="card-body">
+              <input name="title" class="form-control" placeholder="Titre de la page" style="font-size:18px;font-weight:600;border:none;padding:0;outline:none;box-shadow:none" id="titleInput">
+            </div>
+          </div>
 
-<div id="uploadsModal" role="dialog" aria-hidden="true">
-  <div class="box">
-    <div class="d-flex justify-content-between align-items-center mb-2">
-      <h5>Insérer une image</h5>
-      <button class="btn btn-sm btn-outline-secondary" onclick="closeUploadsModal()">Fermer</button>
-    </div>
+          <div class="card">
+            <div class="card-header">
+              <span><i class="fas fa-align-left me-2" style="color:#1a3a52"></i>Contenu</span>
+              <button type="button" class="btn btn-sm btn-outline-secondary" onclick="showUploadsModal()">
+                <i class="fas fa-images me-1"></i>Images
+              </button>
+            </div>
+            <div class="card-body p-0">
+              <textarea id="content" name="content"></textarea>
+            </div>
+          </div>
+        </div>
 
-    <div class="small-controls">
-      <label class="form-check form-check-inline"><input id="optResponsive" class="form-check-input" type="checkbox" checked> <span class="form-check-label">Responsive (class="img-fluid")</span></label>
-      <label class="form-check form-check-inline"><input id="optLazy" class="form-check-input" type="checkbox" checked> <span class="form-check-label">Lazy loading (loading="lazy")</span></label>
-    </div>
+        <!-- Right column -->
+        <div class="col-12 col-lg-4">
+          <div class="card mb-3">
+            <div class="card-header"><i class="fas fa-link me-2" style="color:#1a3a52"></i>URL Slug</div>
+            <div class="card-body">
+              <div class="input-group">
+                <span class="input-group-text" style="font-size:12px;color:#6c757d">/</span>
+                <input name="slug" class="form-control" placeholder="mon-slug" required style="font-family:monospace;font-size:13px">
+              </div>
+              <small class="text-muted">Identifiant unique de la page (minuscules, tirets)</small>
+            </div>
+          </div>
 
-    <form id="uploadSmallForm" class="mb-3">
-      <div class="input-group">
-        <input type="file" name="file" accept="image/*" class="form-control" required>
-        <button class="btn btn-primary">Téléverser</button>
+          <div class="card">
+            <div class="card-header"><i class="fas fa-info-circle me-2" style="color:#1a3a52"></i>Informations</div>
+            <div class="card-body">
+              <div id="pageInfo" class="text-muted" style="font-size:13px">
+                Nouvelle page, pas encore sauvegardée.
+              </div>
+              <hr class="my-3">
+              <button type="submit" class="btn btn-primary w-100">
+                <i class="fas fa-save me-2"></i>Enregistrer
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
-      <div id="uploadSmallStatus" class="mt-2"></div>
     </form>
-    <div id="uploadsList">Chargement…</div>
   </div>
 </div>
+
+<!-- Uploads modal -->
+<style>
+#uploadsModal {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,.5); z-index: 9999;
+  align-items: center; justify-content: center;
+}
+#uploadsModal .modal-box {
+  background: white; max-width: 860px; width: 90%;
+  border-radius: 12px; max-height: 85vh;
+  display: flex; flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0,0,0,.3);
+}
+.modal-box-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid #f0f0f0;
+  display: flex; align-items: center; justify-content: space-between;
+  font-weight: 600; font-size: 15px;
+}
+.modal-box-body { padding: 16px; overflow-y: auto; flex: 1; }
+.modal-opts { display: flex; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
+.upload-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px; border-radius: 8px; margin-bottom: 8px;
+  border: 1px solid #f0f0f0; transition: background .15s;
+}
+.upload-item:hover { background: #f8f9fa; }
+.upload-item img { width: 80px; height: 56px; object-fit: cover; border-radius: 6px; border: 1px solid #e9ecef; flex-shrink: 0; }
+.upload-item-info { flex: 1; min-width: 0; }
+.upload-item-name { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.upload-item-meta { font-size: 11px; color: #6c757d; }
+.upload-item-actions { display: flex; gap: 6px; flex-shrink: 0; }
+</style>
+
+<div id="uploadsModal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-box-header">
+      <span><i class="fas fa-images me-2" style="color:#1a3a52"></i>Insérer une image</span>
+      <button class="btn btn-sm btn-outline-secondary" onclick="closeUploadsModal()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-box-body">
+      <div class="modal-opts">
+        <label class="form-check">
+          <input id="optResponsive" class="form-check-input" type="checkbox" checked>
+          <span class="form-check-label" style="font-size:13px">Responsive (img-fluid)</span>
+        </label>
+        <label class="form-check">
+          <input id="optLazy" class="form-check-input" type="checkbox" checked>
+          <span class="form-check-label" style="font-size:13px">Lazy loading</span>
+        </label>
+      </div>
+      <!-- Quick upload -->
+      <div class="upload-zone mb-3" id="modalDropZone" style="padding:16px">
+        <i class="fas fa-cloud-upload-alt d-block mb-1" style="font-size:20px"></i>
+        <div style="font-size:13px;font-weight:600">Glissez une image ou cliquez</div>
+        <input type="file" id="modalFileInput" accept="image/*" class="d-none">
+      </div>
+      <div id="uploadSmallStatus" class="mb-2" style="font-size:13px"></div>
+      <div id="uploadsList">
+        <div class="text-center py-3 text-muted"><i class="fas fa-spinner fa-spin me-2"></i>Chargement…</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
 
 <script>
   let csrfToken = '';
@@ -80,99 +197,182 @@
     return fetch(url, { ...options, headers });
   }
 
+  function toast(msg, type = '') {
+    const el = document.createElement('div');
+    el.className = 'toast-msg' + (type ? ' ' + type : '');
+    el.textContent = msg;
+    document.getElementById('toastContainer').appendChild(el);
+    setTimeout(() => el.remove(), 3500);
+  }
+
   tinymce.init({
-    selector:'#content',
-    height: 400,
-    toolbar: 'undo redo | bold italic | alignleft aligncenter alignright | bullist numlist | insertFromUploads | image | link',
+    selector: '#content',
+    height: 480,
+    menubar: false,
+    toolbar: 'undo redo | bold italic underline | alignleft aligncenter alignright | bullist numlist | link image | code',
     setup: function(editor) {
       editor.ui.registry.addButton('insertFromUploads', {
-        text: 'Images',
+        icon: 'image', tooltip: 'Images',
         onAction: function() { showUploadsModal(); }
       });
     },
-    images_upload_handler: function (blobInfo, success, failure) {
-      const fd = new FormData();
-      fd.append('file', blobInfo.blob(), blobInfo.filename());
-      apiFetch('/api/uploads', { method:'POST', body: fd }).then(r => r.json()).then(j => {
-        if (j.url) success(location.origin + j.url); else failure('Upload failed');
-      }).catch(e => failure('Upload error'));
+    images_upload_handler: function(blobInfo, progress) {
+      return new Promise((resolve, reject) => {
+        const fd = new FormData();
+        fd.append('file', blobInfo.blob(), blobInfo.filename());
+        apiFetch('/api/uploads', { method: 'POST', body: fd })
+          .then(r => r.json())
+          .then(j => { if (j.url) resolve(location.origin + j.url); else reject('Upload failed'); })
+          .catch(e => reject('Upload error'));
+      });
     }
   });
 
-  function showUploadsModal(){ document.getElementById('uploadsModal').style.display = 'flex'; loadUploadsList(); }
-  function closeUploadsModal(){ document.getElementById('uploadsModal').style.display = 'none'; }
+  // Uploads modal
+  function showUploadsModal() {
+    document.getElementById('uploadsModal').style.display = 'flex';
+    loadUploadsList();
+  }
+  function closeUploadsModal() {
+    document.getElementById('uploadsModal').style.display = 'none';
+  }
+  document.getElementById('uploadsModal').addEventListener('click', (e) => {
+    if (e.target === document.getElementById('uploadsModal')) closeUploadsModal();
+  });
 
-  async function loadUploadsList(){
+  // Modal drop zone
+  const modalDrop = document.getElementById('modalDropZone');
+  const modalInput = document.getElementById('modalFileInput');
+  modalDrop.addEventListener('click', () => modalInput.click());
+  modalDrop.addEventListener('dragover', (e) => { e.preventDefault(); modalDrop.classList.add('dragover'); });
+  modalDrop.addEventListener('dragleave', () => modalDrop.classList.remove('dragover'));
+  modalDrop.addEventListener('drop', (e) => {
+    e.preventDefault(); modalDrop.classList.remove('dragover');
+    if (e.dataTransfer.files[0]) uploadModalFile(e.dataTransfer.files[0]);
+  });
+  modalInput.addEventListener('change', () => { if (modalInput.files[0]) uploadModalFile(modalInput.files[0]); });
+
+  async function uploadModalFile(file) {
+    const status = document.getElementById('uploadSmallStatus');
+    status.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Téléversement…';
+    const fd = new FormData(); fd.append('file', file);
+    const res = await apiFetch('/api/uploads', { method: 'POST', body: fd });
+    const j = await res.json();
+    if (!res.ok) { status.innerHTML = `<span class="text-danger">${j.error || res.status}</span>`; return; }
+    status.innerHTML = `<span class="text-success"><i class="fas fa-check me-1"></i>${j.filename}</span>`;
+    modalInput.value = '';
+    loadUploadsList();
+  }
+
+  async function loadUploadsList() {
     const res = await apiFetch('/api/uploads/list');
     if (res.status === 401) return window.location = '/admin/login.html';
     const files = await res.json();
     const wrap = document.getElementById('uploadsList');
     wrap.innerHTML = '';
-    if (!files.length) { wrap.innerHTML = '<p>Aucun fichier.</p>'; return; }
+    if (!files.length) { wrap.innerHTML = '<p class="text-center text-muted py-3">Aucun fichier.</p>'; return; }
     files.forEach(f => {
-      const div = document.createElement('div'); div.className = 'upload-item';
-      const sizeKB = f.size ? (f.size/1024).toFixed(1) + ' KB' : '';
+      const div = document.createElement('div');
+      div.className = 'upload-item';
+      const sizeKB = f.size ? (f.size / 1024).toFixed(1) + ' KB' : '';
       const variantsAttr = encodeURIComponent(JSON.stringify(f.variants || []));
-      div.innerHTML = `<img loading="lazy" src="${f.url}" alt="${f.filename}"><div class="meta"><div><strong>${f.filename}</strong></div><div class="text-muted">${sizeKB}</div></div><div class="actions" style="margin-left:auto"><button class="btn btn-sm btn-outline-secondary me-2" data-url="${location.origin+f.url}">Ouvrir</button><button class="btn btn-sm btn-primary insert-btn" data-url="${location.origin+f.url}" data-variants="${variantsAttr}">Insérer</button></div>`;
+      div.innerHTML = `
+        <img loading="lazy" src="${f.url}" alt="${f.filename}">
+        <div class="upload-item-info">
+          <div class="upload-item-name">${f.filename}</div>
+          <div class="upload-item-meta">${sizeKB}</div>
+        </div>
+        <div class="upload-item-actions">
+          <a href="${location.origin + f.url}" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fas fa-external-link-alt"></i></a>
+          <button class="btn btn-sm btn-primary insert-btn" data-url="${location.origin + f.url}" data-variants="${variantsAttr}">
+            <i class="fas fa-plus"></i> Insérer
+          </button>
+        </div>
+      `;
       wrap.appendChild(div);
     });
     wrap.querySelectorAll('.insert-btn').forEach(b => b.addEventListener('click', (e) => {
-      const url = e.target.getAttribute('data-url');
-      const variants = JSON.parse(decodeURIComponent(e.target.getAttribute('data-variants') || '[]'));
+      const url = e.currentTarget.getAttribute('data-url');
+      const variants = JSON.parse(decodeURIComponent(e.currentTarget.getAttribute('data-variants') || '[]'));
       const resp = document.getElementById('optResponsive').checked;
       const lazy = document.getElementById('optLazy').checked;
-
-      let imgTag = `<img src="${url}"`;
+      let img = `<img src="${url}"`;
       if (variants && variants.length) {
         const srcset = variants.map(v => `${location.origin + v.url} ${v.w}w`).join(', ');
-        imgTag += ` srcset="${srcset}" sizes="(max-width: 768px) 100vw, 768px"`;
+        img += ` srcset="${srcset}" sizes="(max-width: 768px) 100vw, 768px"`;
       }
-      if (resp) imgTag += ` class="img-fluid"`;
-      if (lazy) imgTag += ` loading="lazy"`;
-      imgTag += ` alt="">`;
-
-      tinymce.activeEditor.insertContent(imgTag);
+      if (resp) img += ` class="img-fluid"`;
+      if (lazy) img += ` loading="lazy"`;
+      img += ` alt="">`;
+      tinymce.activeEditor.insertContent(img);
       closeUploadsModal();
     }));
   }
 
+  // Load page data if editing
   const params = new URLSearchParams(location.search);
   const id = params.get('id');
   if (id) {
-    document.getElementById('titleArea').textContent = 'Éditer la page #' + id;
+    document.getElementById('topbarTitle').textContent = 'Modifier la page';
     apiFetch('/api/pages/' + id).then(r => r.json()).then(data => {
       document.querySelector('[name=slug]').value = data.slug || '';
       document.querySelector('[name=title]').value = data.title || '';
-      tinymce.get('content').setContent(data.content || '');
-    });
+      document.getElementById('titleInput').value = data.title || '';
+      const updated = data.updated_at ? new Date(data.updated_at).toLocaleDateString('fr-FR') : '—';
+      document.getElementById('pageInfo').innerHTML = `
+        <div><strong>ID :</strong> #${data.id}</div>
+        <div><strong>Modifié :</strong> ${updated}</div>
+        <div><strong>Slug :</strong> <code>${data.slug || '—'}</code></div>
+      `;
+      if (tinymce.get('content')) {
+        tinymce.get('content').setContent(data.content || '');
+      } else {
+        document.querySelector('[name=content]').value = data.content || '';
+      }
+    }).catch(() => toast('Impossible de charger la page', 'error'));
   }
-  document.getElementById('pageForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const body = { slug: e.target.slug.value, title: e.target.title.value, content: tinymce.get('content').getContent() };
-    if (id) {
-      await apiFetch('/api/pages/' + id, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
-    } else {
-      await apiFetch('/api/pages', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
-    }
-    window.location = '/admin/pages.html';
+
+  // Sync title input → name=title hidden (TinyMCE holds content)
+  document.getElementById('titleInput').addEventListener('input', (e) => {
+    document.querySelector('[name=title]').value = e.target.value;
   });
 
-  document.addEventListener('DOMContentLoaded', function(){
-    const uform = document.getElementById('uploadSmallForm');
-    if (uform){
-      uform.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const fd = new FormData(e.target);
-        const status = document.getElementById('uploadSmallStatus'); status.textContent = 'Téléversement…';
-        const res = await apiFetch('/api/uploads', { method: 'POST', body: fd });
-        const j = await res.json();
-        if (!res.ok) { status.textContent = 'Erreur: ' + (j.error || res.status); return; }
-        let info = `Téléversé: <a href="${j.url}" target="_blank">${j.filename}</a>`;
-        if (j.variants && j.variants.length) info += ` <small class="text-muted">(${j.variants.map(v=>v.w).join(',')}w)</small>`;
-        status.innerHTML = info;
-        loadUploadsList();
-      });
+  // Save
+  document.getElementById('pageForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('saveBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Sauvegarde…';
+    const body = {
+      slug: e.target.slug.value,
+      title: document.getElementById('titleInput').value || e.target.title.value,
+      content: tinymce.get('content') ? tinymce.get('content').getContent() : e.target.content.value
+    };
+    try {
+      if (id) {
+        await apiFetch('/api/pages/' + id, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      } else {
+        await apiFetch('/api/pages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      }
+      toast('Page enregistrée !', 'success');
+      setTimeout(() => window.location = '/admin/pages.html', 800);
+    } catch (err) {
+      toast('Erreur lors de la sauvegarde', 'error');
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-save me-1"></i>Enregistrer';
     }
+  });
+
+  document.getElementById('saveBtn').addEventListener('click', () => {
+    document.getElementById('pageForm').dispatchEvent(new Event('submit', { cancelable: true }));
+  });
+
+  document.getElementById('menuBtn').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
+  document.getElementById('overlay').addEventListener('click', () => document.getElementById('sidebar').classList.remove('open'));
+  document.getElementById('logoutBtn').addEventListener('click', async (e) => {
+    e.preventDefault();
+    await apiFetch('/api/auth/logout', { method: 'POST' });
+    window.location = '/admin/login.html';
   });
 </script>
 </body>

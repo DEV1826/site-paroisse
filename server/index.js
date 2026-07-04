@@ -8,7 +8,7 @@ const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const morgan = require('morgan');
 const cookieParser = require('cookie-parser');
-const csurf = require('csurf');
+const { doubleCsrf } = require('csrf-csrf');
 const { createLogger, format, transports } = require('winston');
 const DailyRotateFile = require('winston-daily-rotate-file');
 const authRoutes = require('./routes/auth');
@@ -60,7 +60,6 @@ app.use(helmet({
 }));
 app.use(bodyParser());
 app.use(express.urlencoded({ extended: true }));
-app.use(cookieParser());
 
 // Logging via morgan -> winston
 if (process.env.NODE_ENV !== 'production') {
@@ -73,9 +72,30 @@ if (process.env.NODE_ENV !== 'production') {
 const apiLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 200 });
 app.use('/api/', apiLimiter);
 
+// CSRF protection via double-submit cookie (csrf-csrf)
+const { generateCsrfToken, doubleCsrfProtection, invalidCsrfTokenError } = doubleCsrf({
+  getSecret: (req) => process.env.SESSION_SECRET || 'dev-only-change-me',
+  getSessionIdentifier: (req) => req.session.id,
+  cookieName: 'x-csrf-token',
+  cookieOptions: {
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+    httpOnly: true
+  },
+  getTokenFromRequest: (req) => req.headers['x-csrf-token']
+});
+
 // Optionally use Redis for sessions when REDIS_URL is provided
+const SESSION_SECRET_DEFAULT = 'dev-only-change-me';
+const sessionSecret = process.env.SESSION_SECRET || SESSION_SECRET_DEFAULT;
+if (sessionSecret === SESSION_SECRET_DEFAULT) {
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('SESSION_SECRET must be set to a strong random value in production');
+  }
+  logger.warn('SESSION_SECRET is using the insecure default — set it in .env before any real deployment');
+}
 let sessionOptions = {
-  secret: process.env.SESSION_SECRET || 'dev-only-change-me',
+  secret: sessionSecret,
   resave: false,
   saveUninitialized: false,
   cookie: {
@@ -96,10 +116,7 @@ if (process.env.REDIS_URL) {
   }
 }
 app.use(session(sessionOptions));
-
-if (process.env.NODE_ENV === 'production' && !process.env.SESSION_SECRET) {
-  throw new Error('SESSION_SECRET is required in production');
-}
+app.use(cookieParser()); // must be after express-session (csrf-csrf requirement)
 
 // Protect admin static: require session for admin pages (allow login and auth paths)
 app.use('/admin', (req, res, next) => {
@@ -123,8 +140,7 @@ const publicPages = new Set([
   'koutaba-activities.html',
   'koutaba-events.html',
   'contact.html',
-  'don.html',
-  'paroisse_don_complete.html'
+  'don.html'
 ]);
 
 app.get('/:page', (req, res, next) => {
@@ -135,29 +151,37 @@ app.get('/:page', (req, res, next) => {
 
 app.use((req, res, next) => {
   if (req.path.startsWith('/server') || req.path.startsWith('/logs') || req.path.startsWith('/node_modules')) {
-    return res.status(404).send('Not found');
+    return res.status(404).sendFile(path.join(siteRoot, '404.html'));
   }
   return next();
 });
 
-// CSRF protection for API routes (state-changing requests)
-const csrfProtection = csurf();
-app.get('/api/csrf-token', csrfProtection, (req, res) => {
-  res.json({ csrfToken: req.csrfToken() });
+// CSRF token endpoint — touch session to get a stable ID before generating the token
+// (saveUninitialized:false would otherwise give a different session ID every request)
+app.get('/api/csrf-token', (req, res) => {
+  if (!req.session.csrfInit) req.session.csrfInit = true;
+  req.session.save(() => {
+    res.json({ csrfToken: generateCsrfToken(req, res) });
+  });
 });
 
-// API routes
-app.use('/api/auth', csrfProtection, authRoutes);
-app.use('/api/donations', csrfProtection, donationsRoutes);
-app.use('/api/pages', csrfProtection, pagesRoutes);
-app.use('/api/uploads', csrfProtection, uploadsRoutes);
+// API routes — protected by double-submit CSRF
+app.use('/api/auth', doubleCsrfProtection, authRoutes);
+app.use('/api/donations', doubleCsrfProtection, donationsRoutes);
+app.use('/api/pages', doubleCsrfProtection, pagesRoutes);
+app.use('/api/uploads', doubleCsrfProtection, uploadsRoutes);
 // Public contact form endpoint
-app.use('/api/contacts', csrfProtection, require('./routes/contacts'));
+app.use('/api/contacts', doubleCsrfProtection, require('./routes/contacts'));
 
 // Simple protected admin page redirect
 app.get('/admin/', (req, res) => {
   if (!req.session || !req.session.user) return res.sendFile(path.join(__dirname, 'public', 'admin', 'login.html'));
   res.sendFile(path.join(__dirname, 'public', 'admin', 'dashboard.html'));
+});
+
+// Custom 404 — must be after all routes
+app.use((req, res) => {
+  res.status(404).sendFile(path.join(siteRoot, '404.html'));
 });
 
 // Start server bound to 0.0.0.0 so it's reachable on all interfaces and log the PID
@@ -174,7 +198,7 @@ process.on('unhandledRejection', (reason) => {
 
 // Centralized error handler (JSON API-friendly)
 app.use((err, req, res, next) => {
-  if (err && err.code === 'EBADCSRFTOKEN') {
+  if (err === invalidCsrfTokenError || (err && err.code === 'EBADCSRFTOKEN')) {
     return res.status(403).json({ error: 'Invalid CSRF token' });
   }
   logger.error('Unhandled error: ' + (err && err.stack ? err.stack : err));
