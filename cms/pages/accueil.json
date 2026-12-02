@@ -1,0 +1,313 @@
+{
+  "slug": "accueil",
+  "title": "Paroisse ETE Koutaba — Transformer par la prière et l'Évangile",
+  "path": "/koutaba-index.html",
+  "system": true,
+  "status": "published",
+  "meta": {
+    "description": "Depuis 2016, le Ministère ETE (Elpida Thou Ethnos) accompagne les familles du Département du Noun au Cameroun : éducation, santé, protection de l'enfance et annonce de l'Évangile."
+  },
+  "menu": {
+    "show": true,
+    "label": "Accueil",
+    "order": 1,
+    "icon": "",
+    "highlight": false
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "type": "hero",
+      "data": {
+        "badge": "Congrégation Baptiste Camerounaise",
+        "badgeIcon": "cross",
+        "badgeTone": "gold",
+        "title": "Transformer par la prière et",
+        "titleAccent": "l'Évangile",
+        "text": "Depuis 2022, l'Association **Elpida Thou Ethnos (ETE)** accompagne les familles du Département du Noun, au Cameroun — par l'éducation, la santé, la protection de l'enfance, et l'annonce patiente et respectueuse de l'Évangile.",
+        "meta": "Koutaba, Département du Noun",
+        "image": "assets/images/ecole/photo_13_2026-02-17_13-52-43.jpg",
+        "imageAlt": "Élèves du Complexe Scolaire Baptiste Zoé à Koutaba",
+        "chips": [
+          {
+            "icon": "calendar-heart",
+            "tone": "gold",
+            "title": "Depuis 2016",
+            "text": "au service du Noun"
+          },
+          {
+            "icon": "school",
+            "tone": "green",
+            "title": "COSBAZOK",
+            "text": "école ouverte en 2022"
+          }
+        ],
+        "buttons": [
+          {
+            "label": "Nous rejoindre",
+            "href": "/contact.html",
+            "icon": "hand-heart",
+            "style": "primary"
+          },
+          {
+            "label": "Découvrir notre histoire",
+            "href": "/koutaba-about.html",
+            "icon": "book-open",
+            "style": "outline"
+          }
+        ]
+      }
+    },
+    {
+      "id": "vision",
+      "type": "intro",
+      "data": {
+        "badge": "Vision Noun 2040",
+        "badgeIcon": "telescope",
+        "title": "Une vision pour 2040",
+        "text": "D'ici 2040, nous voulons voir des communautés de disciples enracinées et autonomes à travers tout le Noun, portées par des écoles, un centre de santé, et une nouvelle génération d'ouvriers bamoun formés à poursuivre cette œuvre bien au-delà de nous-mêmes.",
+        "highlight": "Nous croyons qu'annoncer l'Évangile et servir concrètement une famille ne sont jamais deux choses séparées."
+      }
+    },
+    {
+      "id": "programmes",
+      "type": "features",
+      "data": {
+        "title": "Nos programmes",
+        "subtitle": "Neuf axes d'action, une seule conviction : servir la personne entière.",
+        "layout": "list",
+        "columns": "2",
+        "items": [
+          {
+            "icon": "school",
+            "tone": "primary",
+            "title": "COSBAZOK",
+            "text": "Une éducation bilingue de qualité, ouverte à tous les enfants du Noun, sans condition religieuse.",
+            "href": "/cosbazok.html"
+          },
+          {
+            "icon": "book-open-text",
+            "tone": "primary",
+            "title": "Institut Biblique Zoé",
+            "text": "Nous formons des disciples capables, à leur tour, d'enseigner et d'accompagner d'autres personnes.",
+            "href": "/koutaba-activities.html"
+          },
+          {
+            "icon": "sprout",
+            "tone": "primary",
+            "title": "Agriculture & Autonomie",
+            "text": "Nous accompagnons les familles vers plus d'indépendance économique, un rempart contre les vulnérabilités.",
+            "href": "/koutaba-activities.html"
+          },
+          {
+            "icon": "shield-check",
+            "tone": "primary",
+            "title": "Protection de l'enfance",
+            "text": "Un engagement particulier pour les filles exposées au risque du mariage précoce.",
+            "href": "/koutaba-activities.html"
+          }
+        ],
+        "button": {
+          "label": "Voir tous nos programmes",
+          "href": "/koutaba-activities.html",
+          "style": "link"
+        }
+      }
+    },
+    {
+      "id": "histoire",
+      "type": "timeline",
+      "data": {
+        "background": "muted",
+        "anchor": "notre-histoire",
+        "badge": "Notre histoire",
+        "badgeIcon": "history",
+        "title": "La Paroisse ETE de Koutaba",
+        "intro": "Le **Ministère ETE (Elpida Thou Ethnos)** — « Espoir des Nations » — est une association missionnaire de la Congrégation Baptiste Camerounaise, établie à Koutaba, au cœur du Département du Noun.",
+        "items": [
+          {
+            "year": "2016",
+            "title": "Les débuts",
+            "text": "De simples retraites spirituelles à Yaoundé."
+          },
+          {
+            "year": "2018",
+            "title": "Un terrain à Bafolé",
+            "text": "Un chef traditionnel nous fait don d'un terrain."
+          },
+          {
+            "year": "2022",
+            "title": "Ouverture de COSBAZOK",
+            "text": "Notre première école ouvre ses portes."
+          },
+          {
+            "year": "2025",
+            "title": "L'épreuve",
+            "text": "Une tempête arrache la toiture de l'école. Nous choisissons la transparence plutôt que l'image, et la continuité plutôt que le découragement."
+          }
+        ],
+        "outro": "Aujourd'hui, ETE porte une école, un institut biblique et plusieurs programmes sociaux, avec une vision claire : **Vision Noun 2040**.",
+        "images": [
+          {
+            "src": "assets/images/plan eglise/photo_1_2026-02-17_13-52-43.jpg",
+            "alt": "Plan de l'église"
+          },
+          {
+            "src": "assets/images/agriculture/photo_5_2026-02-17_13-52-43.jpg",
+            "alt": "Agriculture communautaire"
+          },
+          {
+            "src": "assets/images/retraite spirituele/photo_3_2026-02-17_14-03-30.jpg",
+            "alt": "Retraite spirituelle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "realisations",
+      "type": "features",
+      "data": {
+        "title": "Nos réalisations",
+        "subtitle": "Ce que nous avons accompli ensemble",
+        "layout": "cards",
+        "columns": "3",
+        "items": [
+          {
+            "icon": "school",
+            "tone": "primary",
+            "title": "Complexe Scolaire Baptiste Zoé",
+            "text": "École secondaire construite et opérationnelle à Koutaba."
+          },
+          {
+            "icon": "graduation-cap",
+            "tone": "gold",
+            "title": "20+ bourses accordées",
+            "text": "Enfants soutenus avec des kits scolaires depuis 2 ans."
+          },
+          {
+            "icon": "handshake",
+            "tone": "green",
+            "title": "Collaboration active",
+            "text": "Partenariat avec les autorités traditionnelles."
+          }
+        ]
+      }
+    },
+    {
+      "id": "projets",
+      "type": "features",
+      "data": {
+        "background": "muted",
+        "badge": "Campagne 2026",
+        "badgeIcon": "target",
+        "badgeTone": "green",
+        "title": "Nos projets 2026",
+        "subtitle": "Aidez-nous à transformer notre communauté",
+        "layout": "boxed",
+        "columns": "3",
+        "items": [
+          {
+            "icon": "baby",
+            "tone": "red",
+            "title": "Lutte contre le mariage précoce",
+            "text": "Sensibilisation et éducation pour protéger nos jeunes filles."
+          },
+          {
+            "icon": "school",
+            "tone": "primary",
+            "title": "Construction de salles de classe",
+            "text": "Extension du Complexe Scolaire pour accueillir plus d'élèves."
+          },
+          {
+            "icon": "sprout",
+            "tone": "green",
+            "title": "Agriculture communautaire",
+            "text": "Culture du poivron et du plantain."
+          },
+          {
+            "icon": "droplets",
+            "tone": "primary",
+            "title": "Construction de forage",
+            "text": "Accès à l'eau potable pour le village de Bafole."
+          },
+          {
+            "icon": "church",
+            "tone": "gold",
+            "title": "Construction du temple",
+            "text": "Un lieu de culte digne pour notre communauté."
+          }
+        ],
+        "button": {
+          "label": "Soutenir ces projets",
+          "href": "/don.html",
+          "icon": "heart",
+          "style": "green"
+        }
+      }
+    },
+    {
+      "id": "prochains-evenements",
+      "type": "events",
+      "data": {
+        "title": "Prochains événements",
+        "button": {
+          "label": "Tous les événements",
+          "href": "/koutaba-events.html",
+          "icon": "calendar-heart",
+          "style": "outline"
+        },
+        "items": [
+          {
+            "day": "27–29",
+            "month": "Déc",
+            "badge": "Retraite spirituelle",
+            "badgeIcon": "mountain",
+            "tone": "primary",
+            "title": "Retraite spirituelle",
+            "time": "Du 27 au 29 décembre 2026",
+            "text": "Trois jours de retraite spirituelle avec la paroisse. Pour plus d'informations : [677 007 708](tel:+237677007708).",
+            "image": "assets/images/retraite spirituele/photo_22_2026-02-17_13-52-43.jpg",
+            "imageAlt": "Retraite spirituelle de la paroisse"
+          },
+          {
+            "day": "31",
+            "month": "Déc",
+            "badge": "Nuit de la traversée",
+            "badgeIcon": "moon-star",
+            "tone": "gold",
+            "highlight": true,
+            "title": "Nuit de la traversée",
+            "time": "Le 31 décembre, à partir de 20h00",
+            "text": "Célébrons ensemble le passage à la nouvelle année dans la prière, l'action de grâce et la louange.",
+            "image": "assets/images/nuit de traverser/photo_24_2026-02-17_13-52-43.jpg",
+            "imageAlt": "Nuit de la traversée"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rejoindre",
+      "type": "cta",
+      "data": {
+        "title": "Rejoignez cette vision",
+        "text": "Rien de ce que nous accomplissons à Koutaba ne serait possible seul. Que vous souhaitiez soutenir financièrement, prier pour nous, ou simplement en savoir plus — nous serions heureux de vous accueillir dans cette aventure.",
+        "quote": "« Le peuple bamoun mérite d'entendre l'Évangile, annoncé avec respect, patience et amour — et mérite tout autant une éducation de qualité, des soins dignes, et une protection réelle pour ses enfants. Rien de tout cela ne se fera sans vous. »",
+        "quoteAuthor": "Rev. Walter WANDJI YONDJIO",
+        "buttons": [
+          {
+            "label": "Nous contacter",
+            "href": "/contact.html",
+            "icon": "mail",
+            "style": "gold"
+          },
+          {
+            "label": "Faire un don",
+            "href": "/don.html",
+            "icon": "heart",
+            "style": "ghost"
+          }
+        ]
+      }
+    }
+  ]
+}

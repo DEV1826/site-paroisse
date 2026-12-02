@@ -1,217 +1,117 @@
-﻿<!doctype html>
+﻿<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Admin — Dashboard</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tableau de bord — Admin ETE Koutaba</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/assets/images/logo.jpg">
+  <script>try{var t=localStorage.getItem('ete-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/ete.css">
   <link rel="stylesheet" href="/admin/admin.css">
 </head>
-<body>
+<body class="admin-ui" data-admin="dashboard">
+  <div id="admin-content">
+    <div class="admin-page-head">
+      <div>
+        <h1>Tableau de bord</h1>
+        <p>Vue d'ensemble des dons et de l'activité du site.</p>
+      </div>
+      <a href="/api/donations/export" class="btn btn-outline btn-sm"><i data-lucide="file-spreadsheet" class="icon-sm"></i>Exporter les dons (CSV)</a>
+    </div>
 
-<!-- Sidebar -->
-<aside class="sidebar" id="sidebar">
-  <a class="sidebar-brand" href="/admin/">
-    <div class="sidebar-brand-icon">
-      <img src="/assets/images/logo.jpg" alt="Logo" onerror="this.style.display='none'">
-    </div>
-    <div class="sidebar-brand-text">
-      Koutaba Admin
-      <small>Paroisse ETE</small>
-    </div>
-  </a>
-  <nav class="sidebar-nav">
-    <div class="nav-label">Navigation</div>
-    <a class="nav-link active" href="/admin/"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
-    <a class="nav-link" href="/admin/pages.html"><i class="fas fa-file-alt"></i> Pages</a>
-    <a class="nav-link" href="/admin/upload.html"><i class="fas fa-images"></i> Médias</a>
-    <a class="nav-link" href="/admin/contacts.html"><i class="fas fa-envelope"></i> Contacts</a>
-    <div class="nav-label">Site</div>
-    <a class="nav-link" href="/" target="_blank"><i class="fas fa-external-link-alt"></i> Voir le site</a>
-  </nav>
-  <div class="sidebar-footer">
-    <a class="nav-link" href="#" id="logoutBtn" style="color:rgba(255,255,255,.6)!important">
-      <i class="fas fa-sign-out-alt"></i> Déconnexion
-    </a>
-  </div>
-</aside>
-<div class="sidebar-overlay" id="overlay"></div>
-
-<!-- Main -->
-<div class="main-wrap">
-  <div class="topbar">
-    <div class="d-flex align-items-center gap-3">
-      <button class="btn btn-sm d-md-none" id="menuBtn" style="border:none;background:none;font-size:20px;color:#1a3a52">
-        <i class="fas fa-bars"></i>
-      </button>
-      <span class="topbar-title">Dashboard</span>
-    </div>
-    <div class="topbar-actions">
-      <a href="/api/donations/export" class="btn btn-sm btn-success">
-        <i class="fas fa-file-csv me-1"></i>Exporter CSV
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi__top"><span class="icon-bubble icon-bubble--sm"><i data-lucide="hand-heart"></i></span></div>
+        <p class="kpi__value" id="statTotal">—</p>
+        <p class="kpi__label">Dons enregistrés</p>
+      </div>
+      <div class="kpi">
+        <div class="kpi__top"><span class="icon-bubble icon-bubble--sm icon-bubble--green"><i data-lucide="coins"></i></span></div>
+        <p class="kpi__value" id="statAmount">—</p>
+        <p class="kpi__label">Montant total (FCFA)</p>
+      </div>
+      <div class="kpi">
+        <div class="kpi__top">
+          <span class="icon-bubble icon-bubble--sm icon-bubble--gold"><i data-lucide="calendar-clock"></i></span>
+          <span id="statRecentAmount" class="text-muted" style="font-size:13px;font-weight:600"></span>
+        </div>
+        <p class="kpi__value" id="statRecent">—</p>
+        <p class="kpi__label">Dons ces 30 derniers jours</p>
+      </div>
+      <a href="/admin/contacts.html" class="kpi kpi--alert">
+        <div class="kpi__top">
+          <span class="icon-bubble icon-bubble--sm icon-bubble--amber"><i data-lucide="inbox"></i></span>
+          <i data-lucide="chevron-right" class="icon-sm" style="color:#b45309;opacity:.6"></i>
+        </div>
+        <p class="kpi__value" id="statMessages">—</p>
+        <p class="kpi__label">Messages reçus</p>
       </a>
     </div>
-  </div>
 
-  <div class="content">
-    <!-- Stats -->
-    <div class="row g-3 mb-4">
-      <div class="col-12 col-sm-4">
-        <div class="stat-card">
-          <div class="stat-icon blue"><i class="fas fa-hand-holding-heart"></i></div>
-          <div>
-            <div class="stat-value" id="statTotal">—</div>
-            <div class="stat-label">Total des dons</div>
-          </div>
+    <div class="split">
+      <section class="panel">
+        <div class="panel__head">
+          <h2>Derniers dons</h2>
+          <a href="/admin/donations.html" class="panel__link">Tout voir<i data-lucide="chevron-right"></i></a>
         </div>
-      </div>
-      <div class="col-12 col-sm-4">
-        <div class="stat-card">
-          <div class="stat-icon green"><i class="fas fa-coins"></i></div>
-          <div>
-            <div class="stat-value" id="statAmount">—</div>
-            <div class="stat-label">Montant total (FCFA)</div>
-          </div>
-        </div>
-      </div>
-      <div class="col-12 col-sm-4">
-        <div class="stat-card">
-          <div class="stat-icon gold"><i class="fas fa-clock"></i></div>
-          <div>
-            <div class="stat-value" id="statRecent">—</div>
-            <div class="stat-label">Derniers 30 jours</div>
-          </div>
-        </div>
-      </div>
-    </div>
+        <div id="recentDons"></div>
+      </section>
 
-    <!-- Donations table -->
-    <div class="card">
-      <div class="card-header">
-        <span><i class="fas fa-list me-2" style="color:#1a3a52"></i>Derniers dons</span>
-        <span id="donCount" class="badge bg-secondary">0</span>
-      </div>
-      <div class="card-body p-0" id="tableWrap">
-        <div class="text-center py-5 text-muted">
-          <i class="fas fa-spinner fa-spin fa-2x mb-2"></i><br>Chargement…
-        </div>
-      </div>
+      <section class="panel">
+        <div class="panel__head"><h2>Accès rapides</h2></div>
+        <ul class="quick-links stack-sm" style="gap:2px">
+          <li><a href="/admin/contacts.html"><span class="icon-bubble icon-bubble--sm"><i data-lucide="inbox"></i></span><span style="min-width:0"><strong>Messages</strong><small>Lire et répondre aux visiteurs</small></span></a></li>
+          <li><a href="/admin/pages.html"><span class="icon-bubble icon-bubble--sm"><i data-lucide="file-text"></i></span><span style="min-width:0"><strong>Pages</strong><small>Créer et modifier du contenu</small></span></a></li>
+          <li><a href="/admin/upload.html"><span class="icon-bubble icon-bubble--sm"><i data-lucide="images"></i></span><span style="min-width:0"><strong>Médias</strong><small>Téléverser des images</small></span></a></li>
+          <li><a href="/" target="_blank" rel="noopener"><span class="icon-bubble icon-bubble--sm"><i data-lucide="external-link"></i></span><span style="min-width:0"><strong>Voir le site</strong><small>Ouvrir le site public</small></span></a></li>
+        </ul>
+      </section>
     </div>
   </div>
-</div>
 
-<!-- Toast -->
-<div class="toast-container" id="toastContainer"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="/admin/admin.js"></script>
+  <script>
+    (async function () {
+      var A = window.Admin;
+      var box = document.getElementById('recentDons');
+      box.innerHTML = A.loader();
 
-<script>
-  let csrfToken = '';
+      A.json('/api/contacts').then(function (rows) {
+        document.getElementById('statMessages').textContent = rows.length;
+      }).catch(function () { document.getElementById('statMessages').textContent = '—'; });
 
-  async function ensureCsrfToken() {
-    if (csrfToken) return csrfToken;
-    const res = await fetch('/api/csrf-token');
-    if (!res.ok) throw new Error('CSRF init failed');
-    const json = await res.json();
-    csrfToken = json.csrfToken;
-    return csrfToken;
-  }
+      try {
+        var rows = await A.json('/api/donations');
+        var cutoff = new Date(); cutoff.setDate(cutoff.getDate() - 30);
+        var recent = rows.filter(function (r) { return r.created_at && new Date(String(r.created_at).replace(' ', 'T')) >= cutoff; });
+        var sum = function (list) { return list.reduce(function (s, r) { return s + (Number(r.amount) || 0); }, 0); };
 
-  async function apiFetch(url, options = {}) {
-    const method = (options.method || 'GET').toUpperCase();
-    const headers = new Headers(options.headers || {});
-    if (!['GET', 'HEAD', 'OPTIONS'].includes(method)) {
-      headers.set('x-csrf-token', await ensureCsrfToken());
-    }
-    return fetch(url, { ...options, headers });
-  }
+        document.getElementById('statTotal').textContent = rows.length.toLocaleString('fr-FR');
+        document.getElementById('statAmount').textContent = sum(rows).toLocaleString('fr-FR');
+        document.getElementById('statRecent').textContent = recent.length.toLocaleString('fr-FR');
+        if (recent.length) document.getElementById('statRecentAmount').textContent = sum(recent).toLocaleString('fr-FR') + ' FCFA';
 
-  function toast(msg, type = '') {
-    const el = document.createElement('div');
-    el.className = 'toast-msg' + (type ? ' ' + type : '');
-    el.textContent = msg;
-    document.getElementById('toastContainer').appendChild(el);
-    setTimeout(() => el.remove(), 3000);
-  }
+        if (!rows.length) { box.innerHTML = A.empty('hand-coins', 'Aucun don enregistré pour l\'instant.'); A.icons(); return; }
 
-  function methodBadge(method) {
-    if (!method) return '<span class="badge-method badge-other">—</span>';
-    const m = method.toLowerCase();
-    if (m === 'momo') return '<span class="badge-method badge-momo">MTN</span>';
-    if (m === 'orange') return '<span class="badge-method badge-orange">Orange</span>';
-    if (m === 'card') return '<span class="badge-method badge-card">Carte</span>';
-    return `<span class="badge-method badge-other">${method}</span>`;
-  }
-
-  function fmtDate(str) {
-    if (!str) return '—';
-    try { return new Date(str).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' }); }
-    catch { return str; }
-  }
-
-  function fmtAmount(amount, currency) {
-    const n = Number(amount);
-    return isNaN(n) ? '—' : n.toLocaleString('fr-FR') + ' ' + (currency || 'FCFA');
-  }
-
-  async function load() {
-    const res = await apiFetch('/api/donations');
-    if (res.status === 401) return window.location = '/admin/login.html';
-    const rows = await res.json();
-    const wrap = document.getElementById('tableWrap');
-
-    // stats
-    const total = rows.length;
-    const amount = rows.reduce((s, r) => s + (Number(r.amount) || 0), 0);
-    const cutoff = new Date(); cutoff.setDate(cutoff.getDate() - 30);
-    const recent = rows.filter(r => r.created_at && new Date(r.created_at) >= cutoff).length;
-    document.getElementById('statTotal').textContent = total;
-    document.getElementById('statAmount').textContent = amount.toLocaleString('fr-FR');
-    document.getElementById('statRecent').textContent = recent;
-    document.getElementById('donCount').textContent = total;
-
-    if (!rows.length) {
-      wrap.innerHTML = '<p class="text-center text-muted py-5">Aucun don enregistré.</p>';
-      return;
-    }
-
-    const table = document.createElement('table');
-    table.className = 'table table-hover mb-0';
-    table.innerHTML = `<thead><tr>
-      <th>#</th><th>Nom</th><th>Email</th><th>Montant</th><th>Méthode</th><th>Date</th>
-    </tr></thead>`;
-    const tbody = document.createElement('tbody');
-    rows.forEach(r => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td class="text-muted" style="font-size:12px">${r.id}</td>
-        <td style="font-weight:600">${r.name || '—'}</td>
-        <td class="text-muted">${r.email || '—'}</td>
-        <td style="font-weight:600;color:#1a3a52">${fmtAmount(r.amount, r.currency)}</td>
-        <td>${methodBadge(r.method)}</td>
-        <td class="text-muted" style="font-size:12px">${fmtDate(r.created_at)}</td>
-      `;
-      tbody.appendChild(tr);
-    });
-    table.appendChild(tbody);
-    wrap.innerHTML = '';
-    wrap.appendChild(table);
-  }
-
-  // Sidebar mobile
-  document.getElementById('menuBtn').addEventListener('click', () => {
-    document.getElementById('sidebar').classList.toggle('open');
-  });
-  document.getElementById('overlay').addEventListener('click', () => {
-    document.getElementById('sidebar').classList.remove('open');
-  });
-
-  document.getElementById('logoutBtn').addEventListener('click', async (e) => {
-    e.preventDefault();
-    await apiFetch('/api/auth/logout', { method: 'POST' });
-    window.location = '/admin/login.html';
-  });
-
-  load().catch(() => toast('Erreur de chargement', 'error'));
-</script>
+        box.innerHTML = '<ul class="list-rows">' + rows.slice(0, 6).map(function (r) {
+          return '<li>' +
+            '<div style="min-width:0"><p class="title">' + A.esc(r.name || 'Donateur') + '</p>' +
+            '<p class="sub">' + A.esc(r.email || 'Pas d\'e-mail') + ' · ' + A.esc(A.fmtDate(r.created_at)) + '</p></div>' +
+            '<div class="row" style="gap:10px;flex-wrap:nowrap;flex-shrink:0">' + A.methodPill(r.method) +
+            '<strong style="color:var(--heading);font-variant-numeric:tabular-nums;white-space:nowrap">' + A.esc(A.fmtAmount(r.amount, r.currency)) + '</strong></div>' +
+          '</li>';
+        }).join('') + '</ul>';
+      } catch (e) {
+        box.innerHTML = A.empty('circle-alert', 'Impossible de charger les dons.');
+        A.toast(e.message || 'Erreur de chargement', 'error');
+      }
+      A.icons();
+    })();
+  </script>
 </body>
 </html>

@@ -10,3 +10,10 @@ server/.env
 *.sqlite
 *.sqlite-shm
 *.sqlite-wal
+
+# Secrets du site (déposés à la main sur LWS) — voir api/config.local.example.php
+api/config.local.php
+# Script de diagnostic SharePay (contient une clé) : ne pas versionner ni mettre en ligne
+sharepay-diag.php
+# Réglages locaux de l'éditeur
+.vscode/

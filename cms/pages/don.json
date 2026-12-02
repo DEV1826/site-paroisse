@@ -1,0 +1,53 @@
+{
+  "slug": "don",
+  "title": "Faire un don",
+  "path": "/don.html",
+  "system": true,
+  "status": "published",
+  "meta": { "description": "Soutenez la Paroisse ETE Koutaba : COSBAZOK, construction du temple, forage, agriculture, lutte contre le mariage précoce. Paiement sécurisé MTN Mobile Money et Orange Money via SharePay." },
+  "menu": { "show": false, "label": "Faire un don", "order": 7, "icon": "heart", "highlight": false },
+  "sections": [
+    {
+      "id": "entete", "type": "page-header",
+      "data": { "badge": "Faire un don", "badgeIcon": "heart", "badgeTone": "green", "title": "Soutenez notre paroisse", "text": "Votre générosité transforme des vies à Koutaba." }
+    },
+    {
+      "id": "formulaire", "type": "donation",
+      "data": {
+        "title": "Effectuer un don",
+        "verse": "« Que chacun donne comme il a résolu en son cœur, sans tristesse ni contrainte. » — 2 Corinthiens 9:7",
+        "sharepayLink": "https://sharepay-api.te-sea.com/collect/don-paroisse-ete-koutaba-f99364",
+        "campaign": {
+          "badge": "Campagne prioritaire",
+          "title": "COSBAZOK — Complexe Scolaire Baptiste Zoé",
+          "text": "École bilingue ouverte en 2022 à Bafole — 25 élèves boursiers soutenus. Nous avons besoin de 2 nouvelles salles de classe et d'étendre notre programme de bourses à 50 élèves.",
+          "stats": [{ "value": "4", "label": "Salles actuelles" }, { "value": "25", "label": "Élèves boursiers" }, { "value": "6", "label": "Enseignants" }],
+          "goalLabel": "Objectif de campagne",
+          "goal": "11 500 000 FCFA",
+          "goalNote": "≈ 20 000 USD · ≈ 17 530 EUR",
+          "linkLabel": "Découvrir le projet", "linkHref": "/cosbazok.html",
+          "donateLabel": "Donner pour COSBAZOK", "donatePick": "ecole"
+        },
+        "projects": [
+          { "icon": "church", "tone": "gold", "title": "Construction du temple", "text": "Un lieu de culte digne pour notre communauté.", "pick": "temple" },
+          { "icon": "droplets", "tone": "primary", "title": "Forage d'eau potable", "text": "Accès à l'eau potable pour le village Bafole.", "pick": "forage" },
+          { "icon": "sprout", "tone": "green", "title": "Agriculture communautaire", "text": "Poivron et plantain pour l'autonomie.", "pick": "agriculture" },
+          { "icon": "shield-check", "tone": "red", "title": "Lutte mariage précoce", "text": "Éducation et sensibilisation des familles.", "pick": "mariage" }
+        ]
+      }
+    },
+    {
+      "id": "realisations", "type": "features",
+      "data": {
+        "background": "muted",
+        "title": "Nos réalisations", "subtitle": "Chaque franc versé s'investit directement dans notre communauté de Koutaba",
+        "layout": "boxed", "columns": "3",
+        "items": [
+          { "icon": "school", "tone": "primary", "title": "Complexe Scolaire Baptiste Zoé", "text": "École secondaire construite." },
+          { "icon": "graduation-cap", "tone": "gold", "title": "20+ bourses accordées", "text": "Enfants soutenus depuis 2 ans." },
+          { "icon": "handshake", "tone": "green", "title": "Collaboration active", "text": "Partenariat avec les autorités traditionnelles." }
+        ]
+      }
+    }
+  ]
+}

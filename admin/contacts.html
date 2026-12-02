@@ -1,220 +1,165 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Admin — Contacts</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Messages — Admin ETE Koutaba</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/assets/images/logo.jpg">
+  <script>try{var t=localStorage.getItem('ete-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/ete.css">
   <link rel="stylesheet" href="/admin/admin.css">
-  <style>
-    .msg-card {
-      background: white;
-      border-radius: 10px;
-      padding: 18px 20px;
-      box-shadow: 0 2px 8px rgba(0,0,0,.07);
-      margin-bottom: 12px;
-      border-left: 4px solid #1a3a52;
-    }
-    .msg-card.unread { border-left-color: #28a745; }
-    .msg-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-    .msg-meta { font-size: 12px; color: #6c757d; margin-top: 4px; }
-    .msg-body { margin-top: 10px; font-size: 14px; line-height: 1.6; white-space: pre-wrap; }
-    .msg-actions { display: flex; gap: 6px; flex-shrink: 0; }
-  </style>
 </head>
-<body>
-
-<aside class="sidebar" id="sidebar">
-  <a class="sidebar-brand" href="/admin/">
-    <div class="sidebar-brand-icon">
-      <img src="/assets/images/logo.jpg" alt="Logo" onerror="this.style.display='none'">
-    </div>
-    <div class="sidebar-brand-text">Koutaba Admin<small>Paroisse ETE</small></div>
-  </a>
-  <nav class="sidebar-nav">
-    <div class="nav-label">Navigation</div>
-    <a class="nav-link" href="/admin/"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
-    <a class="nav-link" href="/admin/pages.html"><i class="fas fa-file-alt"></i> Pages</a>
-    <a class="nav-link" href="/admin/upload.html"><i class="fas fa-images"></i> Médias</a>
-    <a class="nav-link active" href="/admin/contacts.html"><i class="fas fa-envelope"></i> Contacts <span id="navBadge" class="badge bg-success ms-1" style="display:none"></span></a>
-    <div class="nav-label">Site</div>
-    <a class="nav-link" href="/" target="_blank"><i class="fas fa-external-link-alt"></i> Voir le site</a>
-  </nav>
-  <div class="sidebar-footer">
-    <a class="nav-link" href="#" id="logoutBtn" style="color:rgba(255,255,255,.6)!important">
-      <i class="fas fa-sign-out-alt"></i> Déconnexion
-    </a>
-  </div>
-</aside>
-<div class="sidebar-overlay" id="overlay"></div>
-
-<div class="main-wrap">
-  <div class="topbar">
-    <div class="d-flex align-items-center gap-3">
-      <button class="btn btn-sm d-md-none" id="menuBtn" style="border:none;background:none;font-size:20px;color:#1a3a52">
-        <i class="fas fa-bars"></i>
-      </button>
-      <span class="topbar-title">Messages de contact</span>
-    </div>
-    <div class="topbar-actions">
-      <span id="countBadge" class="badge bg-secondary">0 message(s)</span>
-    </div>
-  </div>
-
-  <div class="content">
-    <div id="list">
-      <div class="text-center py-5 text-muted">
-        <i class="fas fa-spinner fa-spin fa-2x mb-2"></i><br>Chargement…
+<body class="admin-ui" data-admin="contacts">
+  <div id="admin-content">
+    <div class="admin-page-head">
+      <div>
+        <h1>Messages</h1>
+        <p>Messages envoyés depuis le formulaire de contact du site.</p>
       </div>
     </div>
-  </div>
-</div>
 
-<!-- Modal message complet -->
-<div class="modal fade" id="msgModal" tabindex="-1">
-  <div class="modal-dialog modal-lg">
-    <div class="modal-content border-0" style="border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.2)">
-      <div class="modal-header" style="background:#1a3a52;color:white;border-radius:12px 12px 0 0">
-        <h5 class="modal-title"><i class="fas fa-envelope me-2"></i><span id="modalName"></span></h5>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+    <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-bottom:24px">
+      <div class="kpi"><div class="kpi__top"><span class="icon-bubble icon-bubble--sm"><i data-lucide="mail"></i></span></div><p class="kpi__value" id="kTotal">—</p><p class="kpi__label">Messages au total</p></div>
+      <div class="kpi"><div class="kpi__top"><span class="icon-bubble icon-bubble--sm icon-bubble--gold"><i data-lucide="calendar-clock"></i></span></div><p class="kpi__value" id="kWeek">—</p><p class="kpi__label">Ces 7 derniers jours</p></div>
+    </div>
+
+    <div class="toolbar">
+      <label class="search">
+        <span class="sr-only">Rechercher un message</span>
+        <i data-lucide="search"></i>
+        <input type="search" id="q" placeholder="Nom, e-mail, contenu…">
+      </label>
+      <span class="count-pill" id="count">0 message</span>
+    </div>
+
+    <div id="list"></div>
+  </div>
+
+  <!-- Détail du message -->
+  <div class="modal" id="msgModal" role="dialog" aria-modal="true" aria-labelledby="mName">
+    <div class="modal__box" style="max-width:640px">
+      <div class="modal__head">
+        <h2 id="mName" class="row" style="gap:10px"></h2>
+        <button type="button" class="icon-btn" data-close aria-label="Fermer"><i data-lucide="x"></i></button>
       </div>
-      <div class="modal-body p-4">
-        <div class="d-flex gap-3 mb-3 flex-wrap">
-          <span><i class="fas fa-envelope me-1 text-muted"></i><strong id="modalEmail"></strong></span>
-          <span class="text-muted"><i class="fas fa-clock me-1"></i><span id="modalDate"></span></span>
+      <div class="modal__body">
+        <div class="row text-muted" style="font-size:15px;gap:6px 18px">
+          <span class="row" style="gap:6px"><i data-lucide="mail" class="icon-sm"></i><span id="mEmail"></span></span>
+          <span class="row" style="gap:6px"><i data-lucide="clock" class="icon-sm"></i><span id="mDate"></span></span>
         </div>
-        <hr>
-        <div id="modalMessage" style="white-space:pre-wrap;line-height:1.7;font-size:15px"></div>
+        <div id="mMessage" style="margin-top:20px;padding:18px;border-radius:14px;background:color-mix(in srgb,var(--muted) 50%,transparent);white-space:pre-wrap;line-height:1.65"></div>
       </div>
-      <div class="modal-footer">
-        <a id="modalReply" href="#" class="btn btn-primary">
-          <i class="fas fa-reply me-1"></i>Répondre par email
-        </a>
-        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Fermer</button>
+      <div class="modal__foot">
+        <button type="button" class="btn btn-outline btn-sm" id="mDelete" style="color:var(--danger)"><i data-lucide="trash-2" class="icon-sm"></i>Supprimer</button>
+        <a id="mReply" href="#" class="btn btn-primary btn-sm"><i data-lucide="reply" class="icon-sm"></i>Répondre par e-mail</a>
       </div>
     </div>
   </div>
-</div>
 
-<div class="toast-container" id="toastContainer"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="/admin/admin.js"></script>
+  <script>
+    (async function () {
+      var A = window.Admin;
+      var list = document.getElementById('list');
+      var q = document.getElementById('q');
+      var modal = document.getElementById('msgModal');
+      var rows = [];
+      var currentId = null;
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-  let csrfToken = '';
+      function replyHref(r) {
+        var email = A.decode(r.email || '');
+        return email ? 'mailto:' + encodeURIComponent(email) + '?subject=' + encodeURIComponent('Re : Votre message — Paroisse ETE Koutaba') : '#';
+      }
 
-  async function ensureCsrfToken() {
-    if (csrfToken) return csrfToken;
-    const res = await fetch('/api/csrf-token');
-    if (!res.ok) throw new Error('CSRF init failed');
-    csrfToken = (await res.json()).csrfToken;
-    return csrfToken;
-  }
+      function openModal(r) {
+        currentId = r.id;
+        document.getElementById('mName').innerHTML = '<span class="admin-avatar">' + A.esc(A.decode(r.name || '?').slice(0, 2).toUpperCase()) + '</span>' + A.esc(r.name || '—');
+        document.getElementById('mEmail').textContent = A.decode(r.email) || '—';
+        document.getElementById('mDate').textContent = A.fmtDate(r.created_at, true);
+        document.getElementById('mMessage').textContent = A.decode(r.message);
+        var reply = document.getElementById('mReply');
+        reply.href = replyHref(r);
+        reply.style.display = r.email ? '' : 'none';
+        modal.classList.add('is-open');
+      }
+      function closeModal() { modal.classList.remove('is-open'); currentId = null; }
+      modal.addEventListener('click', function (e) { if (e.target === modal || e.target.closest('[data-close]')) closeModal(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal(); });
 
-  async function apiFetch(url, options = {}) {
-    const method = (options.method || 'GET').toUpperCase();
-    const headers = new Headers(options.headers || {});
-    if (!['GET', 'HEAD', 'OPTIONS'].includes(method)) {
-      headers.set('x-csrf-token', await ensureCsrfToken());
-    }
-    return fetch(url, { ...options, headers });
-  }
+      async function remove(id) {
+        var ok = await A.confirm({ title: 'Supprimer ce message ?', text: 'Le message sera définitivement supprimé. Cette action est irréversible.', confirm: 'Supprimer', danger: true, icon: 'trash-2' });
+        if (!ok) return;
+        try {
+          await A.json('/api/contacts/' + encodeURIComponent(id), { method: 'DELETE' });
+          rows = rows.filter(function (r) { return String(r.id) !== String(id); });
+          closeModal();
+          render();
+          A.toast('Message supprimé', 'success');
+        } catch (e) { A.toast(e.message || 'Suppression impossible', 'error'); }
+      }
+      document.getElementById('mDelete').addEventListener('click', function () { if (currentId != null) remove(currentId); });
 
-  function toast(msg, type = '') {
-    const el = document.createElement('div');
-    el.className = 'toast-msg' + (type ? ' ' + type : '');
-    el.textContent = msg;
-    document.getElementById('toastContainer').appendChild(el);
-    setTimeout(() => el.remove(), 3000);
-  }
+      function render() {
+        var weekAgo = new Date(); weekAgo.setDate(weekAgo.getDate() - 7);
+        document.getElementById('kTotal').textContent = rows.length;
+        document.getElementById('kWeek').textContent = rows.filter(function (r) { return new Date(String(r.created_at).replace(' ', 'T')) >= weekAgo; }).length;
+        A.setCount('contacts', rows.length);
 
-  function fmtDate(str) {
-    if (!str) return '—';
-    try { return new Date(str).toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
-    catch { return str; }
-  }
+        var term = q.value.trim().toLowerCase();
+        var data = !term ? rows : rows.filter(function (r) {
+          return A.decode([r.name, r.email, r.message].join(' ')).toLowerCase().indexOf(term) > -1;
+        });
+        document.getElementById('count').textContent = data.length + (data.length > 1 ? ' messages' : ' message');
 
-  function openModal(r) {
-    document.getElementById('modalName').textContent = r.name || '—';
-    document.getElementById('modalEmail').textContent = r.email || '—';
-    document.getElementById('modalDate').textContent = fmtDate(r.created_at);
-    document.getElementById('modalMessage').textContent = r.message || '';
-    document.getElementById('modalReply').href = `mailto:${encodeURIComponent(r.email)}?subject=${encodeURIComponent('Re: Votre message - Paroisse ETE Koutaba')}`;
-    new bootstrap.Modal(document.getElementById('msgModal')).show();
-  }
+        if (!rows.length) { list.innerHTML = A.empty('inbox', 'Aucun message reçu pour l\'instant.'); A.icons(); return; }
+        if (!data.length) { list.innerHTML = A.empty('search-x', 'Aucun résultat pour cette recherche.'); A.icons(); return; }
 
-  async function deleteContact(id) {
-    if (!confirm('Supprimer ce message ?')) return;
-    await apiFetch('/api/contacts/' + id, { method: 'DELETE' });
-    toast('Message supprimé', 'success');
-    load();
-  }
+        list.innerHTML = '<div class="table-wrap"><table class="table"><thead><tr>' +
+          '<th>Nom</th><th>E-mail</th><th>Message</th><th>Reçu le</th><th></th>' +
+          '</tr></thead><tbody>' + data.map(function (r) {
+            var msg = A.decode(r.message || '');
+            var excerpt = msg.length > 80 ? msg.slice(0, 80) + '…' : msg;
+            return '<tr>' +
+              '<td class="strong" style="white-space:nowrap">' + A.esc(r.name || '—') + '</td>' +
+              '<td class="muted">' + A.esc(r.email || '—') + '</td>' +
+              '<td class="muted" style="max-width:360px">' + A.esc(excerpt) + '</td>' +
+              '<td class="muted" style="white-space:nowrap">' + A.esc(A.fmtDate(r.created_at, true)) + '</td>' +
+              '<td class="actions">' +
+                '<button type="button" class="act" data-view="' + A.esc(r.id) + '" aria-label="Lire le message"><i data-lucide="eye"></i></button>' +
+                (r.email ? '<a class="act" href="' + A.esc(replyHref(r)) + '" aria-label="Répondre"><i data-lucide="reply"></i></a>' : '') +
+                '<button type="button" class="act act-danger" data-del="' + A.esc(r.id) + '" aria-label="Supprimer"><i data-lucide="trash-2"></i></button>' +
+              '</td></tr>';
+          }).join('') + '</tbody></table></div>';
+        A.icons();
+      }
 
-  async function load() {
-    const res = await apiFetch('/api/contacts');
-    if (res.status === 401) return window.location = '/admin/login.html';
-    const rows = await res.json();
+      list.addEventListener('click', function (e) {
+        var v = e.target.closest('[data-view]');
+        var d = e.target.closest('[data-del]');
+        if (v) {
+          var r = rows.find(function (x) { return String(x.id) === v.getAttribute('data-view'); });
+          if (r) openModal(r);
+        } else if (d) {
+          remove(d.getAttribute('data-del'));
+        }
+      });
+      q.addEventListener('input', render);
 
-    document.getElementById('countBadge').textContent = `${rows.length} message(s)`;
-    if (rows.length > 0) {
-      document.getElementById('navBadge').textContent = rows.length;
-      document.getElementById('navBadge').style.display = '';
-    }
-
-    const wrap = document.getElementById('list');
-    if (!rows.length) {
-      wrap.innerHTML = `
-        <div class="text-center py-5 text-muted">
-          <i class="fas fa-inbox fa-3x mb-3" style="opacity:.3"></i>
-          <p>Aucun message reçu pour l'instant.</p>
-        </div>`;
-      return;
-    }
-
-    wrap.innerHTML = '';
-    rows.forEach(r => {
-      const card = document.createElement('div');
-      card.className = 'msg-card';
-      const excerpt = (r.message || '').substring(0, 120) + ((r.message || '').length > 120 ? '…' : '');
-      card.innerHTML = `
-        <div class="msg-header">
-          <div style="min-width:0">
-            <div style="font-weight:700;font-size:15px">${r.name || '—'}</div>
-            <div class="msg-meta">
-              <i class="fas fa-envelope me-1"></i>${r.email || '—'}
-              &nbsp;·&nbsp;
-              <i class="fas fa-clock me-1"></i>${fmtDate(r.created_at)}
-            </div>
-          </div>
-          <div class="msg-actions">
-            <button class="btn btn-sm btn-outline-primary view-btn" data-id="${r.id}">
-              <i class="fas fa-eye"></i>
-            </button>
-            <a href="mailto:${encodeURIComponent(r.email)}?subject=${encodeURIComponent('Re: Votre message - Paroisse ETE Koutaba')}" class="btn btn-sm btn-outline-success">
-              <i class="fas fa-reply"></i>
-            </a>
-            <button class="btn btn-sm btn-outline-danger del-btn" data-id="${r.id}">
-              <i class="fas fa-trash"></i>
-            </button>
-          </div>
-        </div>
-        <div class="msg-body text-muted">${excerpt}</div>
-      `;
-      card.querySelector('.view-btn').addEventListener('click', () => openModal(r));
-      card.querySelector('.del-btn').addEventListener('click', () => deleteContact(r.id));
-      wrap.appendChild(card);
-    });
-  }
-
-  document.getElementById('menuBtn').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
-  document.getElementById('overlay').addEventListener('click', () => document.getElementById('sidebar').classList.remove('open'));
-  document.getElementById('logoutBtn').addEventListener('click', async (e) => {
-    e.preventDefault();
-    await apiFetch('/api/auth/logout', { method: 'POST' });
-    window.location = '/admin/login.html';
-  });
-
-  load().catch(() => toast('Erreur de chargement', 'error'));
-</script>
+      list.innerHTML = A.loader();
+      try {
+        rows = await A.json('/api/contacts');
+        render();
+      } catch (e) {
+        list.innerHTML = A.empty('circle-alert', 'Impossible de charger les messages.');
+        A.icons();
+        A.toast(e.message || 'Erreur de chargement', 'error');
+      }
+    })();
+  </script>
 </body>
 </html>

@@ -1,0 +1,68 @@
+{
+  "slug": "programmes",
+  "title": "Nos programmes",
+  "path": "/koutaba-activities.html",
+  "system": true,
+  "status": "published",
+  "meta": { "description": "Neuf axes d'action, une seule conviction : servir la personne entière. Évangélisation, COSBAZOK, Institut Biblique Zoé, santé, agriculture, protection de l'enfance et plus." },
+  "menu": { "show": true, "label": "Programmes", "order": 3, "icon": "", "highlight": false },
+  "sections": [
+    {
+      "id": "entete", "type": "page-header",
+      "data": { "badge": "9 axes d'action", "badgeIcon": "layers", "title": "Nos programmes", "text": "Neuf axes d'action, une seule conviction : servir la personne entière." }
+    },
+    {
+      "id": "programmes", "type": "features",
+      "data": {
+        "layout": "cards", "columns": "3",
+        "items": [
+          { "icon": "megaphone", "tone": "primary", "title": "Évangélisation", "text": "Nous annonçons l'Évangile aux familles avec lesquelles une relation de confiance existe déjà — jamais par démarchage impersonnel. Des campagnes plus larges viendront, à mesure que notre enracinement le permettra." },
+          { "icon": "church", "tone": "gold", "title": "Implantation d'Églises", "text": "Nous accompagnons la naissance de petites communautés de disciples jusqu'à leur pleine autonomie — gouvernance, financement et propagation propres." },
+          { "icon": "school", "tone": "primary", "title": "COSBAZOK", "text": "Une éducation bilingue de qualité, ouverte à tous les enfants du Noun, **sans condition religieuse**. Ouverte en 2022, reconstruite après la tempête de 2025.", "href": "/cosbazok.html", "linkLabel": "Découvrir l'école" },
+          { "icon": "book-open-text", "tone": "gold", "title": "Institut Biblique Zoé", "text": "La formation des futurs responsables d'Églises et disciples — pour que la mission continue bien au-delà de notre génération." },
+          { "icon": "stethoscope", "tone": "red", "title": "Santé communautaire", "text": "Notre ambition : un centre de santé de référence à Koutaba, avec un plateau technique complet, pour des soins de qualité accessibles à toute la population." },
+          { "icon": "sprout", "tone": "green", "title": "Agriculture & Autonomie", "text": "Nous accompagnons les familles vers plus d'indépendance économique, et développons nos propres activités génératrices de revenus." },
+          { "icon": "shield-check", "tone": "red", "title": "Protection de l'enfance", "text": "Prévention du mariage précoce, accompagnement individuel des filles vulnérables, scolarisation comme rempart." },
+          { "icon": "hammer", "tone": "primary", "title": "Formation professionnelle", "text": "Couture, bâtiment, transformation agroalimentaire, numérique — des compétences concrètes pour l'insertion des jeunes." },
+          { "icon": "lightbulb", "tone": "green", "title": "Recherche & Innovation", "text": "Nous documentons notre pratique de terrain pour l'affiner sans cesse, et la partageons avec la communauté missiologique internationale." }
+        ]
+      }
+    },
+    {
+      "id": "horaires", "type": "schedule",
+      "data": {
+        "background": "muted",
+        "title": "Nos horaires", "subtitle": "Rejoignez-nous pour nos différentes activités",
+        "items": [
+          { "icon": "sun", "tone": "gold", "day": "Dimanche", "lines": [{ "time": "9h00 – 12h00", "label": "Culte principal" }, { "time": "8h00 – 9h00", "label": "École du dimanche" }], "place": "Village Bafole, Koutaba" },
+          { "icon": "calendar-days", "tone": "primary", "day": "En semaine", "lines": [{ "time": "Mercredi 6h00", "label": "Prières matinales" }, { "time": "Mercredi 19h00", "label": "Étude biblique" }, { "time": "Samedi 18h00", "label": "Réunion des jeunes" }] }
+        ],
+        "note": "Pour plus d'informations, contactez-nous au [677 007 708](tel:+237677007708)."
+      }
+    },
+    {
+      "id": "ecole", "type": "text-image",
+      "data": {
+        "badge": "Complexe Scolaire Baptiste Zoé", "badgeIcon": "school",
+        "title": "Notre école",
+        "body": "Le **Complexe Scolaire Baptiste Zoé de Koutaba** est l'une de nos plus grandes réalisations. Cette école secondaire offre une éducation de qualité aux jeunes de Koutaba et des villages environnants.\n\nNous avons déjà soutenu plus de **20 enfants avec des bourses et kits scolaires** depuis 2 ans. En 2026, nous prévoyons la construction de nouvelles salles de classe pour accueillir plus d'élèves.",
+        "image": "assets/images/ecole/photo_14_2026-02-17_13-52-43.jpg", "imageAlt": "Complexe Scolaire Baptiste Zoé", "imageSide": "left",
+        "buttons": [
+          { "label": "Soutenir l'éducation", "href": "/don.html", "icon": "graduation-cap", "style": "green" },
+          { "label": "En savoir plus", "href": "/cosbazok.html", "icon": "", "style": "outline" }
+        ]
+      }
+    },
+    {
+      "id": "cta", "type": "cta",
+      "data": {
+        "title": "Nous soutenir",
+        "text": "Chacun de ces programmes avance grâce à des partenaires qui croient que servir une famille et annoncer l'Évangile ne sont jamais deux choses séparées.",
+        "buttons": [
+          { "label": "Nous contacter", "href": "/contact.html", "icon": "mail", "style": "gold" },
+          { "label": "Faire un don", "href": "/don.html", "icon": "heart", "style": "ghost" }
+        ]
+      }
+    }
+  ]
+}

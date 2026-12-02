@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dons — Admin ETE Koutaba</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/assets/images/logo.jpg">
+  <script>try{var t=localStorage.getItem('ete-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/ete.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body class="admin-ui" data-admin="donations">
+  <div id="admin-content">
+    <div class="admin-page-head">
+      <div>
+        <h1>Dons</h1>
+        <p>Tous les dons enregistrés (paiements SharePay confirmés).</p>
+      </div>
+      <a href="/api/donations/export" class="btn btn-primary btn-sm"><i data-lucide="file-spreadsheet" class="icon-sm"></i>Exporter (CSV)</a>
+    </div>
+
+    <div class="toolbar">
+      <label class="search">
+        <span class="sr-only">Rechercher un don</span>
+        <i data-lucide="search"></i>
+        <input type="search" id="q" placeholder="Nom, e-mail, référence…">
+      </label>
+      <span class="count-pill" id="count">0 don</span>
+    </div>
+
+    <div id="list"></div>
+  </div>
+
+  <!-- Détail -->
+  <div class="modal" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+    <div class="modal__box">
+      <div class="modal__head"><h2 id="dTitle">Détail du don</h2><button type="button" class="icon-btn" data-close aria-label="Fermer"><i data-lucide="x"></i></button></div>
+      <div class="modal__body" id="dBody"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="/admin/admin.js"></script>
+  <script>
+    (async function () {
+      var A = window.Admin;
+      var list = document.getElementById('list');
+      var q = document.getElementById('q');
+      var modal = document.getElementById('detail');
+      var rows = [];
+
+      function row(l, v) { return '<div class="receipt-row"><span>' + l + '</span><span>' + v + '</span></div>'; }
+      function openDetail(r) {
+        document.getElementById('dBody').innerHTML =
+          row('N°', '#' + A.esc(r.id)) + row('Donateur', A.esc(r.name || '—')) + row('E-mail', A.esc(r.email || '—')) +
+          row('Montant', A.esc(A.fmtAmount(r.amount, r.currency))) + row('Moyen', A.methodPill(r.method)) +
+          row('Date', A.esc(A.fmtDate(r.created_at, true))) +
+          '<p style="margin-top:16px;font-size:14px;color:var(--muted-foreground)">Détails</p>' +
+          '<p style="white-space:pre-wrap;margin-top:4px">' + A.esc(r.message || '—') + '</p>';
+        modal.classList.add('is-open');
+      }
+      modal.addEventListener('click', function (e) { if (e.target === modal || e.target.closest('[data-close]')) modal.classList.remove('is-open'); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') modal.classList.remove('is-open'); });
+
+      function render() {
+        var term = q.value.trim().toLowerCase();
+        var data = !term ? rows : rows.filter(function (r) {
+          return [r.name, r.email, r.message, r.method, r.amount].join(' ').toLowerCase().indexOf(term) > -1;
+        });
+        document.getElementById('count').textContent = data.length + (data.length > 1 ? ' dons' : ' don');
+        if (!rows.length) { list.innerHTML = A.empty('hand-coins', 'Aucun don enregistré pour l\'instant.'); A.icons(); return; }
+        if (!data.length) { list.innerHTML = A.empty('search-x', 'Aucun résultat pour cette recherche.'); A.icons(); return; }
+
+        list.innerHTML = '<div class="table-wrap"><table class="table"><thead><tr>' +
+          '<th>#</th><th>Donateur</th><th>E-mail</th><th class="num">Montant</th><th>Moyen</th><th>Date</th><th></th>' +
+          '</tr></thead><tbody>' + data.map(function (r) {
+            return '<tr>' +
+              '<td class="muted">' + A.esc(r.id) + '</td>' +
+              '<td class="strong">' + A.esc(r.name || '—') + '</td>' +
+              '<td class="muted">' + A.esc(r.email || '—') + '</td>' +
+              '<td class="num strong">' + A.esc(A.fmtAmount(r.amount, r.currency)) + '</td>' +
+              '<td>' + A.methodPill(r.method) + '</td>' +
+              '<td class="muted" style="white-space:nowrap">' + A.esc(A.fmtDate(r.created_at)) + '</td>' +
+              '<td class="actions"><button type="button" class="act" data-id="' + A.esc(r.id) + '" aria-label="Voir le détail"><i data-lucide="eye"></i></button></td>' +
+            '</tr>';
+          }).join('') + '</tbody></table></div>';
+        A.icons();
+      }
+
+      list.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-id]');
+        if (!b) return;
+        var r = rows.find(function (x) { return String(x.id) === b.getAttribute('data-id'); });
+        if (r) openDetail(r);
+      });
+      q.addEventListener('input', render);
+
+      list.innerHTML = A.loader();
+      try {
+        rows = await A.json('/api/donations');
+        render();
+      } catch (e) {
+        list.innerHTML = A.empty('circle-alert', 'Impossible de charger les dons.');
+        A.icons();
+        A.toast(e.message || 'Erreur de chargement', 'error');
+      }
+    })();
+  </script>
+</body>
+</html>

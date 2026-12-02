@@ -1,379 +1,570 @@
-﻿<!doctype html>
+﻿<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Admin — Éditeur de page</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modifier une page — Admin ETE Koutaba</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/assets/images/logo.jpg">
+  <script>try{var t=localStorage.getItem('ete-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/ete.css">
   <link rel="stylesheet" href="/admin/admin.css">
-  <script src="https://cdn.tiny.cloud/1/no-api-key/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
 </head>
-<body>
-
-<aside class="sidebar" id="sidebar">
-  <a class="sidebar-brand" href="/admin/">
-    <div class="sidebar-brand-icon">
-      <img src="/assets/images/logo.jpg" alt="Logo" onerror="this.style.display='none'">
-    </div>
-    <div class="sidebar-brand-text">Koutaba Admin<small>Paroisse ETE</small></div>
-  </a>
-  <nav class="sidebar-nav">
-    <div class="nav-label">Navigation</div>
-    <a class="nav-link" href="/admin/"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
-    <a class="nav-link active" href="/admin/pages.html"><i class="fas fa-file-alt"></i> Pages</a>
-    <a class="nav-link" href="/admin/upload.html"><i class="fas fa-images"></i> Médias</a>
-    <a class="nav-link" href="/admin/contacts.html"><i class="fas fa-envelope"></i> Contacts</a>
-    <div class="nav-label">Site</div>
-    <a class="nav-link" href="/" target="_blank"><i class="fas fa-external-link-alt"></i> Voir le site</a>
-  </nav>
-  <div class="sidebar-footer">
-    <a class="nav-link" href="#" id="logoutBtn" style="color:rgba(255,255,255,.6)!important">
-      <i class="fas fa-sign-out-alt"></i> Déconnexion
-    </a>
-  </div>
-</aside>
-<div class="sidebar-overlay" id="overlay"></div>
-
-<div class="main-wrap">
-  <div class="topbar">
-    <div class="d-flex align-items-center gap-3">
-      <button class="btn btn-sm d-md-none" id="menuBtn" style="border:none;background:none;font-size:20px;color:#1a3a52">
-        <i class="fas fa-bars"></i>
-      </button>
-      <span class="topbar-title" id="topbarTitle">Nouvelle page</span>
-    </div>
-    <div class="topbar-actions">
-      <a href="/admin/pages.html" class="btn btn-sm btn-outline-secondary">
-        <i class="fas fa-arrow-left me-1"></i>Retour
-      </a>
-      <button class="btn btn-sm btn-primary" id="saveBtn">
-        <i class="fas fa-save me-1"></i>Enregistrer
-      </button>
-    </div>
-  </div>
-
-  <div class="content">
-    <form id="pageForm">
-      <div class="row g-3">
-        <!-- Left column -->
-        <div class="col-12 col-lg-8">
-          <div class="card mb-3">
-            <div class="card-header"><i class="fas fa-heading me-2" style="color:#1a3a52"></i>Titre</div>
-            <div class="card-body">
-              <input name="title" class="form-control" placeholder="Titre de la page" style="font-size:18px;font-weight:600;border:none;padding:0;outline:none;box-shadow:none" id="titleInput">
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <span><i class="fas fa-align-left me-2" style="color:#1a3a52"></i>Contenu</span>
-              <button type="button" class="btn btn-sm btn-outline-secondary" onclick="showUploadsModal()">
-                <i class="fas fa-images me-1"></i>Images
-              </button>
-            </div>
-            <div class="card-body p-0">
-              <textarea id="content" name="content"></textarea>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right column -->
-        <div class="col-12 col-lg-4">
-          <div class="card mb-3">
-            <div class="card-header"><i class="fas fa-link me-2" style="color:#1a3a52"></i>URL Slug</div>
-            <div class="card-body">
-              <div class="input-group">
-                <span class="input-group-text" style="font-size:12px;color:#6c757d">/</span>
-                <input name="slug" class="form-control" placeholder="mon-slug" required style="font-family:monospace;font-size:13px">
-              </div>
-              <small class="text-muted">Identifiant unique de la page (minuscules, tirets)</small>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-header"><i class="fas fa-info-circle me-2" style="color:#1a3a52"></i>Informations</div>
-            <div class="card-body">
-              <div id="pageInfo" class="text-muted" style="font-size:13px">
-                Nouvelle page, pas encore sauvegardée.
-              </div>
-              <hr class="my-3">
-              <button type="submit" class="btn btn-primary w-100">
-                <i class="fas fa-save me-2"></i>Enregistrer
-              </button>
-            </div>
-          </div>
-        </div>
+<body class="admin-ui" data-admin="pages">
+  <div id="admin-content">
+    <div class="admin-page-head editor-head">
+      <div style="min-width:0">
+        <a href="/admin/pages.html" class="panel__link" style="margin-bottom:6px"><i data-lucide="chevron-left"></i>Toutes les pages</a>
+        <h1 id="pageHeading">Chargement…</h1>
+        <p id="pageSub" class="row" style="gap:8px"></p>
       </div>
-    </form>
-  </div>
-</div>
-
-<!-- Uploads modal -->
-<style>
-#uploadsModal {
-  display: none; position: fixed; inset: 0;
-  background: rgba(0,0,0,.5); z-index: 9999;
-  align-items: center; justify-content: center;
-}
-#uploadsModal .modal-box {
-  background: white; max-width: 860px; width: 90%;
-  border-radius: 12px; max-height: 85vh;
-  display: flex; flex-direction: column;
-  box-shadow: 0 20px 60px rgba(0,0,0,.3);
-}
-.modal-box-header {
-  padding: 16px 20px;
-  border-bottom: 1px solid #f0f0f0;
-  display: flex; align-items: center; justify-content: space-between;
-  font-weight: 600; font-size: 15px;
-}
-.modal-box-body { padding: 16px; overflow-y: auto; flex: 1; }
-.modal-opts { display: flex; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
-.upload-item {
-  display: flex; align-items: center; gap: 12px;
-  padding: 8px; border-radius: 8px; margin-bottom: 8px;
-  border: 1px solid #f0f0f0; transition: background .15s;
-}
-.upload-item:hover { background: #f8f9fa; }
-.upload-item img { width: 80px; height: 56px; object-fit: cover; border-radius: 6px; border: 1px solid #e9ecef; flex-shrink: 0; }
-.upload-item-info { flex: 1; min-width: 0; }
-.upload-item-name { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.upload-item-meta { font-size: 11px; color: #6c757d; }
-.upload-item-actions { display: flex; gap: 6px; flex-shrink: 0; }
-</style>
-
-<div id="uploadsModal" role="dialog" aria-modal="true">
-  <div class="modal-box">
-    <div class="modal-box-header">
-      <span><i class="fas fa-images me-2" style="color:#1a3a52"></i>Insérer une image</span>
-      <button class="btn btn-sm btn-outline-secondary" onclick="closeUploadsModal()"><i class="fas fa-times"></i></button>
+      <div class="row" style="gap:8px">
+        <span id="dirtyFlag" class="pill pill-draft" hidden><span class="dot" style="background:var(--amber)"></span>Modifications non enregistrées</span>
+        <button type="button" class="btn btn-outline btn-sm" id="previewBtn"><i data-lucide="eye" class="icon-sm"></i>Aperçu</button>
+        <button type="button" class="btn btn-primary btn-sm" id="saveBtn"><i data-lucide="save" class="icon-sm"></i>Enregistrer</button>
+      </div>
     </div>
-    <div class="modal-box-body">
-      <div class="modal-opts">
-        <label class="form-check">
-          <input id="optResponsive" class="form-check-input" type="checkbox" checked>
-          <span class="form-check-label" style="font-size:13px">Responsive (img-fluid)</span>
+
+    <div id="editor" class="editor-grid" hidden>
+      <div style="min-width:0">
+        <div class="panel__head" style="margin-bottom:12px">
+          <h2 style="font-size:18px;font-weight:600;color:var(--heading)">Sections de la page</h2>
+          <span class="text-muted" style="font-size:14px">Cliquez sur une section pour la modifier</span>
+        </div>
+        <div id="sections" class="sec-list"></div>
+        <button type="button" class="add-section" data-add-at="end"><i data-lucide="plus"></i>Ajouter une section</button>
+      </div>
+
+      <aside class="stack-lg">
+        <section class="panel stack">
+          <h2 class="side-title">Réglages de la page</h2>
+          <div class="field"><label for="pTitle">Titre (onglet du navigateur et Google)</label><input id="pTitle" class="input input-sm" maxlength="200"></div>
+          <div class="field">
+            <label for="pSlug">Adresse</label>
+            <div class="slug-input"><span>/p/</span><input id="pSlug" class="input input-sm" maxlength="80"></div>
+            <span class="hint" id="slugHint"></span>
+          </div>
+          <div class="field"><label for="pDesc">Description pour Google</label><textarea id="pDesc" class="input input-sm" rows="3" maxlength="300"></textarea></div>
+          <div class="field">
+            <label for="pStatus">Statut</label>
+            <select id="pStatus" class="input input-sm"><option value="published">Publiée (visible sur le site)</option><option value="draft">Brouillon (cachée)</option></select>
+          </div>
+        </section>
+
+        <section class="panel stack">
+          <h2 class="side-title">Menu du site</h2>
+          <label class="checkbox"><input type="checkbox" id="mShow">Afficher dans le menu</label>
+          <div class="stack" id="menuFields">
+            <div class="field"><label for="mLabel">Texte dans le menu</label><input id="mLabel" class="input input-sm" maxlength="40"></div>
+            <div class="field"><label for="mOrder">Position (1 = en premier)</label><input id="mOrder" type="number" min="0" max="999" class="input input-sm"></div>
+            <label class="checkbox"><input type="checkbox" id="mHighlight">Mettre en valeur (couleur or)</label>
+          </div>
+        </section>
+
+        <section class="panel stack" id="resetPanel" hidden>
+          <h2 class="side-title">Version d'origine</h2>
+          <p class="text-muted" style="font-size:15px">Annule toutes les modifications et remet le contenu livré avec le site.</p>
+          <button type="button" class="btn btn-outline btn-sm" id="resetBtn" style="color:var(--danger)"><i data-lucide="rotate-ccw" class="icon-sm"></i>Revenir à l'origine</button>
+        </section>
+      </aside>
+    </div>
+    <div id="loading"></div>
+  </div>
+
+  <!-- Catalogue des sections -->
+  <div class="modal" id="catalog" role="dialog" aria-modal="true" aria-labelledby="catTitle">
+    <div class="modal__box" style="max-width:860px">
+      <div class="modal__head"><h2 id="catTitle">Ajouter une section</h2><button type="button" class="icon-btn" data-close aria-label="Fermer"><i data-lucide="x"></i></button></div>
+      <div class="modal__body"><div class="catalog-grid" id="catalogGrid"></div></div>
+    </div>
+  </div>
+
+  <!-- Médiathèque -->
+  <div class="modal" id="mediaModal" role="dialog" aria-modal="true" aria-labelledby="mediaTitle">
+    <div class="modal__box" style="max-width:900px">
+      <div class="modal__head"><h2 id="mediaTitle">Choisir une image</h2><button type="button" class="icon-btn" data-close aria-label="Fermer"><i data-lucide="x"></i></button></div>
+      <div class="modal__body stack">
+        <label class="dropzone" for="mediaFile" id="mediaDrop" style="padding:18px">
+          <i data-lucide="cloud-upload"></i>
+          <strong style="font-size:15px">Téléverser une nouvelle image</strong>
+          <small>Glissez-la ici ou cliquez — JPEG, PNG, GIF, WebP, 10 Mo max.</small>
+          <input type="file" id="mediaFile" accept="image/jpeg,image/png,image/gif,image/webp" class="sr-only">
         </label>
-        <label class="form-check">
-          <input id="optLazy" class="form-check-input" type="checkbox" checked>
-          <span class="form-check-label" style="font-size:13px">Lazy loading</span>
-        </label>
-      </div>
-      <!-- Quick upload -->
-      <div class="upload-zone mb-3" id="modalDropZone" style="padding:16px">
-        <i class="fas fa-cloud-upload-alt d-block mb-1" style="font-size:20px"></i>
-        <div style="font-size:13px;font-weight:600">Glissez une image ou cliquez</div>
-        <input type="file" id="modalFileInput" accept="image/*" class="d-none">
-      </div>
-      <div id="uploadSmallStatus" class="mb-2" style="font-size:13px"></div>
-      <div id="uploadsList">
-        <div class="text-center py-3 text-muted"><i class="fas fa-spinner fa-spin me-2"></i>Chargement…</div>
+        <div id="mediaStatus" style="font-size:14px"></div>
+        <div class="row" style="justify-content:space-between">
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab is-active" data-tab="uploads" role="tab">Images téléversées</button>
+            <button type="button" class="tab" data-tab="site" role="tab">Images du site</button>
+          </div>
+          <label class="search" style="max-width:240px"><i data-lucide="search"></i><input type="search" id="mediaQ" placeholder="Filtrer…"></label>
+        </div>
+        <div id="mediaGrid"></div>
       </div>
     </div>
   </div>
-</div>
 
-<div class="toast-container" id="toastContainer"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="/admin/admin.js"></script>
+  <script src="/admin/cms-schema.js"></script>
+  <script>
+  (function () {
+    'use strict';
+    var A = window.Admin;
+    var S = window.CMS_SCHEMA;
+    var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 
-<script>
-  let csrfToken = '';
+    var slug = (new URLSearchParams(location.search).get('slug') || '').replace(/[^a-z0-9-]/g, '');
+    var page = null, isSystem = false, customized = false, dirty = false;
+    var openSections = {};   // id de section → ouverte
+    var openItems = {};      // chemin d'un élément de liste → ouvert
 
-  async function ensureCsrfToken() {
-    if (csrfToken) return csrfToken;
-    const res = await fetch('/api/csrf-token');
-    if (!res.ok) throw new Error('CSRF init failed');
-    const json = await res.json();
-    csrfToken = json.csrfToken;
-    return csrfToken;
-  }
+    var $ = function (id) { return document.getElementById(id); };
+    var secBox = $('sections');
 
-  async function apiFetch(url, options = {}) {
-    const method = (options.method || 'GET').toUpperCase();
-    const headers = new Headers(options.headers || {});
-    if (!['GET', 'HEAD', 'OPTIONS'].includes(method)) {
-      headers.set('x-csrf-token', await ensureCsrfToken());
+    // ---------- Utilitaires de chemin ----------
+    function getAt(obj, path) { return path.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, obj); }
+    function setAt(obj, path, val) {
+      var keys = path.split('.'); var last = keys.pop();
+      var o = keys.reduce(function (o, k, i) {
+        if (o[k] == null) o[k] = /^\d+$/.test(keys[i + 1] || last) ? [] : {};
+        return o[k];
+      }, obj);
+      o[last] = val;
     }
-    return fetch(url, { ...options, headers });
-  }
-
-  function toast(msg, type = '') {
-    const el = document.createElement('div');
-    el.className = 'toast-msg' + (type ? ' ' + type : '');
-    el.textContent = msg;
-    document.getElementById('toastContainer').appendChild(el);
-    setTimeout(() => el.remove(), 3500);
-  }
-
-  tinymce.init({
-    selector: '#content',
-    height: 480,
-    menubar: false,
-    toolbar: 'undo redo | bold italic underline | alignleft aligncenter alignright | bullist numlist | link image | code',
-    setup: function(editor) {
-      editor.ui.registry.addButton('insertFromUploads', {
-        icon: 'image', tooltip: 'Images',
-        onAction: function() { showUploadsModal(); }
-      });
-    },
-    images_upload_handler: function(blobInfo, progress) {
-      return new Promise((resolve, reject) => {
-        const fd = new FormData();
-        fd.append('file', blobInfo.blob(), blobInfo.filename());
-        apiFetch('/api/uploads', { method: 'POST', body: fd })
-          .then(r => r.json())
-          .then(j => { if (j.url) resolve(location.origin + j.url); else reject('Upload failed'); })
-          .catch(e => reject('Upload error'));
-      });
+    function uid() { return 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+    function clone(o) { return JSON.parse(JSON.stringify(o)); }
+    function setDirty(v) {
+      dirty = v;
+      $('dirtyFlag').hidden = !v;
     }
-  });
+    window.addEventListener('beforeunload', function (e) { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
 
-  // Uploads modal
-  function showUploadsModal() {
-    document.getElementById('uploadsModal').style.display = 'flex';
-    loadUploadsList();
-  }
-  function closeUploadsModal() {
-    document.getElementById('uploadsModal').style.display = 'none';
-  }
-  document.getElementById('uploadsModal').addEventListener('click', (e) => {
-    if (e.target === document.getElementById('uploadsModal')) closeUploadsModal();
-  });
-
-  // Modal drop zone
-  const modalDrop = document.getElementById('modalDropZone');
-  const modalInput = document.getElementById('modalFileInput');
-  modalDrop.addEventListener('click', () => modalInput.click());
-  modalDrop.addEventListener('dragover', (e) => { e.preventDefault(); modalDrop.classList.add('dragover'); });
-  modalDrop.addEventListener('dragleave', () => modalDrop.classList.remove('dragover'));
-  modalDrop.addEventListener('drop', (e) => {
-    e.preventDefault(); modalDrop.classList.remove('dragover');
-    if (e.dataTransfer.files[0]) uploadModalFile(e.dataTransfer.files[0]);
-  });
-  modalInput.addEventListener('change', () => { if (modalInput.files[0]) uploadModalFile(modalInput.files[0]); });
-
-  async function uploadModalFile(file) {
-    const status = document.getElementById('uploadSmallStatus');
-    status.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Téléversement…';
-    const fd = new FormData(); fd.append('file', file);
-    const res = await apiFetch('/api/uploads', { method: 'POST', body: fd });
-    const j = await res.json();
-    if (!res.ok) { status.innerHTML = `<span class="text-danger">${j.error || res.status}</span>`; return; }
-    status.innerHTML = `<span class="text-success"><i class="fas fa-check me-1"></i>${j.filename}</span>`;
-    modalInput.value = '';
-    loadUploadsList();
-  }
-
-  async function loadUploadsList() {
-    const res = await apiFetch('/api/uploads/list');
-    if (res.status === 401) return window.location = '/admin/login.html';
-    const files = await res.json();
-    const wrap = document.getElementById('uploadsList');
-    wrap.innerHTML = '';
-    if (!files.length) { wrap.innerHTML = '<p class="text-center text-muted py-3">Aucun fichier.</p>'; return; }
-    files.forEach(f => {
-      const div = document.createElement('div');
-      div.className = 'upload-item';
-      const sizeKB = f.size ? (f.size / 1024).toFixed(1) + ' KB' : '';
-      const variantsAttr = encodeURIComponent(JSON.stringify(f.variants || []));
-      div.innerHTML = `
-        <img loading="lazy" src="${f.url}" alt="${f.filename}">
-        <div class="upload-item-info">
-          <div class="upload-item-name">${f.filename}</div>
-          <div class="upload-item-meta">${sizeKB}</div>
-        </div>
-        <div class="upload-item-actions">
-          <a href="${location.origin + f.url}" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fas fa-external-link-alt"></i></a>
-          <button class="btn btn-sm btn-primary insert-btn" data-url="${location.origin + f.url}" data-variants="${variantsAttr}">
-            <i class="fas fa-plus"></i> Insérer
-          </button>
-        </div>
-      `;
-      wrap.appendChild(div);
-    });
-    wrap.querySelectorAll('.insert-btn').forEach(b => b.addEventListener('click', (e) => {
-      const url = e.currentTarget.getAttribute('data-url');
-      const variants = JSON.parse(decodeURIComponent(e.currentTarget.getAttribute('data-variants') || '[]'));
-      const resp = document.getElementById('optResponsive').checked;
-      const lazy = document.getElementById('optLazy').checked;
-      let img = `<img src="${url}"`;
-      if (variants && variants.length) {
-        const srcset = variants.map(v => `${location.origin + v.url} ${v.w}w`).join(', ');
-        img += ` srcset="${srcset}" sizes="(max-width: 768px) 100vw, 768px"`;
-      }
-      if (resp) img += ` class="img-fluid"`;
-      if (lazy) img += ` loading="lazy"`;
-      img += ` alt="">`;
-      tinymce.activeEditor.insertContent(img);
-      closeUploadsModal();
-    }));
-  }
-
-  // Load page data if editing
-  const params = new URLSearchParams(location.search);
-  const id = params.get('id');
-  if (id) {
-    document.getElementById('topbarTitle').textContent = 'Modifier la page';
-    apiFetch('/api/pages/' + id).then(r => r.json()).then(data => {
-      document.querySelector('[name=slug]').value = data.slug || '';
-      document.querySelector('[name=title]').value = data.title || '';
-      document.getElementById('titleInput').value = data.title || '';
-      const updated = data.updated_at ? new Date(data.updated_at).toLocaleDateString('fr-FR') : '—';
-      document.getElementById('pageInfo').innerHTML = `
-        <div><strong>ID :</strong> #${data.id}</div>
-        <div><strong>Modifié :</strong> ${updated}</div>
-        <div><strong>Slug :</strong> <code>${data.slug || '—'}</code></div>
-      `;
-      if (tinymce.get('content')) {
-        tinymce.get('content').setContent(data.content || '');
-      } else {
-        document.querySelector('[name=content]').value = data.content || '';
-      }
-    }).catch(() => toast('Impossible de charger la page', 'error'));
-  }
-
-  // Sync title input → name=title hidden (TinyMCE holds content)
-  document.getElementById('titleInput').addEventListener('input', (e) => {
-    document.querySelector('[name=title]').value = e.target.value;
-  });
-
-  // Save
-  document.getElementById('pageForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const btn = document.getElementById('saveBtn');
-    btn.disabled = true;
-    btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Sauvegarde…';
-    const body = {
-      slug: e.target.slug.value,
-      title: document.getElementById('titleInput').value || e.target.title.value,
-      content: tinymce.get('content') ? tinymce.get('content').getContent() : e.target.content.value
+    // ---------- Champs de formulaire ----------
+    function iconOptions(val) {
+      return '<option value="">— Aucune —</option>' + S.icons.map(function (i) { return '<option value="' + i + '"' + (i === val ? ' selected' : '') + '>' + i + '</option>'; }).join('') +
+        (val && S.icons.indexOf(val) === -1 ? '<option value="' + esc(val) + '" selected>' + esc(val) + '</option>' : '');
+    }
+    function selectOptions(opts, val) {
+      return opts.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(val == null ? '' : val) === String(o[0]) ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('');
+    }
+    function imgPreview(v) { return v ? '<img src="' + esc(window.CMSimg(v)) + '" alt="">' : '<span class="img-empty"><i data-lucide="image-off"></i></span>'; }
+    window.CMSimg = function (u) {
+      u = String(u || '').trim();
+      if (/^https?:\/\//i.test(u)) return u;
+      return '/' + u.replace(/^\/+/, '').split('/').map(function (p) { try { p = decodeURIComponent(p); } catch (_) {} return encodeURIComponent(p); }).join('/');
     };
-    try {
-      if (id) {
-        await apiFetch('/api/pages/' + id, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-      } else {
-        await apiFetch('/api/pages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+
+    function field(f, base, data) {
+      var path = base + '.' + f.key;
+      var v = data ? data[f.key] : undefined;
+      var id = 'f_' + path.replace(/\./g, '_');
+      var label = '<label for="' + id + '">' + esc(f.label) + '</label>';
+      var help = f.help ? '<span class="hint">' + esc(f.help) + '</span>' : '';
+      var ph = f.placeholder ? ' placeholder="' + esc(f.placeholder) + '"' : '';
+      switch (f.type) {
+        case 'textarea':
+        case 'md':
+          return '<div class="field">' + label + '<textarea id="' + id + '" class="input input-sm" rows="' + (f.rows || 3) + '" data-path="' + path + '"' + ph + '>' + esc(v) + '</textarea>' +
+            (f.type === 'md' && !f.help && (f.rows || 3) > 3 ? '<span class="hint">' + esc(S.mdHelp) + '</span>' : help) + '</div>';
+        case 'number':
+          return '<div class="field">' + label + '<input id="' + id + '" type="number" class="input input-sm" data-path="' + path + '" data-kind="number" value="' + esc(v) + '">' + help + '</div>';
+        case 'checkbox':
+          return '<label class="checkbox field-check"><input type="checkbox" data-path="' + path + '" data-kind="checkbox"' + (v ? ' checked' : '') + '>' + esc(f.label) + '</label>';
+        case 'select':
+          return '<div class="field">' + label + '<select id="' + id + '" class="input input-sm" data-path="' + path + '">' + selectOptions(f.options, v == null ? f.options[0][0] : v) + '</select>' + help + '</div>';
+        case 'tone':
+          return '<div class="field">' + label + '<select id="' + id + '" class="input input-sm" data-path="' + path + '">' + selectOptions(S.tones, v || 'primary') + '</select></div>';
+        case 'icon':
+          return '<div class="field">' + label + '<div class="icon-field"><span class="icon-bubble icon-bubble--sm" data-icon-preview>' + (v ? '<i data-lucide="' + esc(v) + '"></i>' : '') + '</span>' +
+            '<select id="' + id + '" class="input input-sm" data-path="' + path + '" data-kind="icon">' + iconOptions(v) + '</select></div></div>';
+        case 'image':
+          return '<div class="field">' + label + '<div class="image-field">' +
+            '<div class="image-field__thumb" data-thumb>' + imgPreview(v) + '</div>' +
+            '<div class="stack-sm" style="flex:1;min-width:0">' +
+              '<input id="' + id + '" class="input input-sm" data-path="' + path + '" data-kind="image" value="' + esc(v) + '" placeholder="Aucune image">' +
+              '<div class="row" style="gap:6px"><button type="button" class="btn btn-primary btn-sm" data-pick-image="' + path + '"><i data-lucide="image" class="icon-sm"></i>' + (v ? 'Remplacer' : 'Choisir') + '</button>' +
+              (v ? '<button type="button" class="btn btn-outline btn-sm" data-clear-image="' + path + '">Retirer</button>' : '') + '</div>' +
+            '</div></div></div>';
+        case 'link':
+          return '<div class="field">' + label + '<input id="' + id + '" class="input input-sm" data-path="' + path + '" value="' + esc(v) + '" placeholder="' + esc(f.placeholder || '/contact.html, https://…, tel:…, #ancre') + '" list="linkSuggestions">' + help + '</div>';
+        case 'csv':
+          return '<div class="field">' + label + '<input id="' + id + '" class="input input-sm" data-path="' + path + '" data-kind="csv" value="' + esc((v || []).join(' | ')) + '">' + help + '</div>';
+        case 'group':
+          return '<fieldset class="field-group"><legend>' + esc(f.label) + '</legend>' + f.fields.map(function (sf) { return field(sf, path, v || {}); }).join('') + '</fieldset>';
+        case 'list':
+          var items = Array.isArray(v) ? v : [];
+          return '<div class="field-list"><div class="field-list__head"><span>' + esc(f.label) + ' <small>(' + items.length + ')</small></span></div>' +
+            items.map(function (it, i) {
+              var ip = path + '.' + i;
+              var t = it && f.titleKey ? it[f.titleKey] : '';
+              if (Array.isArray(t)) t = t.join(' | ');
+              t = String(t || '').replace(/[*_#[\]()]/g, '').slice(0, 60) || (f.itemLabel + ' ' + (i + 1));
+              var open = !!openItems[ip];
+              return '<div class="list-item' + (open ? ' is-open' : '') + '">' +
+                '<div class="list-item__head" data-toggle-item="' + ip + '">' +
+                  (f.fields.some(function (x) { return x.type === 'image'; }) && it ? '<span class="mini-thumb">' + (it.src || it.image ? '<img src="' + esc(window.CMSimg(it.src || it.image)) + '" alt="">' : '') + '</span>' : '') +
+                  '<span class="list-item__title">' + esc(t) + '</span>' +
+                  '<span class="list-item__actions">' +
+                    '<button type="button" class="act" data-move-item="' + ip + '" data-dir="-1" aria-label="Monter"' + (i === 0 ? ' disabled' : '') + '><i data-lucide="chevron-up"></i></button>' +
+                    '<button type="button" class="act" data-move-item="' + ip + '" data-dir="1" aria-label="Descendre"' + (i === items.length - 1 ? ' disabled' : '') + '><i data-lucide="chevron-down"></i></button>' +
+                    '<button type="button" class="act act-danger" data-del-item="' + ip + '" aria-label="Supprimer"><i data-lucide="trash-2"></i></button>' +
+                    '<i data-lucide="chevron-right" class="chev"></i>' +
+                  '</span>' +
+                '</div>' +
+                (open ? '<div class="list-item__body">' + f.fields.map(function (sf) { return field(sf, ip, it || {}); }).join('') + '</div>' : '') +
+              '</div>';
+            }).join('') +
+            (items.length < (f.max || 50) ? '<button type="button" class="btn btn-outline btn-sm add-item" data-add-item="' + path + '" data-empty="' + esc(JSON.stringify(f.empty || {})) + '"><i data-lucide="plus" class="icon-sm"></i>Ajouter : ' + esc(f.itemLabel.toLowerCase()) + '</button>' : '') +
+          '</div>';
+        default:
+          return '<div class="field">' + label + '<input id="' + id + '" class="input input-sm" data-path="' + path + '" value="' + esc(v) + '"' + ph + '>' + help + '</div>';
       }
-      toast('Page enregistrée !', 'success');
-      setTimeout(() => window.location = '/admin/pages.html', 800);
-    } catch (err) {
-      toast('Erreur lors de la sauvegarde', 'error');
-      btn.disabled = false;
-      btn.innerHTML = '<i class="fas fa-save me-1"></i>Enregistrer';
     }
-  });
 
-  document.getElementById('saveBtn').addEventListener('click', () => {
-    document.getElementById('pageForm').dispatchEvent(new Event('submit', { cancelable: true }));
-  });
+    // ---------- Liste des sections ----------
+    function summary(s) {
+      var d = s.data || {};
+      return String(d.title || d.subtitle || d.badge || (d.campaign && d.campaign.title) || '').replace(/[*_]/g, '').slice(0, 80);
+    }
+    function renderSections() {
+      var list = page.sections;
+      if (!list.length) {
+        secBox.innerHTML = '<div class="empty" style="border:1px dashed var(--border);border-radius:16px"><i data-lucide="layout-template"></i><p>Cette page n\'a encore aucune section.</p></div>';
+        A.icons(); return;
+      }
+      secBox.innerHTML = list.map(function (s, i) {
+        var t = S.types[s.type] || { label: s.type, icon: 'square', fields: [] };
+        var open = !!openSections[s.id];
+        var base = 'sections.' + i + '.data';
+        var normal = t.fields.filter(function (f) { return !f.advanced; });
+        var adv = t.fields.filter(function (f) { return f.advanced; });
+        return '<article class="sec' + (open ? ' is-open' : '') + (s.hidden ? ' is-hidden' : '') + '" data-index="' + i + '">' +
+          '<div class="sec__head" data-toggle-sec="' + esc(s.id) + '">' +
+            '<span class="sec__num">' + (i + 1) + '</span>' +
+            '<span class="icon-bubble icon-bubble--sm"><i data-lucide="' + esc(t.icon) + '"></i></span>' +
+            '<span class="sec__titles"><strong>' + esc(t.label) + (s.hidden ? ' <span class="pill" style="margin-left:6px">Masquée</span>' : '') + '</strong><small>' + esc(summary(s) || t.desc) + '</small></span>' +
+            '<span class="sec__actions">' +
+              '<button type="button" class="act" data-move-sec="' + i + '" data-dir="-1" aria-label="Monter" title="Monter"' + (i === 0 ? ' disabled' : '') + '><i data-lucide="arrow-up"></i></button>' +
+              '<button type="button" class="act" data-move-sec="' + i + '" data-dir="1" aria-label="Descendre" title="Descendre"' + (i === list.length - 1 ? ' disabled' : '') + '><i data-lucide="arrow-down"></i></button>' +
+              '<button type="button" class="act" data-hide-sec="' + i + '" aria-label="' + (s.hidden ? 'Afficher' : 'Masquer') + '" title="' + (s.hidden ? 'Afficher sur le site' : 'Masquer sur le site') + '"><i data-lucide="' + (s.hidden ? 'eye-off' : 'eye') + '"></i></button>' +
+              (t.single ? '' : '<button type="button" class="act" data-dup-sec="' + i + '" aria-label="Dupliquer" title="Dupliquer"><i data-lucide="copy"></i></button>') +
+              '<button type="button" class="act" data-add-at="' + (i + 1) + '" aria-label="Ajouter une section après" title="Ajouter une section après"><i data-lucide="plus"></i></button>' +
+              '<button type="button" class="act act-danger" data-del-sec="' + i + '" aria-label="Supprimer" title="Supprimer"><i data-lucide="trash-2"></i></button>' +
+              '<i data-lucide="chevron-down" class="chev"></i>' +
+            '</span>' +
+          '</div>' +
+          (open ? '<div class="sec__body">' + normal.map(function (f) { return field(f, base, s.data); }).join('') +
+            (adv.length ? '<details class="advanced"><summary>Options avancées</summary>' + adv.map(function (f) { return field(f, base, s.data); }).join('') + '</details>' : '') +
+          '</div>' : '') +
+        '</article>';
+      }).join('');
+      A.icons();
+    }
 
-  document.getElementById('menuBtn').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
-  document.getElementById('overlay').addEventListener('click', () => document.getElementById('sidebar').classList.remove('open'));
-  document.getElementById('logoutBtn').addEventListener('click', async (e) => {
-    e.preventDefault();
-    await apiFetch('/api/auth/logout', { method: 'POST' });
-    window.location = '/admin/login.html';
-  });
-</script>
+    // ---------- Événements de l'éditeur ----------
+    secBox.addEventListener('input', onFieldChange);
+    secBox.addEventListener('change', onFieldChange);
+    function onFieldChange(e) {
+      var el = e.target;
+      var path = el.getAttribute('data-path');
+      if (!path) return;
+      var kind = el.getAttribute('data-kind');
+      var val = kind === 'checkbox' ? el.checked
+        : kind === 'number' ? (el.value === '' ? '' : Number(el.value))
+        : kind === 'csv' ? el.value.split('|').map(function (x) { return x.trim(); })
+        : el.value;
+      setAt(page, path, val);
+      setDirty(true);
+      if (kind === 'icon' && e.type === 'change') {
+        var pv = el.parentNode.querySelector('[data-icon-preview]');
+        pv.innerHTML = val ? '<i data-lucide="' + esc(val) + '"></i>' : '';
+        A.icons();
+      }
+      if (kind === 'image' && e.type === 'change') renderSections();
+    }
+
+    secBox.addEventListener('click', async function (e) {
+      var t = e.target.closest('button, [data-toggle-sec], [data-toggle-item]');
+      if (!t) return;
+      if (t.hasAttribute('data-toggle-sec') && !e.target.closest('button')) {
+        var id = t.getAttribute('data-toggle-sec');
+        openSections[id] = !openSections[id];
+        renderSections();
+        return;
+      }
+      if (t.hasAttribute('data-toggle-item') && !e.target.closest('button')) {
+        var p = t.getAttribute('data-toggle-item');
+        openItems[p] = !openItems[p];
+        renderSections();
+        return;
+      }
+      var list = page.sections, i;
+      if (t.hasAttribute('data-move-sec')) {
+        i = +t.getAttribute('data-move-sec'); var j = i + +t.getAttribute('data-dir');
+        if (j < 0 || j >= list.length) return;
+        list.splice(j, 0, list.splice(i, 1)[0]);
+        setDirty(true); renderSections();
+      } else if (t.hasAttribute('data-hide-sec')) {
+        i = +t.getAttribute('data-hide-sec'); list[i].hidden = !list[i].hidden;
+        setDirty(true); renderSections();
+        A.toast(list[i].hidden ? 'Section masquée sur le site' : 'Section de nouveau visible', 'info');
+      } else if (t.hasAttribute('data-dup-sec')) {
+        i = +t.getAttribute('data-dup-sec'); var copy = clone(list[i]); copy.id = uid();
+        list.splice(i + 1, 0, copy); openSections[copy.id] = true;
+        setDirty(true); renderSections();
+      } else if (t.hasAttribute('data-del-sec')) {
+        i = +t.getAttribute('data-del-sec');
+        var label = (S.types[list[i].type] || {}).label || 'cette section';
+        var ok = await A.confirm({ title: 'Supprimer la section « ' + label + ' » ?', text: 'Elle disparaîtra de la page lors de l\'enregistrement. Astuce : vous pouvez aussi la masquer (icône œil) pour la garder de côté.', confirm: 'Supprimer', danger: true, icon: 'trash-2' });
+        if (!ok) return;
+        list.splice(i, 1); setDirty(true); renderSections();
+      } else if (t.hasAttribute('data-add-at')) {
+        openCatalog(+t.getAttribute('data-add-at'));
+      } else if (t.hasAttribute('data-add-item')) {
+        var lp = t.getAttribute('data-add-item');
+        var arr = getAt(page, lp); if (!Array.isArray(arr)) { arr = []; setAt(page, lp, arr); }
+        arr.push(JSON.parse(t.getAttribute('data-empty') || '{}'));
+        openItems[lp + '.' + (arr.length - 1)] = true;
+        setDirty(true); renderSections();
+      } else if (t.hasAttribute('data-move-item')) {
+        var ip = t.getAttribute('data-move-item'); var parts = ip.split('.'); var idx = +parts.pop();
+        var arr2 = getAt(page, parts.join('.')); var to = idx + +t.getAttribute('data-dir');
+        if (to < 0 || to >= arr2.length) return;
+        arr2.splice(to, 0, arr2.splice(idx, 1)[0]);
+        var base = parts.join('.');
+        var wasOpen = openItems[base + '.' + idx]; openItems[base + '.' + idx] = openItems[base + '.' + to]; openItems[base + '.' + to] = wasOpen;
+        setDirty(true); renderSections();
+      } else if (t.hasAttribute('data-del-item')) {
+        var dp = t.getAttribute('data-del-item'); var dparts = dp.split('.'); var di = +dparts.pop();
+        getAt(page, dparts.join('.')).splice(di, 1);
+        Object.keys(openItems).forEach(function (k) { if (k.indexOf(dparts.join('.') + '.') === 0) delete openItems[k]; });
+        setDirty(true); renderSections();
+      } else if (t.hasAttribute('data-pick-image')) {
+        openMedia(t.getAttribute('data-pick-image'));
+      } else if (t.hasAttribute('data-clear-image')) {
+        setAt(page, t.getAttribute('data-clear-image'), ''); setDirty(true); renderSections();
+      }
+    });
+
+    // ---------- Catalogue ----------
+    var catalog = $('catalog'), insertAt = 0;
+    function openCatalog(at) {
+      insertAt = at === 'end' || isNaN(at) ? page.sections.length : at;
+      var present = page.sections.map(function (s) { return s.type; });
+      $('catalogGrid').innerHTML = S.order.map(function (k) {
+        var t = S.types[k];
+        var disabled = t.single && present.indexOf(k) > -1;
+        return '<button type="button" class="cat-item" data-type="' + k + '"' + (disabled ? ' disabled title="Déjà présente sur cette page"' : '') + '>' +
+          '<span class="icon-bubble icon-bubble--sm"><i data-lucide="' + t.icon + '"></i></span>' +
+          '<span><strong>' + esc(t.label) + '</strong><small>' + esc(t.desc) + '</small></span></button>';
+      }).join('');
+      catalog.classList.add('is-open');
+      A.icons();
+    }
+    catalog.addEventListener('click', function (e) {
+      if (e.target === catalog || e.target.closest('[data-close]')) return catalog.classList.remove('is-open');
+      var b = e.target.closest('[data-type]');
+      if (!b || b.disabled) return;
+      var type = b.getAttribute('data-type');
+      var s = { id: uid(), type: type, hidden: false, data: clone(S.types[type].defaults || {}) };
+      page.sections.splice(insertAt, 0, s);
+      openSections[s.id] = true;
+      catalog.classList.remove('is-open');
+      setDirty(true); renderSections();
+      setTimeout(function () { var el = secBox.querySelector('[data-index="' + insertAt + '"]'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30);
+    });
+    $('editor').addEventListener('click', function (e) {
+      var b = e.target.closest('.add-section');
+      if (b) openCatalog('end');
+    });
+
+    // ---------- Médiathèque ----------
+    var media = $('mediaModal'), mediaTarget = '', mediaFiles = [], mediaTab = 'uploads';
+    function openMedia(path) {
+      mediaTarget = path;
+      $('mediaStatus').innerHTML = '';
+      media.classList.add('is-open');
+      loadMedia();
+    }
+    async function loadMedia() {
+      $('mediaGrid').innerHTML = A.loader();
+      try { mediaFiles = await A.json('/api/uploads/list'); }
+      catch (e) { mediaFiles = []; $('mediaGrid').innerHTML = A.empty('circle-alert', e.message); A.icons(); return; }
+      renderMedia();
+    }
+    function renderMedia() {
+      var term = $('mediaQ').value.trim().toLowerCase();
+      var files = mediaFiles.filter(function (f) { return (mediaTab === 'site') === !!f.builtin; })
+        .filter(function (f) { return !term || f.filename.toLowerCase().indexOf(term) > -1; });
+      if (!files.length) { $('mediaGrid').innerHTML = A.empty('image-off', mediaTab === 'site' ? 'Aucune image.' : 'Aucune image téléversée pour l\'instant.'); A.icons(); return; }
+      $('mediaGrid').innerHTML = '<div class="media-grid">' + files.map(function (f) {
+        return '<button type="button" class="media-card media-choice" data-url="' + esc(f.url) + '" title="' + esc(f.filename) + '">' +
+          '<img loading="lazy" src="' + esc(f.url) + '" alt=""><div class="media-card__body"><p class="media-card__name">' + esc(f.filename) + '</p></div></button>';
+      }).join('') + '</div>';
+    }
+    media.addEventListener('click', function (e) {
+      if (e.target === media || e.target.closest('[data-close]')) return media.classList.remove('is-open');
+      var tab = e.target.closest('[data-tab]');
+      if (tab) {
+        mediaTab = tab.getAttribute('data-tab');
+        media.querySelectorAll('[data-tab]').forEach(function (b) { b.classList.toggle('is-active', b === tab); });
+        return renderMedia();
+      }
+      var c = e.target.closest('.media-choice');
+      if (c) {
+        var url = c.getAttribute('data-url').replace(/^\//, '');
+        try { url = decodeURI(url); } catch (_) {}
+        setAt(page, mediaTarget, url);
+        media.classList.remove('is-open');
+        setDirty(true); renderSections();
+        A.toast('Image mise à jour', 'success');
+      }
+    });
+    $('mediaQ').addEventListener('input', renderMedia);
+    var drop = $('mediaDrop'), fileIn = $('mediaFile');
+    ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('is-over'); }); });
+    ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function () { drop.classList.remove('is-over'); }); });
+    drop.addEventListener('drop', function (e) { e.preventDefault(); if (e.dataTransfer.files[0]) upload(e.dataTransfer.files[0]); });
+    fileIn.addEventListener('change', function () { if (fileIn.files[0]) upload(fileIn.files[0]); });
+    async function upload(file) {
+      var st = $('mediaStatus');
+      if (file.size > 10 * 1024 * 1024) { st.innerHTML = '<div class="alert alert-error"><span>Fichier trop volumineux (10 Mo max).</span></div>'; return; }
+      st.innerHTML = '<div class="alert alert-info"><i data-lucide="loader-circle"></i><span>Téléversement…</span></div>'; A.icons();
+      var fd = new FormData(); fd.append('file', file);
+      try {
+        var j = await A.json('/api/uploads', { method: 'POST', body: fd });
+        fileIn.value = '';
+        setAt(page, mediaTarget, j.url.replace(/^\//, ''));
+        media.classList.remove('is-open');
+        setDirty(true); renderSections();
+        A.toast('Image téléversée et ajoutée', 'success');
+      } catch (e) { st.innerHTML = '<div class="alert alert-error"><span>' + esc(e.message) + '</span></div>'; }
+    }
+
+    // ---------- Réglages de la page ----------
+    function bindSettings() {
+      $('pTitle').value = page.title || '';
+      $('pSlug').value = slug;
+      $('pSlug').disabled = isSystem;
+      $('slugHint').textContent = isSystem ? 'Page du site : son adresse est fixe (' + page.path + ').' : 'Minuscules, chiffres et tirets.';
+      $('pSlug').parentNode.querySelector('span').textContent = isSystem ? '' : '/p/';
+      if (isSystem) $('pSlug').value = page.path;
+      $('pDesc').value = (page.meta && page.meta.description) || '';
+      $('pStatus').value = page.status === 'draft' ? 'draft' : 'published';
+      var m = page.menu || {};
+      $('mShow').checked = !!m.show;
+      $('mLabel').value = m.label || '';
+      $('mOrder').value = m.order != null ? m.order : 50;
+      $('mHighlight').checked = !!m.highlight;
+      $('menuFields').hidden = !m.show;
+      $('resetPanel').hidden = !(isSystem && customized);
+    }
+    function readSettings() {
+      page.title = $('pTitle').value.trim();
+      page.meta = { description: $('pDesc').value.trim() };
+      page.status = $('pStatus').value;
+      page.menu = page.menu || {};
+      page.menu.show = $('mShow').checked;
+      page.menu.label = $('mLabel').value.trim();
+      page.menu.order = Number($('mOrder').value) || 0;
+      page.menu.highlight = $('mHighlight').checked;
+      if (!isSystem) page.slug = $('pSlug').value.trim();
+    }
+    ['pTitle', 'pSlug', 'pDesc', 'pStatus', 'mShow', 'mLabel', 'mOrder', 'mHighlight'].forEach(function (id) {
+      $(id).addEventListener('input', function () { readSettings(); setDirty(true); $('menuFields').hidden = !$('mShow').checked; });
+      $(id).addEventListener('change', function () { readSettings(); setDirty(true); $('menuFields').hidden = !$('mShow').checked; });
+    });
+    function heading() {
+      $('pageHeading').textContent = page.title || slug;
+      var view = isSystem ? page.path : '/page.html?p=' + encodeURIComponent(slug);
+      $('pageSub').innerHTML = (page.status === 'draft' ? '<span class="pill pill-draft"><span class="dot" style="background:var(--amber)"></span>Brouillon</span>' : '<span class="pill"><span class="dot"></span>Publiée</span>') +
+        '<a class="panel__link" href="' + esc(view) + '" target="_blank" rel="noopener">Voir sur le site<i data-lucide="external-link"></i></a>';
+      A.icons();
+    }
+
+    // ---------- Aperçu / enregistrement ----------
+    $('previewBtn').addEventListener('click', function () {
+      readSettings();
+      try { localStorage.setItem('ete-cms-preview', JSON.stringify(page)); } catch (e) { return A.toast('Aperçu impossible : ' + e.message, 'error'); }
+      var url = (isSystem ? page.path : '/page.html') + '?' + (isSystem ? '' : 'p=' + encodeURIComponent(slug) + '&') + 'preview=1';
+      window.open(url, 'ete-preview');
+    });
+
+    var saving = false;
+    async function save() {
+      if (saving) return;
+      readSettings();
+      if (!page.title) return A.toast('Le titre de la page est obligatoire.', 'error');
+      saving = true;
+      var btn = $('saveBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<i data-lucide="loader-circle" class="icon-sm"></i>Enregistrement…'; A.icons();
+      try {
+        var j = await A.json('/api/cms/pages/' + encodeURIComponent(slug), { method: 'PUT', json: { page: page } });
+        setDirty(false);
+        customized = isSystem;
+        A.toast('Page enregistrée — elle est à jour sur le site', 'success');
+        if (j.slug && j.slug !== slug) {
+          slug = j.slug;
+          history.replaceState({}, '', '/admin/edit-page.html?slug=' + encodeURIComponent(slug));
+        }
+        bindSettings(); heading();
+      } catch (e) {
+        A.toast(e.message || 'Erreur lors de l\'enregistrement', 'error');
+      }
+      saving = false;
+      btn.disabled = false;
+      btn.innerHTML = '<i data-lucide="save" class="icon-sm"></i>Enregistrer'; A.icons();
+    }
+    $('saveBtn').addEventListener('click', save);
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); save(); }
+    });
+
+    $('resetBtn').addEventListener('click', async function () {
+      var ok = await A.confirm({ title: 'Revenir à la version d\'origine ?', text: 'Toutes les modifications faites sur cette page seront perdues.', confirm: 'Réinitialiser', danger: true, icon: 'rotate-ccw' });
+      if (!ok) return;
+      try {
+        await A.json('/api/cms/pages/' + encodeURIComponent(slug), { method: 'DELETE' });
+        setDirty(false);
+        A.toast('Page remise à sa version d\'origine', 'success');
+        load();
+      } catch (e) { A.toast(e.message, 'error'); }
+    });
+
+    // ---------- Chargement ----------
+    async function load() {
+      if (!slug) { window.location = '/admin/pages.html'; return; }
+      $('loading').innerHTML = A.loader();
+      try {
+        var j = await A.json('/api/cms/pages/' + encodeURIComponent(slug));
+        page = j.page;
+        page.sections = Array.isArray(page.sections) ? page.sections : [];
+        page.sections.forEach(function (s) { if (!s.id) s.id = uid(); s.data = s.data || {}; });
+        isSystem = !!page.system;
+        customized = !!j.customized;
+        $('loading').innerHTML = '';
+        $('editor').hidden = false;
+        bindSettings(); heading(); renderSections(); setDirty(false);
+      } catch (e) {
+        $('loading').innerHTML = A.empty('circle-alert', e.message || 'Impossible de charger la page.');
+        $('pageHeading').textContent = 'Page introuvable';
+        A.icons();
+      }
+    }
+
+    // Suggestions de liens internes
+    var dl = document.createElement('datalist');
+    dl.id = 'linkSuggestions';
+    dl.innerHTML = ['/koutaba-index.html', '/koutaba-about.html', '/koutaba-activities.html', '/cosbazok.html', '/koutaba-events.html', '/contact.html', '/don.html', 'tel:+237677007708', 'mailto:president@associationete.org']
+      .map(function (u) { return '<option value="' + u + '">'; }).join('');
+    document.body.appendChild(dl);
+
+    load();
+  })();
+  </script>
 </body>
 </html>

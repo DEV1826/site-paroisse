@@ -1,167 +1,159 @@
-﻿<!doctype html>
+﻿<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Admin — Pages</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pages — Admin ETE Koutaba</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/assets/images/logo.jpg">
+  <script>try{var t=localStorage.getItem('ete-theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/ete.css">
   <link rel="stylesheet" href="/admin/admin.css">
 </head>
-<body>
-
-<aside class="sidebar" id="sidebar">
-  <a class="sidebar-brand" href="/admin/">
-    <div class="sidebar-brand-icon">
-      <img src="/assets/images/logo.jpg" alt="Logo" onerror="this.style.display='none'">
-    </div>
-    <div class="sidebar-brand-text">Koutaba Admin<small>Paroisse ETE</small></div>
-  </a>
-  <nav class="sidebar-nav">
-    <div class="nav-label">Navigation</div>
-    <a class="nav-link" href="/admin/"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
-    <a class="nav-link active" href="/admin/pages.html"><i class="fas fa-file-alt"></i> Pages</a>
-    <a class="nav-link" href="/admin/upload.html"><i class="fas fa-images"></i> Médias</a>
-    <a class="nav-link" href="/admin/contacts.html"><i class="fas fa-envelope"></i> Contacts</a>
-    <div class="nav-label">Site</div>
-    <a class="nav-link" href="/" target="_blank"><i class="fas fa-external-link-alt"></i> Voir le site</a>
-  </nav>
-  <div class="sidebar-footer">
-    <a class="nav-link" href="#" id="logoutBtn" style="color:rgba(255,255,255,.6)!important">
-      <i class="fas fa-sign-out-alt"></i> Déconnexion
-    </a>
-  </div>
-</aside>
-<div class="sidebar-overlay" id="overlay"></div>
-
-<div class="main-wrap">
-  <div class="topbar">
-    <div class="d-flex align-items-center gap-3">
-      <button class="btn btn-sm d-md-none" id="menuBtn" style="border:none;background:none;font-size:20px;color:#1a3a52">
-        <i class="fas fa-bars"></i>
-      </button>
-      <span class="topbar-title">Pages</span>
-    </div>
-    <div class="topbar-actions">
-      <button class="btn btn-sm btn-primary" id="btnNew">
-        <i class="fas fa-plus me-1"></i>Nouvelle page
-      </button>
-    </div>
-  </div>
-
-  <div class="content">
-    <div class="card">
-      <div class="card-header">
-        <span><i class="fas fa-file-alt me-2" style="color:#1a3a52"></i>Toutes les pages</span>
-        <span id="pageCount" class="badge bg-secondary">0</span>
+<body class="admin-ui" data-admin="pages">
+  <div id="admin-content">
+    <div class="admin-page-head">
+      <div>
+        <h1>Pages du site</h1>
+        <p>Modifiez le contenu de chaque page section par section, ou créez de nouvelles pages.</p>
       </div>
-      <div class="card-body p-0" id="list">
-        <div class="text-center py-5 text-muted">
-          <i class="fas fa-spinner fa-spin fa-2x mb-2"></i><br>Chargement…
+      <button type="button" class="btn btn-primary btn-sm" id="newBtn"><i data-lucide="plus" class="icon-sm"></i>Nouvelle page</button>
+    </div>
+
+    <div class="toolbar">
+      <label class="search">
+        <span class="sr-only">Rechercher une page</span>
+        <i data-lucide="search"></i>
+        <input type="search" id="q" placeholder="Titre ou adresse…">
+      </label>
+      <span class="count-pill" id="count">0 page</span>
+    </div>
+
+    <div id="list"></div>
+  </div>
+
+  <!-- Nouvelle page -->
+  <div class="modal" id="newModal" role="dialog" aria-modal="true" aria-labelledby="newTitle">
+    <form class="modal__box" id="newForm" style="max-width:500px" novalidate>
+      <div class="modal__head"><h2 id="newTitle">Nouvelle page</h2><button type="button" class="icon-btn" data-close aria-label="Fermer"><i data-lucide="x"></i></button></div>
+      <div class="modal__body stack-lg">
+        <div class="field">
+          <label for="npTitle">Titre de la page</label>
+          <input id="npTitle" class="input" required maxlength="200" placeholder="ex. Mentions légales">
         </div>
+        <div class="field">
+          <label for="npSlug">Adresse</label>
+          <div class="slug-input"><span>/p/</span><input id="npSlug" class="input" required maxlength="80" placeholder="mentions-legales"></div>
+          <span class="hint">Minuscules, chiffres et tirets. La page sera visible à cette adresse.</span>
+        </div>
+        <div id="newAlert"></div>
       </div>
-    </div>
+      <div class="modal__foot">
+        <button type="button" class="btn btn-outline btn-sm" data-close>Annuler</button>
+        <button type="submit" class="btn btn-primary btn-sm"><i data-lucide="plus" class="icon-sm"></i>Créer la page</button>
+      </div>
+    </form>
   </div>
-</div>
 
-<div class="toast-container" id="toastContainer"></div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="/admin/admin.js"></script>
+  <script>
+    (async function () {
+      var A = window.Admin;
+      var list = document.getElementById('list');
+      var q = document.getElementById('q');
+      var rows = [];
 
-<script>
-  let csrfToken = '';
+      function viewUrl(r) { return r.system ? r.path : '/page.html?p=' + encodeURIComponent(r.slug); }
+      function statusPill(r) {
+        if (r.status === 'draft') return '<span class="pill pill-draft"><span class="dot" style="background:var(--amber)"></span>Brouillon</span>';
+        return '<span class="pill"><span class="dot"></span>Publiée</span>';
+      }
 
-  async function ensureCsrfToken() {
-    if (csrfToken) return csrfToken;
-    const res = await fetch('/api/csrf-token');
-    if (!res.ok) throw new Error('CSRF init failed');
-    const json = await res.json();
-    csrfToken = json.csrfToken;
-    return csrfToken;
-  }
+      function render() {
+        var term = q.value.trim().toLowerCase();
+        var data = !term ? rows : rows.filter(function (r) { return (r.title + ' ' + r.slug).toLowerCase().indexOf(term) > -1; });
+        document.getElementById('count').textContent = data.length + (data.length > 1 ? ' pages' : ' page');
+        if (!data.length) { list.innerHTML = A.empty('search-x', 'Aucune page trouvée.'); A.icons(); return; }
 
-  async function apiFetch(url, options = {}) {
-    const method = (options.method || 'GET').toUpperCase();
-    const headers = new Headers(options.headers || {});
-    if (!['GET', 'HEAD', 'OPTIONS'].includes(method)) {
-      headers.set('x-csrf-token', await ensureCsrfToken());
-    }
-    return fetch(url, { ...options, headers });
-  }
+        list.innerHTML = '<div class="table-wrap"><table class="table"><thead><tr>' +
+          '<th>Page</th><th>Adresse</th><th>Statut</th><th>Menu</th><th>Version</th><th></th>' +
+          '</tr></thead><tbody>' + data.map(function (r) {
+            var version = r.system
+              ? (r.customized ? '<span class="pill pill-card">Modifiée' + (r.updated_at ? ' le ' + A.esc(A.fmtDate(r.updated_at)) : '') + '</span>' : '<span class="pill">Version d\'origine</span>')
+              : '<span class="pill pill-mtn">Nouvelle page</span>';
+            return '<tr>' +
+              '<td><a class="strong page-link" href="/admin/edit-page.html?slug=' + encodeURIComponent(r.slug) + '">' + A.esc(r.title) + '</a>' +
+                '<div class="muted" style="font-size:13px">' + r.sections + ' section' + (r.sections > 1 ? 's' : '') + '</div></td>' +
+              '<td><code>' + A.esc(r.path) + '</code></td>' +
+              '<td>' + statusPill(r) + '</td>' +
+              '<td>' + (r.inMenu ? '<i data-lucide="check" class="icon-sm" style="color:var(--green)"></i>' : '<span class="muted">—</span>') + '</td>' +
+              '<td>' + version + '</td>' +
+              '<td class="actions">' +
+                '<a class="act" href="/admin/edit-page.html?slug=' + encodeURIComponent(r.slug) + '" aria-label="Modifier" title="Modifier"><i data-lucide="pencil"></i></a>' +
+                '<a class="act" href="' + A.esc(viewUrl(r)) + '" target="_blank" rel="noopener" aria-label="Voir sur le site" title="Voir sur le site"><i data-lucide="external-link"></i></a>' +
+                (!r.system ? '<button type="button" class="act act-danger" data-del="' + A.esc(r.slug) + '" aria-label="Supprimer" title="Supprimer"><i data-lucide="trash-2"></i></button>'
+                  : r.customized ? '<button type="button" class="act act-danger" data-reset="' + A.esc(r.slug) + '" aria-label="Revenir à la version d\'origine" title="Revenir à la version d\'origine"><i data-lucide="rotate-ccw"></i></button>' : '') +
+              '</td></tr>';
+          }).join('') + '</tbody></table></div>';
+        A.icons();
+      }
 
-  function toast(msg, type = '') {
-    const el = document.createElement('div');
-    el.className = 'toast-msg' + (type ? ' ' + type : '');
-    el.textContent = msg;
-    document.getElementById('toastContainer').appendChild(el);
-    setTimeout(() => el.remove(), 3000);
-  }
+      async function load() {
+        list.innerHTML = A.loader();
+        try { rows = await A.json('/api/cms/pages'); render(); }
+        catch (e) { list.innerHTML = A.empty('circle-alert', 'Impossible de charger les pages.'); A.icons(); A.toast(e.message, 'error'); }
+      }
 
-  function fmtDate(str) {
-    if (!str) return '—';
-    try { return new Date(str).toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' }); }
-    catch { return str; }
-  }
-
-  async function load() {
-    const res = await apiFetch('/api/pages');
-    if (res.status === 401) return window.location = '/admin/login.html';
-    const rows = await res.json();
-    document.getElementById('pageCount').textContent = rows.length;
-    const wrap = document.getElementById('list');
-
-    if (!rows.length) {
-      wrap.innerHTML = '<p class="text-center text-muted py-5">Aucune page. Créez-en une !</p>';
-      return;
-    }
-
-    const table = document.createElement('table');
-    table.className = 'table table-hover mb-0';
-    table.innerHTML = `<thead><tr>
-      <th>#</th><th>Slug</th><th>Titre</th><th>Modifié</th><th style="width:140px">Actions</th>
-    </tr></thead>`;
-    const tbody = document.createElement('tbody');
-    rows.forEach(r => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td class="text-muted" style="font-size:12px">${r.id}</td>
-        <td><code style="background:#f0f2f5;padding:2px 6px;border-radius:4px;font-size:12px">${r.slug || '—'}</code></td>
-        <td style="font-weight:600">${r.title || '<span class="text-muted">Sans titre</span>'}</td>
-        <td class="text-muted" style="font-size:12px">${fmtDate(r.updated_at)}</td>
-        <td>
-          <a href="/admin/edit-page.html?id=${encodeURIComponent(r.id)}" class="btn btn-sm btn-outline-primary me-1">
-            <i class="fas fa-pen"></i>
-          </a>
-          <button class="btn btn-sm btn-outline-danger del-btn" data-id="${r.id}">
-            <i class="fas fa-trash"></i>
-          </button>
-        </td>
-      `;
-      tbody.appendChild(tr);
-    });
-    table.appendChild(tbody);
-    wrap.innerHTML = '';
-    wrap.appendChild(table);
-
-    wrap.querySelectorAll('.del-btn').forEach(b => {
-      b.addEventListener('click', async (e) => {
-        const id = e.currentTarget.getAttribute('data-id');
-        if (!confirm('Supprimer cette page définitivement ?')) return;
-        await apiFetch('/api/pages/' + id, { method: 'DELETE' });
-        toast('Page supprimée', 'success');
-        load();
+      list.addEventListener('click', async function (e) {
+        var del = e.target.closest('[data-del]');
+        var reset = e.target.closest('[data-reset]');
+        if (!del && !reset) return;
+        var slug = (del || reset).getAttribute(del ? 'data-del' : 'data-reset');
+        var ok = await A.confirm(del
+          ? { title: 'Supprimer cette page ?', text: 'La page et tout son contenu seront définitivement supprimés. Cette action est irréversible.', confirm: 'Supprimer', danger: true, icon: 'trash-2' }
+          : { title: 'Revenir à la version d\'origine ?', text: 'Toutes les modifications faites sur cette page seront perdues et la page retrouvera son contenu d\'origine.', confirm: 'Réinitialiser', danger: true, icon: 'rotate-ccw' });
+        if (!ok) return;
+        try {
+          await A.json('/api/cms/pages/' + encodeURIComponent(slug), { method: 'DELETE' });
+          A.toast(del ? 'Page supprimée' : 'Page réinitialisée', 'success');
+          load();
+        } catch (err) { A.toast(err.message, 'error'); }
       });
-    });
-  }
+      q.addEventListener('input', render);
 
-  document.getElementById('menuBtn').addEventListener('click', () => document.getElementById('sidebar').classList.toggle('open'));
-  document.getElementById('overlay').addEventListener('click', () => document.getElementById('sidebar').classList.remove('open'));
-  document.getElementById('btnNew').addEventListener('click', () => window.location = '/admin/edit-page.html');
-  document.getElementById('logoutBtn').addEventListener('click', async (e) => {
-    e.preventDefault();
-    await apiFetch('/api/auth/logout', { method: 'POST' });
-    window.location = '/admin/login.html';
-  });
+      // ---- Nouvelle page ----
+      var modal = document.getElementById('newModal');
+      var form = document.getElementById('newForm');
+      var tIn = document.getElementById('npTitle'), sIn = document.getElementById('npSlug');
+      var touched = false;
+      function slugify(s) { return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80); }
+      document.getElementById('newBtn').addEventListener('click', function () {
+        form.reset(); touched = false; document.getElementById('newAlert').innerHTML = '';
+        modal.classList.add('is-open'); tIn.focus();
+      });
+      tIn.addEventListener('input', function () { if (!touched) sIn.value = slugify(tIn.value); });
+      sIn.addEventListener('input', function () { touched = true; });
+      modal.addEventListener('click', function (e) { if (e.target === modal || e.target.closest('[data-close]')) modal.classList.remove('is-open'); });
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var title = tIn.value.trim(), slug = slugify(sIn.value);
+        sIn.value = slug;
+        var box = document.getElementById('newAlert');
+        if (!title || !slug) { box.innerHTML = '<div class="alert alert-error"><span>Indiquez un titre et une adresse.</span></div>'; return; }
+        try {
+          var j = await A.json('/api/cms/pages', { method: 'POST', json: { title: title, slug: slug } });
+          window.location = '/admin/edit-page.html?slug=' + encodeURIComponent(j.slug);
+        } catch (err) {
+          box.innerHTML = '<div class="alert alert-error"><span>' + A.esc(err.message) + '</span></div>';
+        }
+      });
 
-  load().catch(() => toast('Erreur de chargement', 'error'));
-</script>
+      load();
+    })();
+  </script>
 </body>
 </html>

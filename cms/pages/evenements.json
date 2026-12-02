@@ -1,0 +1,217 @@
+{
+  "slug": "evenements",
+  "title": "Événements",
+  "path": "/koutaba-events.html",
+  "system": true,
+  "status": "published",
+  "meta": {
+    "description": "Événements à venir et activités régulières de la Paroisse ETE à Koutaba : veillées, camps de jeunes, journées de solidarité et cultes."
+  },
+  "menu": {
+    "show": true,
+    "label": "Événements",
+    "order": 5,
+    "icon": "",
+    "highlight": false
+  },
+  "sections": [
+    {
+      "id": "entete",
+      "type": "page-header",
+      "data": {
+        "badge": "Agenda",
+        "badgeIcon": "calendar-heart",
+        "title": "Nos événements",
+        "text": "Rejoignez-nous à Koutaba pour ces moments de communion."
+      }
+    },
+    {
+      "id": "a-venir",
+      "type": "events",
+      "data": {
+        "title": "Événements à venir",
+        "button": {
+          "label": "Faire un don",
+          "href": "/don.html",
+          "icon": "heart",
+          "style": "green"
+        },
+        "items": [
+          {
+            "day": "27–29",
+            "month": "Déc",
+            "badge": "Retraite spirituelle",
+            "badgeIcon": "mountain",
+            "tone": "primary",
+            "title": "Retraite spirituelle",
+            "time": "Du 27 au 29 décembre 2026",
+            "text": "Trois jours de retraite spirituelle avec la paroisse. Pour plus d'informations : [677 007 708](tel:+237677007708).",
+            "image": "assets/images/retraite spirituele/photo_22_2026-02-17_13-52-43.jpg",
+            "imageAlt": "Retraite spirituelle de la paroisse"
+          },
+          {
+            "day": "31",
+            "month": "Déc",
+            "badge": "Nuit de la traversée",
+            "badgeIcon": "moon-star",
+            "tone": "gold",
+            "highlight": true,
+            "title": "Nuit de la traversée",
+            "time": "Le 31 décembre, à partir de 20h00",
+            "text": "Célébrons ensemble le passage à la nouvelle année dans la prière, l'action de grâce et la louange.",
+            "image": "assets/images/nuit de traverser/photo_24_2026-02-17_13-52-43.jpg",
+            "imageAlt": "Nuit de la traversée"
+          }
+        ]
+      }
+    },
+    {
+      "id": "projets-2026",
+      "type": "events",
+      "data": {
+        "title": "Projets communautaires 2026",
+        "items": [
+          {
+            "day": "2026",
+            "month": "Année",
+            "badge": "Projet",
+            "badgeIcon": "rocket",
+            "tone": "gold",
+            "highlight": true,
+            "title": "Lancement des projets 2026",
+            "place": "Koutaba, Village Bafole",
+            "text": "**5 projets majeurs :**",
+            "bullets": [
+              "Lutte contre le mariage précoce",
+              "Construction de salles de classe",
+              "Agriculture communautaire (poivron, plantain)",
+              "Construction d'un forage",
+              "Construction du temple"
+            ],
+            "buttonLabel": "Soutenir les projets",
+            "buttonHref": "/don.html"
+          }
+        ]
+      }
+    },
+    {
+      "id": "regulieres",
+      "type": "schedule",
+      "data": {
+        "background": "muted",
+        "title": "Activités régulières",
+        "subtitle": "Rejoignez-nous chaque semaine",
+        "items": [
+          {
+            "icon": "sun",
+            "tone": "gold",
+            "day": "Dimanche",
+            "lines": [
+              {
+                "time": "9h00 – 12h00",
+                "label": "Culte principal"
+              },
+              {
+                "time": "8h00 – 9h00",
+                "label": "École du dimanche"
+              }
+            ]
+          },
+          {
+            "icon": "sunrise",
+            "tone": "primary",
+            "day": "Mercredi",
+            "lines": [
+              {
+                "time": "6h00 – 7h00",
+                "label": "Prières matinales"
+              },
+              {
+                "time": "19h00 – 21h00",
+                "label": "Étude biblique"
+              }
+            ]
+          },
+          {
+            "icon": "users",
+            "tone": "green",
+            "day": "Samedi",
+            "lines": [
+              {
+                "time": "18h00 – 20h00",
+                "label": "Réunion des jeunes"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "passes",
+      "type": "events",
+      "data": {
+        "title": "Événements passés",
+        "collapsible": true,
+        "items": [
+          {
+            "day": "1–30",
+            "month": "Nov",
+            "badge": "Jeûne et prière",
+            "badgeIcon": "flame",
+            "tone": "primary",
+            "past": true,
+            "title": "30 jours de jeûne et de prière",
+            "time": "Du 1er au 30 novembre 2026",
+            "text": "Thème : **« Connaître la volonté de Dieu pour ma vie, pour une plus grande stabilité »**."
+          },
+          {
+            "day": "12",
+            "month": "Jan",
+            "badge": "Jeunesse",
+            "badgeIcon": "users",
+            "tone": "primary",
+            "past": true,
+            "title": "Camp de jeunes 2025",
+            "time": "3 jours (vendredi – dimanche)",
+            "place": "Koutaba",
+            "text": "Retraite spirituelle pour les jeunes de 15 à 30 ans. Thème : « Jeunesse, Sel de la Terre »."
+          },
+          {
+            "day": "26",
+            "month": "Jan",
+            "badge": "Action sociale",
+            "badgeIcon": "hand-heart",
+            "tone": "green",
+            "past": true,
+            "title": "Journée solidarité communautaire",
+            "time": "10h00 – 16h00",
+            "place": "Village Bafole, Koutaba",
+            "text": "Distribution de vivres, sensibilisation contre le mariage précoce, consultations médicales gratuites."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "data": {
+        "title": "Ne manquez aucun événement",
+        "text": "Contactez-nous pour plus d'informations.",
+        "buttons": [
+          {
+            "label": "677 007 708",
+            "href": "tel:+237677007708",
+            "icon": "phone",
+            "style": "gold"
+          },
+          {
+            "label": "Nous écrire",
+            "href": "/contact.html",
+            "icon": "mail",
+            "style": "ghost"
+          }
+        ]
+      }
+    }
+  ]
+}

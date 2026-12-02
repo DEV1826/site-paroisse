@@ -1,0 +1,131 @@
+{
+  "slug": "cosbazok",
+  "title": "COSBAZOK — Complexe Scolaire Baptiste Zoé de Koutaba",
+  "path": "/cosbazok.html",
+  "system": true,
+  "status": "published",
+  "meta": { "description": "COSBAZOK, école bilingue ouverte en 2022 à Bafole (Koutaba). Campagne 2026 : 2 nouvelles salles de classe et 50 bourses scolaires — 11 500 000 FCFA." },
+  "menu": { "show": true, "label": "COSBAZOK", "order": 4, "icon": "school", "highlight": true },
+  "sections": [
+    {
+      "id": "hero", "type": "hero",
+      "data": {
+        "badge": "École — Bafole, Koutaba", "badgeIcon": "school", "badgeTone": "gold",
+        "title": "COSBAZOK",
+        "subtitle": "Complexe Scolaire Baptiste Zoé de Koutaba",
+        "text": "*« Donner une éducation, une formation de qualité aux enfants du NOUN, transformer une génération »*",
+        "image": "assets/images/ecole/photo_15_2026-02-17_13-52-43.jpg", "imageAlt": "Élèves de COSBAZOK",
+        "chips": [
+          { "icon": "calendar", "tone": "gold", "title": "Depuis 2022", "text": "6ème à 3ème" },
+          { "icon": "languages", "tone": "primary", "title": "Bilingue", "text": "français – anglais" }
+        ],
+        "buttons": [
+          { "label": "Soutenir COSBAZOK", "href": "/don.html", "icon": "heart", "style": "green" },
+          { "label": "Voir les besoins", "href": "#besoins", "icon": "clipboard-list", "style": "outline" }
+        ]
+      }
+    },
+    {
+      "id": "chiffres", "type": "stats",
+      "data": {
+        "items": [
+          { "icon": "calendar-check", "tone": "primary", "value": "2022", "label": "Année d'ouverture" },
+          { "icon": "door-open", "tone": "gold", "value": "4", "label": "Salles de classe", "hint": "issues du dédoublement de 2" },
+          { "icon": "graduation-cap", "tone": "green", "value": "25", "label": "Élèves boursiers", "hint": "soutenus actuellement" },
+          { "icon": "users", "tone": "primary", "value": "6", "label": "Membres du staff", "hint": "dont principal et économe" }
+        ]
+      }
+    },
+    {
+      "id": "presentation", "type": "text-image",
+      "data": {
+        "badge": "Notre histoire", "badgeIcon": "sparkles",
+        "title": "Une école née d'une vision missionnaire",
+        "body": "Ouvert en 2022 dans le cadre des missions de l'Association ETE, COSBAZOK est un établissement bilingue **(français-anglais)** du premier cycle secondaire, de la **6ème à la 3ème**.\n\nImplanté dans l'arrondissement de Koutaba, au village **BAFOLE**, dans une région à majorité musulmane, COSBAZOK incarne notre conviction : la transformation durable d'une communauté passe par l'éducation autant que par l'Évangile.\n\nL'école s'inscrit dans un écosystème éducatif plus large aux côtés de l'**Institut Biblique Zoé (IBZ)**, formant ensemble un continuum de l'instruction générale à la formation spirituelle.",
+        "image": "assets/images/ecole/photo_17_2026-02-17_13-52-43.jpg", "imageAlt": "L'école COSBAZOK", "imageSide": "right",
+        "bullets": [
+          { "icon": "layers", "text": "Niveaux couverts : **6ème, 5ème, 4ème et 3ème**" },
+          { "icon": "languages", "text": "Enseignement **bilingue** français – anglais" },
+          { "icon": "users", "text": "Ouvert à **tous**, sans condition religieuse" },
+          { "icon": "map-pin", "text": "Village Bafole, Arrondissement de Koutaba" }
+        ]
+      }
+    },
+    {
+      "id": "besoins", "type": "cost-cards",
+      "data": {
+        "background": "muted", "anchor": "besoins",
+        "badge": "Campagne 2026", "badgeIcon": "clipboard-list", "badgeTone": "green",
+        "title": "Nos besoins prioritaires", "subtitle": "L'école a grandi plus vite que ses infrastructures. Voici comment vous pouvez aider.",
+        "items": [
+          {
+            "icon": "building-2", "tone": "primary", "title": "1. Construction de 2 nouvelles salles de classe",
+            "text": "Le dédoublement des deux salles initiales en quatre a permis d'absorber la demande, mais la structure atteint aujourd'hui ses limites. Deux nouvelles salles permettront d'accueillir davantage d'élèves dans de meilleures conditions.",
+            "boxes": [{ "label": "Coût par salle", "value": "5 000 000 FCFA", "tone": "" }, { "label": "Total 2 salles", "value": "10 000 000 FCFA", "tone": "primary" }],
+            "note": "≈ 17 400 USD · ≈ 15 245 EUR"
+          },
+          {
+            "icon": "graduation-cap", "tone": "green", "title": "2. Extension du programme de bourses",
+            "text": "Nous soutenons actuellement **25 élèves démunis**. Notre objectif est de porter ce nombre à **50 élèves**, doublant ainsi notre impact direct sur les familles les plus vulnérables de la communauté.",
+            "progressLabel": "Élèves boursiers", "progressValue": 25, "progressMax": 50, "progressText": "25 → objectif 50",
+            "boxes": [{ "label": "Coût par bourse / an", "value": "30 000 FCFA", "tone": "" }, { "label": "Total 50 élèves", "value": "1 500 000 FCFA", "tone": "green" }],
+            "note": "≈ 2 600 USD · ≈ 2 285 EUR"
+          }
+        ]
+      }
+    },
+    {
+      "id": "budget", "type": "table",
+      "data": {
+        "background": "muted",
+        "title": "Besoin total de la campagne COSBAZOK", "icon": "calculator",
+        "columns": ["Poste", "FCFA", "USD", "EUR"],
+        "rows": [
+          { "cells": ["2 salles de classe", "10 000 000", "≈ 17 400", "≈ 15 245"] },
+          { "cells": ["50 bourses scolaires (1 an)", "1 500 000", "≈ 2 600", "≈ 2 285"] },
+          { "cells": ["TOTAL", "11 500 000", "≈ 20 000", "≈ 17 530"] }
+        ],
+        "highlightLast": true,
+        "note": "Taux indicatifs (juillet 2026) : 1 USD ≈ 575 FCFA · 1 EUR ≈ 656 FCFA"
+      }
+    },
+    {
+      "id": "pourquoi", "type": "features",
+      "data": {
+        "badge": "Impact direct", "badgeIcon": "heart-handshake", "badgeTone": "green",
+        "title": "Pourquoi soutenir COSBAZOK ?",
+        "subtitle": "COSBAZOK n'est pas une école ordinaire. Dans une région à majorité musulmane, elle incarne la conviction que la transformation durable d'une communauté passe par l'éducation autant que par l'Évangile.",
+        "layout": "list", "columns": "2",
+        "items": [
+          { "icon": "chart-no-axes-column-increasing", "tone": "primary", "title": "Impact direct et mesurable", "text": "Chaque don se traduit par un enfant scolarisé ou une salle construite. Aucun flou sur l'utilisation de vos fonds." },
+          { "icon": "anchor", "tone": "primary", "title": "Ancrage local durable", "text": "L'école est pilotée par une équipe locale de 6 enseignants, garantissant continuité et enracinement communautaire." },
+          { "icon": "globe", "tone": "primary", "title": "Partie d'une vision globale", "text": "COSBAZOK s'inscrit dans la Mission de Transformation du Noun (PMT-Noun), portée par l'Association ETE." },
+          { "icon": "users", "tone": "primary", "title": "Ouvert à tous sans discrimination", "text": "Aucune condition religieuse à l'inscription. L'école sert tous les enfants du Noun qui en ont besoin." }
+        ]
+      }
+    },
+    {
+      "id": "galerie", "type": "gallery",
+      "data": {
+        "background": "muted",
+        "images": [
+          { "src": "assets/images/ecole/photo_13_2026-02-17_13-52-43.jpg", "alt": "Élèves de COSBAZOK" },
+          { "src": "assets/images/ecole/photo_14_2026-02-17_13-52-43.jpg", "alt": "Classe de COSBAZOK" },
+          { "src": "assets/images/ecole/photo_16_2026-02-17_13-52-43.jpg", "alt": "Élèves boursiers" }
+        ]
+      }
+    },
+    {
+      "id": "cta", "type": "cta",
+      "data": {
+        "title": "Votre don, une vie transformée",
+        "text": "Ponctuel ou récurrent, votre soutien permet de construire une salle de classe, de financer une année scolaire pour un enfant démuni, ou de soutenir l'école dans son ensemble.",
+        "buttons": [
+          { "label": "Soutenir COSBAZOK", "href": "/don.html", "icon": "heart", "style": "gold" },
+          { "label": "Nous contacter", "href": "/contact.html", "icon": "mail", "style": "ghost" }
+        ],
+        "footnote": "[president@associationete.org](mailto:president@associationete.org) · [+237 677 007 708](tel:+237677007708)"
+      }
+    }
+  ]
+}

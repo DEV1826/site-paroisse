@@ -12,6 +12,9 @@ RewriteBase /
 
 # Bloquer l'accès aux dossiers sensibles
 RewriteRule ^(server|node_modules|logs|db)(/|$) - [F,L]
+# Fichiers de configuration (secrets) et script de diagnostic : jamais accessibles par le web
+RewriteRule ^api/config(\.local)?(\.example)?\.php$ - [F,L]
+RewriteRule ^sharepay-diag\.php$ - [F,L]
 
 # --- Routes API ---
 # L'ordre est important : les routes plus spécifiques en premier
@@ -28,12 +31,20 @@ RewriteRule ^api/donations/?$ api/donations.php [L]
 RewriteRule ^api/contacts/([0-9]+)/?$ api/contacts-item.php?id=$1 [L,QSA]
 RewriteRule ^api/contacts/?$ api/contacts.php [L]
 
-RewriteRule ^api/pages/slug/([^/]+)/?$ api/pages-slug.php?slug=$1 [L,QSA]
-RewriteRule ^api/pages/([0-9]+)/?$ api/pages-item.php?id=$1 [L,QSA]
-RewriteRule ^api/pages/?$ api/pages.php [L]
+# CMS par sections (pages modifiables depuis l'admin)
+RewriteRule ^api/cms/page/([a-z0-9-]+)/?$ api/cms.php?route=public&slug=$1 [L,QSA]
+RewriteRule ^api/cms/pages/([a-z0-9-]+)/?$ api/cms.php?route=page&slug=$1 [L,QSA]
+RewriteRule ^api/cms/pages/?$ api/cms.php?route=pages [L,QSA]
 
 RewriteRule ^api/uploads/list/?$ api/uploads-list.php [L]
 RewriteRule ^api/uploads/?$ api/uploads.php [L]
+
+RewriteRule ^api/sharepay-checkout/?$ api/sharepay-checkout.php [L]
+RewriteRule ^api/sharepay-verify/?$ api/sharepay-verify.php [L]
+RewriteRule ^api/sharepay-webhook/?$ api/sharepay-webhook.php [L]
+
+# Pages créées dans l'admin : /p/mon-slug
+RewriteRule ^p/([a-z0-9-]+)/?$ page.html [L]
 
 # Page d'accueil
 RewriteRule ^$ koutaba-index.html [L]

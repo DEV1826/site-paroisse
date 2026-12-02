@@ -1,17 +1,24 @@
 <?php
 /**
- * Configuration centrale — éditer les constantes DB_* avant déploiement sur LWS.
- * Les valeurs de connexion se trouvent dans cPanel > Bases de données MySQL.
+ * Configuration centrale (session, base de données, CSRF, utilitaires).
+ * Les secrets sont chargés depuis api/config.local.php (non versionné).
  */
 
 // ======================================================
-// CONFIGURATION — à modifier selon votre hébergement LWS
+// CONFIGURATION
+// Les secrets (MySQL, clé SharePay) sont dans api/config.local.php,
+// qui n'est PAS dans git. Modèle : api/config.local.example.php
 // ======================================================
-define('DB_HOST', 'localhost');          // Laisser localhost sur LWS mutualisé
-define('DB_NAME', 'votre_bdd');         // Nom de la base de données créée dans cPanel
-define('DB_USER', 'votre_utilisateur'); // Utilisateur MySQL créé dans cPanel
-define('DB_PASS', 'votre_mot_de_passe');// Mot de passe de l'utilisateur MySQL
-define('SESSION_NAME', 'ete_admin');    // Nom du cookie de session (optionnel)
+$localConfig = __DIR__ . '/config.local.php';
+if (!is_file($localConfig)) {
+    http_response_code(500);
+    header('Content-Type: application/json; charset=utf-8');
+    exit(json_encode(['error' => 'Configuration manquante : créez api/config.local.php (voir config.local.example.php).']));
+}
+require $localConfig;
+defined('SESSION_NAME') || define('SESSION_NAME', 'ete_admin');
+defined('SHAREPAY_BASE_URL') || define('SHAREPAY_BASE_URL', 'https://sharepay-api.te-sea.com');
+defined('SITE_URL') || define('SITE_URL', 'https://etekoutaba.com');
 // ======================================================
 
 // --- Session sécurisée ---

@@ -1,0 +1,136 @@
+{
+  "slug": "a-propos",
+  "title": "À propos",
+  "path": "/koutaba-about.html",
+  "system": true,
+  "status": "published",
+  "meta": { "description": "Ministère ETE — Elpida Thou Ethnos, « Espoir des Nations » : notre histoire, notre mission, nos valeurs et notre équipe pastorale à Koutaba." },
+  "menu": { "show": true, "label": "À propos", "order": 2, "icon": "", "highlight": false },
+  "sections": [
+    {
+      "id": "entete", "type": "page-header",
+      "data": {
+        "badge": "Village Bafole, Koutaba", "badgeIcon": "map-pin", "badgeTone": "gold",
+        "title": "Notre paroisse",
+        "text": "« Elpida Thou Ethnos » signifie **Espoir des Nations** — un ministère missionnaire de la Congrégation Baptiste Camerounaise, établi à Koutaba dans le Département du Noun."
+      }
+    },
+    {
+      "id": "histoire", "type": "text-image",
+      "data": {
+        "badge": "Notre histoire", "badgeIcon": "history",
+        "title": "Ministère ETE — Elpida Thou Ethnos",
+        "body": "Tout a commencé en 2016, par de simples retraites spirituelles à Yaoundé — bien avant qu'ETE n'existe légalement. Année après année, cette conviction a grandi : le peuple bamoun du Département du Noun, et les autres milieux religio-culturels sensibles, méritent d'entendre l'Évangile annoncé avec patience et respect, et méritent tout autant une éducation de qualité, des soins dignes, et une protection réelle pour leurs enfants.\n\nEn 2018, un chef traditionnel nous a fait don d'un terrain à Bafolé. En 2022, nous y avons ouvert notre première école, **COSBAZOK**. Nous avons connu des épreuves — une tempête a arraché la toiture de notre école en 2025 — mais nous avons choisi, à chaque fois, la transparence plutôt que l'image, et la continuité plutôt que le découragement.\n\nNous collaborons étroitement avec les autorités traditionnelles locales, dans une relation de confiance construite patiemment, pour le bien-être de toute la communauté.\n\nAujourd'hui, ETE porte une école, un institut biblique, et plusieurs programmes sociaux, avec une vision claire pour les quinze années à venir : **Vision Noun 2040**.",
+        "image": "assets/images/autoriter traditionnel/photo_9_2026-02-17_13-52-43.jpg",
+        "imageAlt": "Rencontre avec les autorités traditionnelles",
+        "imageSide": "right"
+      }
+    },
+    {
+      "id": "mission", "type": "highlight",
+      "data": {
+        "icon": "compass", "title": "Notre mission",
+        "text": "Faire des disciples de Jésus-Christ parmi le peuple bamoun, à travers une présence incarnée, une relation de confiance patiemment construite, et un service concret de la personne entière — spirituel, éducatif, sanitaire et social."
+      }
+    },
+    {
+      "id": "valeurs", "type": "checklist",
+      "data": {
+        "title": "Nos valeurs",
+        "items": [
+          { "title": "Fidélité biblique", "text": "nos pratiques s'enracinent d'abord dans les Écritures" },
+          { "title": "Intégrité", "text": "nous disons la vérité sur nos réussites comme sur nos échecs" },
+          { "title": "Mission intégrale", "text": "jamais séparer l'annonce de l'Évangile du service concret" },
+          { "title": "Patience relationnelle", "text": "mériter la confiance avant de parler" },
+          { "title": "Multiplication", "text": "former des disciples capables, un jour, de se passer de nous" }
+        ]
+      }
+    },
+    {
+      "id": "activites", "type": "schedule",
+      "data": {
+        "background": "muted",
+        "title": "Activités régulières",
+        "items": [
+          { "icon": "presentation", "tone": "primary", "day": "Enseignement", "lines": [{ "time": "Mercredi", "label": "16h – 18h" }] },
+          { "icon": "book-open", "tone": "gold", "day": "Écoles bibliques", "lines": [{ "time": "Samedi", "label": "8h – 12h" }] },
+          { "icon": "church", "tone": "green", "day": "Culte", "lines": [{ "time": "Dimanche", "label": "9h – 11h" }] }
+        ]
+      }
+    },
+    {
+      "id": "chiffres", "type": "stats",
+      "data": {
+        "title": "Ce que nous avons accompli",
+        "items": [
+          { "value": "120", "label": "Enfants aidés" },
+          { "value": "8", "label": "Salles construites" },
+          { "value": "45", "label": "Bénévoles engagés" }
+        ]
+      }
+    },
+    {
+      "id": "realisations", "type": "cards-media",
+      "data": {
+        "items": [
+          { "image": "assets/images/ecole/photo_13_2026-02-17_13-52-43.jpg", "imageAlt": "Complexe Scolaire Baptiste Zoé", "title": "Complexe Scolaire Baptiste Zoé", "text": "Construction et mise en service d'une école secondaire complète pour les jeunes de Koutaba." },
+          { "image": "assets/images/ecole/photo_16_2026-02-17_13-52-43.jpg", "imageAlt": "Élèves boursiers", "title": "Bourses scolaires", "text": "Plus de 20 enfants soutenus avec bourses et kits scolaires depuis 2 ans." },
+          { "image": "assets/images/autoriter traditionnel/photo_10_2026-02-17_13-52-43.jpg", "imageAlt": "Rencontre avec les autorités traditionnelles", "title": "Collaboration locale", "text": "Partenariat actif avec les autorités traditionnelles de Koutaba." }
+        ]
+      }
+    },
+    {
+      "id": "projets", "type": "features",
+      "data": {
+        "background": "muted",
+        "badge": "Campagne 2026", "badgeIcon": "target", "badgeTone": "green",
+        "title": "Nos projets 2026", "subtitle": "Ensemble, construisons l'avenir de Koutaba",
+        "layout": "list", "columns": "2",
+        "items": [
+          { "icon": "baby", "tone": "red", "title": "Lutte contre le mariage précoce", "text": "Programme d'éducation et de sensibilisation pour protéger nos jeunes filles." },
+          { "icon": "school", "tone": "primary", "title": "Extension du Complexe Scolaire", "text": "Construction de nouvelles salles de classe." },
+          { "icon": "sprout", "tone": "green", "title": "Agriculture communautaire", "text": "Culture du poivron et du plantain." },
+          { "icon": "droplets", "tone": "primary", "title": "Construction de forage", "text": "Accès à l'eau potable pour le village de Bafole." },
+          { "icon": "church", "tone": "gold", "title": "Construction du temple", "text": "Un lieu de culte digne pour notre communauté grandissante." }
+        ],
+        "button": { "label": "Soutenir ces projets", "href": "/don.html", "icon": "heart", "style": "green" }
+      }
+    },
+    {
+      "id": "equipe", "type": "text-image",
+      "data": {
+        "badge": "Pasteur principal", "badgeIcon": "cross", "badgeTone": "gold",
+        "title": "Rev. Walter Wandji Yondjio",
+        "body": "Accompagne la paroisse dans la vision, la prière et l'action sociale.",
+        "image": "assets/images/pasteur.jpg", "imageAlt": "Rev. Walter Wandji Yondjio", "imageSide": "left",
+        "buttons": [{ "label": "Écrire au pasteur", "href": "/contact.html", "icon": "mail", "style": "outline" }]
+      }
+    },
+    {
+      "id": "galerie", "type": "gallery",
+      "data": {
+        "background": "muted",
+        "title": "Galerie", "subtitle": "Quelques moments de la vie de la paroisse",
+        "images": [
+          { "src": "assets/images/ecole/photo_13_2026-02-17_13-52-43.jpg", "alt": "L'école", "caption": "L'école COSBAZOK" },
+          { "src": "assets/images/agriculture/photo_5_2026-02-17_13-52-43.jpg", "alt": "Agriculture", "caption": "Agriculture communautaire" },
+          { "src": "assets/images/nuit de traverser/photo_24_2026-02-17_13-52-43.jpg", "alt": "Nuit de la traversée", "caption": "Nuit de la traversée" },
+          { "src": "assets/images/retraite spirituele/photo_22_2026-02-17_13-52-43.jpg", "alt": "Retraite spirituelle", "caption": "Retraite spirituelle" },
+          { "src": "assets/images/plan eglise/photo_1_2026-02-17_13-52-43.jpg", "alt": "Plan de l'église", "caption": "Plan de l'église" },
+          { "src": "assets/images/autoriter traditionnel/photo_7_2026-02-17_13-52-43.jpg", "alt": "Autorités traditionnelles", "caption": "Autorités traditionnelles" }
+        ]
+      }
+    },
+    {
+      "id": "cta", "type": "cta",
+      "data": {
+        "title": "Rejoignez notre communauté",
+        "text": "Vous êtes les bienvenus dans notre paroisse.",
+        "buttons": [
+          { "label": "Contactez-nous", "href": "/contact.html", "icon": "mail", "style": "gold" },
+          { "label": "Notre vision jusqu'en 2040", "href": "/koutaba-activities.html", "icon": "telescope", "style": "ghost" }
+        ]
+      }
+    }
+  ]
+}

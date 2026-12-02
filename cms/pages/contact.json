@@ -1,0 +1,32 @@
+{
+  "slug": "contact",
+  "title": "Contact",
+  "path": "/contact.html",
+  "system": true,
+  "status": "published",
+  "meta": { "description": "Contactez la Paroisse ETE Koutaba : Village Bafole, Koutaba. +237 677 007 708 · president@associationete.org" },
+  "menu": { "show": true, "label": "Contact", "order": 6, "icon": "", "highlight": false },
+  "sections": [
+    {
+      "id": "entete", "type": "page-header",
+      "data": { "badge": "Contact", "badgeIcon": "message-circle", "title": "Contactez-nous", "text": "Nous serons heureux de répondre à vos questions." }
+    },
+    {
+      "id": "formulaire", "type": "contact",
+      "data": {
+        "title": "Envoyez-nous un message",
+        "text": "Nous vous répondrons par e-mail dans les meilleurs délais.",
+        "asideTitle": "Nos coordonnées",
+        "asideText": "Paroisse ETE — Congrégation Baptiste Camerounaise",
+        "address": "Village Bafole, Koutaba",
+        "phone": "+237 677 007 708",
+        "email": "president@associationete.org",
+        "whatsapp": "237677007708",
+        "hours": [
+          { "label": "Dimanche", "value": "9h00 – 12h00" },
+          { "label": "Mercredi", "value": "6h00 & 19h00" }
+        ]
+      }
+    }
+  ]
+}

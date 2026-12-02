@@ -8,11 +8,7 @@ if (requestMethod() !== 'GET') {
 requireAuth();
 
 $uploadsDir = __DIR__ . '/../assets/uploads';
-if (!is_dir($uploadsDir)) {
-    jsonResponse([]);
-}
-
-$files = scandir($uploadsDir);
+$files = is_dir($uploadsDir) ? scandir($uploadsDir) : [];
 if ($files === false) {
     jsonResponse(['error' => 'Impossible de lire le dossier uploads'], 500);
 }
@@ -66,5 +62,27 @@ foreach ($out as &$item) {
 }
 
 usort($out, fn($a, $b) => strcmp($b['mtime'] ?? '', $a['mtime'] ?? ''));
+
+// Images livrées avec le site (assets/images), proposées dans la médiathèque de l'éditeur
+$siteDir = realpath(__DIR__ . '/../assets/images');
+if ($siteDir) {
+    $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($siteDir, FilesystemIterator::SKIP_DOTS));
+    $builtin = [];
+    foreach ($it as $file) {
+        $ext = strtolower($file->getExtension());
+        if (!in_array($ext, $allowed, true)) continue;
+        $rel = str_replace('\\', '/', substr($file->getPathname(), strlen($siteDir) + 1));
+        $builtin[] = [
+            'filename' => $rel,
+            'url'      => '/assets/images/' . implode('/', array_map('rawurlencode', explode('/', $rel))),
+            'size'     => $file->getSize(),
+            'mtime'    => date('c', $file->getMTime()),
+            'variants' => [],
+            'builtin'  => true,
+        ];
+    }
+    usort($builtin, fn($a, $b) => strcmp($a['filename'], $b['filename']));
+    $out = array_merge($out, $builtin);
+}
 
 jsonResponse($out);
